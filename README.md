@@ -1,124 +1,149 @@
-# Fox Kids Streaming - Plataforma Interactiva
+# Fox Kids App - Plataforma de Televisión y Streaming
 
 ![Fox Kids Preview](docs/preview.png)
 
-## Descripción General
+## Descripción general
 
-Plataforma web retro-temática inspirada en Fox Kids Latinoamérica de los años 2000. Sitio interactivo con series clásicas, minijuegos arcade, horarios de programación y una experiencia nostálgica completa.
+Fox Kids App es un proyecto independiente y no oficial que
+imagina cómo habría evolucionado Fox Kids Latinoamérica
+en la era del streaming.
 
-Alojado en GitHub Pages: https://dherrera85.github.io/Fox-Kids-Streaming
+Combina la estética histórica del canal con una experiencia
+digital de televisión simulada, series, programación
+histórica, videos promocionales y minijuegos individuales.
 
-## Cambios Recientes (Enero 2026)
+Sitio web:
+https://dherrera85.github.io/Fox-Kids-Streaming/
 
-### Minijuegos Implementados
+## Funcionalidades existentes
 
-1. Digi-Training Arena
-   - Minijuego de entrenamiento con 3 etapas progresivas: Velocidad, Memoria, Reflejos/Timing
-   - Sistema de puntos por rendimiento
-   - Rotación automática de etapas finales
-   - Sonido y retroalimentación háptica (vibración)
-   - Puntos: 50+ según desempeño
+### Series y contenido audiovisual
 
-2. Marvel Combat Simulator
-   - Sistema de batalla por turnos entre superhéroes y villanos
-   - 4 héroes jugables: Spider-Man, Cyclops, Wolverine, Mr. Fantastic
-   - 6 villanos con estadísticas variadas: Magneto, Electro, Mysterio, Hobgoblin, Sentinel, Galactus
-   - Mecánicas: Ataque, Especial (crítico), Defensa
-   - 3 rondas progresivas de dificultad creciente
-   - 3 fondos de batalla dinámicos (1280x720px) que rotan aleatoriamente
-   - Registro de batalla en tiempo real
-   - Sistema de puntos: 50-80 según rondas completadas
+- Catálogo de series clásicas.
+- Fichas individuales con información de las producciones.
+- Galerías horizontales organizadas por categorías.
+- Búsqueda y filtros.
+- Shorts y videos promocionales.
 
-### Contenido de Series Agregado
+### Experiencia televisiva
 
-10 nuevas series integradas a la plataforma con metadata completa:
-- Samurai Pizza Cats
-- Sonic X
-- Megaman Nt Warrior
-- Biker Mice From Mars
-- Totally Spies
-- Teenage Mutant Ninja Turtles 2003
-- Wishbone
-- Riding High
-- Underdog
-- C-Bear and Jamal
+- Sección Ahora en Vivo.
+- Horarios de programación.
+- Programaciones históricas.
+- Información sobre próximos programas.
 
-Cada serie incluye: carátula, duración, año, categoría, información de temporadas/episodios, y acceso a videos promocionales.
+### Minijuegos
 
-### Mejoras de Interfaz
+#### Digi-Training Arena
 
-- Carrusel de juegos responsive: scroll horizontal en móvil, grid 2 columnas en desktop
-- Fondos de batalla dinámicos para el simulador de combate
-- Barra de filtros mejorada: agregado filtro Acción/Aventura
-- Renombrado filtro COMICS a Marvel para mayor claridad
-- Unificación de tamaños de cards móviles: 160x270px en todas las galerías
-- Correcciones de codificación ASCII en textos: Próximos, Acción, Históricos, Programación
+- Tres etapas: velocidad, memoria y reflejos.
+- Sistema de puntos por rendimiento.
+- Rotación automática de etapas finales.
+- Sonido y retroalimentación háptica.
+- Puntos: 50 o más según desempeño.
 
-### Cambios de Navegación
+#### Marvel Combat Simulator
 
-- Normalización de menús en todas las páginas (index, series, shorts, programación-historia)
-- Navegación consistente: Inicio > Series > Shorts > Horarios
-- Estandarización de sistema de navegación con location.href
+- Sistema de combate por turnos.
+- Cuatro héroes jugables y seis villanos.
+- Ataque, ataque especial y defensa.
+- Tres rondas de dificultad progresiva.
+- Tres fondos de batalla dinámicos.
+- Registro de batalla en tiempo real.
+- Sistema de puntos: entre 50 y 80.
 
-### Correcciones Técnicas
+## MVP 2.0
 
-- Reparación de problemas de codificación de caracteres especiales
-- Corrección de rutas de imágenes
-- Optimización responsive para móvil y desktop
-- Ajustes en z-index y overlay para visibilidad de contenido
+El próximo ciclo de desarrollo se concentra en tres fases.
 
-## Próximas Características Planeadas
+| Fase | Funcionalidad | Estado |
+| --- | --- | --- |
+| 1 | Fox Kids Live | Pendiente |
+| 2 | Time Machine | Pendiente |
+| 3 | Fox Play+ | Pendiente |
 
-1. Power Spinner - Rueda giratoria interactiva con sistema de puntos
-2. Villain Whacker - Minijuego arcade tipo Whack-a-Mole con villanos
-3. Quiz Retro - Trivia con preguntas sobre series clásicas
+### Fox Kids Live
 
-## Estructura Técnica
+Motor de programación dinámica y canales virtuales
+que simulen la experiencia de televisión lineal.
 
-- HTML5 semántico con diseño responsive
-- CSS3 con media queries para móvil (600px, 768px)
-- JavaScript vanilla para interactividad
-- Librería Flickity para carruseles
-- Web Audio API para efectos de sonido
-- Vibration API para retroalimentación háptica
-- JSON estático para índice de series y videos
+### Time Machine
 
-## Archivos Principales
+Recreación interactiva de programaciones históricas
+mediante el motor de programación.
 
-- index.html - Página principal con secciones de contenido
-- series.html - Galería de series con filtros
-- shorts.html - Videos cortos y promocionales
-- marvel-combat-simulator.html - Juego de batalla por turnos
-- digi-training-arena.html - Minijuego de entrenamiento
-- programacion-historia.html - Horarios históricos
-- data/search-index.json - Índice centralizado de series y videos
-- img/games/combat-simulator/ - Assets del simulador de combate
+### Fox Play+
 
-## Características Principales
+Prototipo funcional de streaming bajo demanda integrado
+con las fichas de series y el reproductor existente.
 
-Estética Retro
-- Esquema de colores naranja/rojo audaz
-- Tipografía Audiowide para títulos y etiquetas
-- Diseño inspirado en la interfaz de Fox Kids años 2000
+Permitirá explorar temporadas y episodios de demostración,
+sin alojar episodios completos. La reproducción se limitará
+a avances, openings o fragmentos autorizados.
 
-Navegación Principal
-- Barra lateral fija con opciones: Inicio, Series, Shorts, Horarios
-- Menú responsive que se adapta a móvil y desktop
-- Sistema de tabs para contenido organizado
+El alcance detallado se encuentra en MVP.md.
+Las propuestas adicionales se registran en BACKLOG.md.
 
-Galerías y Carruseles
-- Galerías horizontales con scroll suave
-- Categorías: Super Sentai, Invasión Anime, Live Action, Comedy, Marvel
-- Cartas de series con overlay de información
+## Identidad visual
 
-Secciones Destacadas
-- Ahora en Vivo: Programación actual con horarios
-- Juegos: Minijuegos arcade interactivos
-- Horarios: Históricos y programación futura
-- Series: Catálogo completo con búsqueda y filtros
+- Estética inspirada en Fox Kids Latinoamérica.
+- Esquema de colores naranja y rojo.
+- Tipografía Audiowide.
+- Navegación lateral responsive.
+- Galerías y carruseles horizontales.
+- Categorías Super Sentai, Invasión Anime,
+  Live Action, Comedy y Marvel.
+
+## Arquitectura técnica
+
+- HTML5.
+- CSS3 con diseño responsive.
+- JavaScript vanilla.
+- Flickity para carruseles.
+- Web Audio API.
+- Vibration API.
+- Archivos JSON estáticos.
+- GitHub Pages.
+
+## Archivos principales
+
+| Archivo | Función |
+| --- | --- |
+| index.html | Página principal |
+| series.html | Catálogo de series |
+| serie.html | Fichas individuales |
+| player.html | Reproductor audiovisual |
+| shorts.html | Videos cortos |
+| programacion-historia.html | Programaciones históricas |
+| digi-training-arena.html | Minijuego de entrenamiento |
+| marvel-combat-simulator.html | Simulador de combate |
+| data/search-index.json | Índice de series y videos |
+| img/games/combat-simulator/ | Recursos del simulador |
+
+## Documentación del proyecto
+
+- [PRODUCT_VISION.md](PRODUCT_VISION.md): visión del producto.
+- [MVP.md](MVP.md): alcance y seguimiento del desarrollo.
+- [BACKLOG.md](BACKLOG.md): propuestas futuras.
+- [AGENTS.md](AGENTS.md): instrucciones de desarrollo.
+- [Documentación técnica e histórica](docs/).
+
+## Metodología de desarrollo
+
+- MVP de alcance cerrado.
+- Desarrollo incremental.
+- Una funcionalidad principal a la vez.
+- Preservación de funcionalidades existentes.
+- Validación en móvil y escritorio.
+- Commits específicos e independientes.
 
 ## Despliegue
 
-Rama: gh-pages en GitHub
-URL: https://dherrera85.github.io/Fox-Kids-Streaming
-Actualizaciones: Automáticas al hacer push a gh-pages
+- Plataforma: GitHub Pages.
+- Rama de publicación: gh-pages.
+- Actualización automática mediante push a gh-pages.
+
+## Aviso
+
+Proyecto independiente de homenaje y experimentación.
+No constituye una plataforma oficial de Fox Kids.

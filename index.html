@@ -183,7 +183,7 @@
     .card .title{font-size:14px;}
     .meta{font-size:10.5px;font-weight:650;}
     .btn{font-size:13px;padding:11px 14px;}
-    .live-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;padding-bottom:0;}
+    .live-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(0px,calc((100% - 24px)/3)),1fr));overflow:visible;padding-bottom:0;}
     .live-grid .card{min-width:auto;}
     /* Games grid - convert to grid on desktop */
     .games-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;gap:18px;}
@@ -821,7 +821,7 @@
               <p class="title">🔴 LIVE | Goosebumps Season 3 & 4</p>
               <div class="meta"><span>Especial retro terror</span></div>
               <div class="cta-row">
-                <button class="btn primary" onclick="window.open('https://www.youtube.com/watch?v=eK77jSvufRk','_blank')">Entrar</button>
+                <button class="btn primary" onclick="window.open('https://www.youtube.com/watch?v=eK77jSvufRk','_blank')">Ver ahora</button>
                 <button class="btn ghost" onclick="addReminder('🔴 LIVE | Goosebumps Season 3 & 4')">Recordarme</button>
               </div>
             </div>

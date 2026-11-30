@@ -713,7 +713,427 @@
         font-size: 32px;
       }
     }
-  </style>
+
+    /* Mobile combat layout */
+    @media (max-width: 768px) {
+
+      .header {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px 12px;
+      }
+
+      .logo-section {
+        flex: 1 1 100%;
+      }
+
+      .header-points {
+        margin-left: 0;
+        margin-right: auto;
+      }
+
+      .back-btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+        margin-left: auto;
+      }
+
+      .game-container {
+        padding: 10px;
+      }
+
+      .battle-arena {
+        padding: 16px 10px;
+        background-size: contain !important;
+        background-repeat: no-repeat;
+        background-position: center top !important;
+        background-color: #1a0a0a;
+      }
+
+      .battle-field {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .combatant {
+        flex: 1 1 0;
+        min-width: 0;
+      }
+
+      .combatant-image {
+        width: 100%;
+        max-width: 160px;
+        height: auto;
+        aspect-ratio: 1;
+        object-fit: contain;
+      }
+
+      .combatant-name {
+        font-size: 11px;
+        overflow-wrap: anywhere;
+      }
+
+      .combatant-info {
+        margin-top: 8px;
+      }
+
+      .battle-actions {
+        flex-wrap: wrap;
+      }
+
+      .action-btn {
+        min-width: 0;
+        padding: 12px;
+        font-size: 11px;
+      }
+    }
+
+      /* Compact battle viewport */
+
+    body:has(#battleScreen.active) .header {
+      padding: 8px 14px;
+    }
+
+    body:has(#battleScreen.active) .logo-img {
+      width: 38px;
+      height: 38px;
+    }
+
+    body:has(#battleScreen.active) .game-container {
+      padding: 8px 12px;
+      max-width: 1000px;
+    }
+
+    #battleScreen .battle-arena {
+      padding: 10px 14px;
+      border-radius: 14px;
+    }
+
+    #battleScreen .battle-header {
+      margin-bottom: 6px;
+    }
+
+    #battleScreen .round-number {
+      font-size: 20px;
+    }
+
+    #battleScreen .battle-field {
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    #battleScreen .combatant-image {
+      width: min(100%, 180px, 26vh);
+      height: min(180px, 26vh);
+      object-fit: contain;
+    }
+
+    #battleScreen .combatant-info {
+      margin-top: 4px;
+    }
+
+    #battleScreen .combatant-name {
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    #battleScreen .health-bar-container {
+      height: 22px;
+    }
+
+    #battleScreen .energy-bar-container {
+      height: 16px;
+      margin-top: 4px;
+    }
+
+    #battleScreen .health-bar,
+    #battleScreen .energy-bar {
+      white-space: nowrap;
+      font-size: 9px;
+    }
+
+    #battleScreen .battle-actions {
+      margin-top: 8px;
+      gap: 8px;
+    }
+
+    #battleScreen .action-btn {
+      padding: 8px 16px;
+      font-size: 12px;
+      min-width: 100px;
+      min-height: 44px;
+    }
+
+    #battleScreen .battle-log {
+      margin-top: 8px;
+      padding: 8px;
+      max-height: min(90px, 15vh);
+      overflow-y: auto;
+    }
+
+    #battleScreen .log-entry {
+      font-size: 10px;
+      margin-bottom: 4px;
+      padding-bottom: 4px;
+    }
+
+    @media (max-width: 768px) {
+
+      body:has(#battleScreen.active) .header {
+        padding: 6px 10px;
+        gap: 5px;
+      }
+
+      body:has(#battleScreen.active) .game-container {
+        padding: 6px;
+      }
+
+      #battleScreen .battle-arena {
+        padding: 8px;
+      }
+
+      #battleScreen .round-number {
+        font-size: 18px;
+      }
+
+      #battleScreen .battle-field {
+        gap: 6px;
+        align-items: flex-start;
+      }
+
+      #battleScreen .combatant-image {
+        width: min(100%, 120px, 20vh);
+        height: min(120px, 20vh);
+      }
+
+      #battleScreen .combatant-name {
+        font-size: 10px;
+      }
+
+      #battleScreen .battle-actions {
+        flex-wrap: nowrap;
+        gap: 4px;
+      }
+
+      #battleScreen .action-btn {
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 6px 3px;
+        font-size: 10px;
+      }
+
+      #battleScreen .battle-log {
+        max-height: min(80px, 13vh);
+      }
+    }
+
+    /* Arcade round presentation */
+
+    .header {
+      padding: 8px 14px;
+    }
+
+    .logo-img {
+      width: 38px;
+      height: 38px;
+    }
+
+    .game-container {
+      padding: 8px 12px;
+    }
+
+    /* Compact hero selection */
+
+    .selection-screen {
+      padding: 12px 8px;
+    }
+
+    .selection-title {
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+
+    .selection-subtitle {
+      display: none;
+    }
+
+    .heroes-grid {
+      gap: 12px;
+      margin: 0 auto 14px;
+      max-width: 760px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .hero-card {
+      padding: 10px;
+    }
+
+    .hero-image {
+      width: min(100%, 120px);
+      height: min(120px, 20vh);
+      margin-bottom: 6px;
+    }
+
+    .hero-name {
+      font-size: 12px;
+    }
+
+    .hero-ability {
+      margin-bottom: 4px;
+    }
+
+    .hero-stats {
+      margin-top: 4px;
+    }
+
+    .start-battle-btn {
+      padding: 10px 24px;
+      font-size: 14px;
+    }
+
+    /* Compact results */
+
+    .result-screen {
+      padding: 16px 8px;
+    }
+
+    .result-title {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .result-stats {
+      padding: 14px 18px;
+      margin: 12px auto;
+      max-width: 440px;
+    }
+
+    .stat-row {
+      padding: 8px 0;
+      font-size: 13px;
+      gap: 8px;
+    }
+
+    .stat-row .value {
+      font-size: 16px;
+    }
+
+    .result-actions {
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .result-btn {
+      padding: 10px 18px;
+      font-size: 13px;
+    }
+
+    /* Animated round overlay */
+
+    #battleScreen .battle-header {
+      display: none;
+    }
+
+    #battleScreen .battle-header.round-intro-active {
+      display: flex;
+      position: absolute;
+      inset: 0;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      z-index: 20;
+      background: rgba(0,0,0,0.58);
+      pointer-events: none;
+    }
+
+    #battleScreen .round-number {
+      font-size: clamp(32px, 8vw, 80px);
+      font-style: italic;
+      text-transform: uppercase;
+      text-shadow: 3px 4px 0 #a00000,
+                   0 0 24px #ff9900;
+    }
+
+    #battleScreen .round-number.round-pop {
+      animation: roundPop 0.4s ease-out;
+    }
+
+    @keyframes roundPop {
+      from {
+        opacity: 0;
+        transform: scale(1.6);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @media (max-width: 768px) {
+
+      .header {
+        padding: 6px 10px;
+        gap: 5px;
+      }
+
+      .game-container {
+        padding: 6px;
+      }
+
+      .selection-screen {
+        padding: 8px 4px;
+      }
+
+      .selection-title {
+        font-size: 18px;
+        margin-bottom: 10px;
+      }
+
+      .heroes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      .hero-card {
+        padding: 8px;
+      }
+
+      .hero-image {
+        width: min(100%, 90px);
+        height: min(90px, 14vh);
+      }
+
+      .hero-name {
+        font-size: 11px;
+      }
+
+      .result-title {
+        font-size: 26px;
+      }
+
+      .result-stats {
+        padding: 10px;
+      }
+
+      .stat-row {
+        font-size: 11px;
+      }
+
+      .result-btn {
+        padding: 10px 12px;
+        font-size: 11px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #battleScreen .round-number.round-pop {
+        animation: none;
+      }
+    }
+
+</style>
 </head>
 <body>
   <!-- Header -->
@@ -1169,6 +1589,49 @@
       document.getElementById('startBattleBtn').disabled = false;
     }
 
+        let roundIntroActive = false;
+
+    function playRoundIntro() {
+      roundIntroActive = true;
+      disableActions();
+
+      const number = document.getElementById('roundNumber');
+      const overlay = number.closest('.battle-header');
+
+      function announce(message) {
+        number.textContent = message;
+        number.classList.remove('round-pop');
+        void number.offsetWidth;
+        number.classList.add('round-pop');
+      }
+
+      function introSound(frequency, duration) {
+        try {
+          playSound(frequency, duration, 'triangle', 0.22);
+        } catch (error) {
+          console.warn('Round intro audio unavailable:', error);
+        }
+      }
+
+      overlay.classList.add('round-intro-active');
+      announce('RONDA ' + round);
+      introSound(330, 0.35);
+
+      setTimeout(() => {
+        announce('\u00A1COMBATE!');
+        introSound(660, 0.25);
+      }, 1000);
+
+      setTimeout(() => {
+        overlay.classList.remove('round-intro-active');
+        roundIntroActive = false;
+
+        if (document.getElementById('battleScreen').classList.contains('active')) {
+          enableActions();
+        }
+      }, 2000);
+    }
+
     function startBattle() {
       if (!selectedHero) return;
 
@@ -1191,7 +1654,7 @@
       battleArena.style.backgroundPosition = 'center';
 
       // Initialize HP
-      playerHP = selectedHero.hp;
+      if (round === 1) playerHP = selectedHero.hp;
       playerMaxHP = selectedHero.hp;
       enemyHP = currentEnemy.hp;
       enemyMaxHP = currentEnemy.hp;
@@ -1217,10 +1680,11 @@
       updateBattleLog('¡Combate iniciado! ' + selectedHero.name + ' vs ' + currentEnemy.name);
       
       showScreen('battleScreen');
-      enableActions();
+      playRoundIntro();
     }
 
     function playerAction(action) {
+      if (roundIntroActive) return;
       disableActions();
 
       if (action === 'attack') {
@@ -1521,6 +1985,7 @@
     }
 
     function enableActions() {
+      if (roundIntroActive) return;
       document.getElementById('attackBtn').disabled = false;
       if (specialCharges > 0) {
         document.getElementById('specialBtn').disabled = false;
@@ -1543,7 +2008,7 @@
         if(typeof FoxKidsGameSystem !== 'undefined' && FoxKidsGameSystem.addPoints) {
           FoxKidsGameSystem.addPoints(points, 'marvel-combat', {
             hero: selectedHero.name,
-            opponent: selectedEnemy.name,
+            opponent: currentEnemy.name,
             roundsReached: round - 1,
             damageDealt: totalDamageDealt,
             victory: false,
@@ -1578,7 +2043,7 @@
           if(typeof FoxKidsGameSystem !== 'undefined' && FoxKidsGameSystem.addPoints) {
             FoxKidsGameSystem.addPoints(points, 'marvel-combat', {
               hero: selectedHero.name,
-              opponent: selectedEnemy.name,
+              opponent: currentEnemy.name,
               roundsCompleted: maxRounds,
               damageDealt: totalDamageDealt,
               victory: true,
@@ -1593,10 +2058,12 @@
     }
 
     function nextRound() {
+      if (round >= maxRounds || playerHP <= 0 ||
+          !document.getElementById('roundResultScreen').classList.contains('active')) return;
       round++;
       roundDamageDealt = 0;
       // Keep player HP for next round
-      selectedHero.hp = playerHP;
+      // Preserve remaining HP without changing hero stats.
       // Clear battle log
       document.getElementById('battleLog').innerHTML = '<div class="log-entry">¡Combate iniciado!</div>';
       // Re-enable special button

@@ -705,8 +705,9 @@ body {
 
 
 
-/* Flickity arrows */
+/* Flickity arrows - hidden on mobile and desktop */
 .flickity-prev-next-button {
+  display: none !important;
   background: #000 !important;
   width: 38px;
   height: 38px;

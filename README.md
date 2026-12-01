@@ -31,6 +31,8 @@ https://dherrera85.github.io/Fox-Kids-Streaming/
 - Horarios de programación.
 - Programaciones históricas.
 - Información sobre próximos programas.
+- Distribución adaptable de las tarjetas de Ahora en Vivo.
+- Retiro de transmisiones que dejaron de estar disponibles.
 
 ### Minijuegos
 
@@ -51,6 +53,37 @@ https://dherrera85.github.io/Fox-Kids-Streaming/
 - Tres fondos de batalla dinámicos.
 - Registro de batalla en tiempo real.
 - Sistema de puntos: entre 50 y 80.
+- Progresión entre rondas con conservación de la salud del jugador.
+- Presentación animada de rondas con estética arcade y sonido.
+- Selección de héroes adaptable a dispositivos móviles.
+- Arena de combate optimizada para aprovechar el espacio vertical.
+- Barras de salud y energía con valores numéricos legibles.
+- Registro de combate con desplazamiento interno.
+- Interfaz validada en escritorio y celular real.
+
+## Estado de desarrollo
+
+### Estabilización de funcionalidades existentes
+
+Actualización: 30 de noviembre de 2026.
+
+| Funcionalidad | Estado |
+| --- | --- |
+| Navegación y carruseles | Optimizado |
+| Tarjetas de Ahora en Vivo | Optimizado |
+| Marvel Combat Simulator | Validado |
+| Digi-Training Arena | Implementado, revisión pendiente |
+| Capturas de documentación | Actualización pendiente |
+
+Marvel Combat Simulator fue probado en siete resoluciones
+de navegador y aprobado visualmente en un celular real.
+
+La progresión hasta la tercera ronda fue comprobada.
+El flujo de victoria completa fue validado mediante
+pruebas controladas.
+
+Antes de iniciar las nuevas fases del MVP 2.0,
+se completará la revisión de las funcionalidades existentes.
 
 ## MVP 2.0
 
@@ -91,6 +124,7 @@ Las propuestas adicionales se registran en BACKLOG.md.
 - Tipografía Audiowide.
 - Navegación lateral responsive.
 - Galerías y carruseles horizontales.
+- Controles de carruseles optimizados para evitar superposiciones con la cabecera.
 - Categorías Super Sentai, Invasión Anime,
   Live Action, Comedy y Marvel.
 

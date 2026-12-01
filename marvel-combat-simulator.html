@@ -903,6 +903,22 @@
     }
 
     @media (max-width: 768px) {
+      .header,
+      .game-container {
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+      }
+
+      .hero-card,
+      .start-battle-btn,
+      .action-btn,
+      .result-btn,
+      .back-btn {
+        touch-action: manipulation;
+      }
+
       body {
         min-height: 100vh;
         min-height: 100dvh;
@@ -1170,6 +1186,33 @@
       .result-btn {
         padding: 10px 12px;
         font-size: 11px;
+      }
+
+      #roundResultScreen .result-screen,
+      #resultScreen .result-screen {
+        align-self: center;
+        width: 100%;
+        max-width: 560px;
+        margin: 0 auto;
+      }
+
+      #roundResultScreen .result-title,
+      #resultScreen .result-title,
+      #roundResultScreen .result-actions,
+      #resultScreen .result-actions {
+        width: 100%;
+      }
+
+      #roundResultScreen .result-actions,
+      #resultScreen .result-actions {
+        align-items: center;
+      }
+
+      #roundResultScreen .result-stats,
+      #resultScreen .result-stats {
+        width: min(100%, 440px);
+        margin-right: auto;
+        margin-left: auto;
       }
     }
 

@@ -665,131 +665,7 @@
       border-color: rgba(255,196,0,0.6);
     }
 
-    /* Responsive */
-    @media (max-width: 768px) {
-      .game-title {
-        font-size: 14px;
-      }
-
-      .heroes-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-      }
-
-      .hero-card {
-        padding: 12px;
-      }
-
-      .hero-image {
-        width: 100px;
-        height: 100px;
-      }
-
-      .hero-name {
-        font-size: 12px;
-      }
-
-      .battle-field {
-        flex-direction: column;
-        gap: 20px;
-      }
-
-      .combatant-image {
-        width: 180px;
-        height: 180px;
-      }
-
-      .battle-actions {
-        gap: 10px;
-      }
-
-      .action-btn {
-        padding: 12px 20px;
-        font-size: 12px;
-        min-width: 120px;
-      }
-
-      .result-title {
-        font-size: 32px;
-      }
-    }
-
-    /* Mobile combat layout */
-    @media (max-width: 768px) {
-
-      .header {
-        flex-wrap: wrap;
-        gap: 8px;
-        padding: 10px 12px;
-      }
-
-      .logo-section {
-        flex: 1 1 100%;
-      }
-
-      .header-points {
-        margin-left: 0;
-        margin-right: auto;
-      }
-
-      .back-btn {
-        flex-shrink: 0;
-        white-space: nowrap;
-        margin-left: auto;
-      }
-
-      .game-container {
-        padding: 10px;
-      }
-
-      .battle-arena {
-        padding: 16px 10px;
-        background-size: contain !important;
-        background-repeat: no-repeat;
-        background-position: center top !important;
-        background-color: #1a0a0a;
-      }
-
-      .battle-field {
-        flex-direction: row;
-        align-items: flex-start;
-        gap: 8px;
-      }
-
-      .combatant {
-        flex: 1 1 0;
-        min-width: 0;
-      }
-
-      .combatant-image {
-        width: 100%;
-        max-width: 160px;
-        height: auto;
-        aspect-ratio: 1;
-        object-fit: contain;
-      }
-
-      .combatant-name {
-        font-size: 11px;
-        overflow-wrap: anywhere;
-      }
-
-      .combatant-info {
-        margin-top: 8px;
-      }
-
-      .battle-actions {
-        flex-wrap: wrap;
-      }
-
-      .action-btn {
-        min-width: 0;
-        padding: 12px;
-        font-size: 11px;
-      }
-    }
-
-      /* Compact battle viewport */
+    /* Compact battle viewport */
 
     body:has(#battleScreen.active) .header {
       padding: 8px 14px;
@@ -876,56 +752,6 @@
       font-size: 10px;
       margin-bottom: 4px;
       padding-bottom: 4px;
-    }
-
-    @media (max-width: 768px) {
-
-      body:has(#battleScreen.active) .header {
-        padding: 6px 10px;
-        gap: 5px;
-      }
-
-      body:has(#battleScreen.active) .game-container {
-        padding: 6px;
-      }
-
-      #battleScreen .battle-arena {
-        padding: 8px;
-      }
-
-      #battleScreen .round-number {
-        font-size: 18px;
-      }
-
-      #battleScreen .battle-field {
-        gap: 6px;
-        align-items: flex-start;
-      }
-
-      #battleScreen .combatant-image {
-        width: min(100%, 165px, 26dvh);
-        height: min(165px, 26dvh);
-      }
-
-      #battleScreen .combatant-name {
-        font-size: 10px;
-      }
-
-      #battleScreen .battle-actions {
-        flex-wrap: nowrap;
-        gap: 4px;
-      }
-
-      #battleScreen .action-btn {
-        flex: 1 1 0;
-        min-width: 0;
-        padding: 6px 3px;
-        font-size: 10px;
-      }
-
-      #battleScreen .battle-log {
-        max-height: min(120px, 17dvh);
-      }
     }
 
     /* Arcade round presentation */
@@ -1070,43 +896,262 @@
       }
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      #battleScreen .round-number.round-pop {
+        animation: none;
+      }
+    }
+
     @media (max-width: 768px) {
+      body {
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+      }
 
       .header {
-        padding: 6px 10px;
+        flex: 0 0 auto;
+        flex-wrap: wrap;
         gap: 5px;
+        padding: 6px 10px;
+      }
+
+      .logo-section {
+        flex: 1 1 100%;
+      }
+
+      .logo-img {
+        width: 38px;
+        height: 38px;
+      }
+
+      .game-title {
+        font-size: 14px;
+      }
+
+      .header-points {
+        margin-left: 0;
+        margin-right: auto;
+      }
+
+      .back-btn {
+        flex-shrink: 0;
+        margin-left: auto;
+        white-space: nowrap;
       }
 
       .game-container {
+        display: flex;
+        flex: 1 1 0;
+        width: 100%;
+        min-height: 0;
+        max-width: 100%;
         padding: 6px;
       }
 
-      .selection-screen {
+      .screen.active {
+        display: flex;
+        flex: 1 1 0;
+        width: 100%;
+        min-height: 0;
+      }
+
+      #selectionScreen .selection-screen {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        width: 100%;
+        min-height: 0;
         padding: 8px 4px;
       }
 
       .selection-title {
+        flex: 0 0 auto;
+        margin-bottom: 8px;
         font-size: 18px;
-        margin-bottom: 10px;
       }
 
-      .heroes-grid {
+      .selection-subtitle {
+        display: none;
+      }
+
+      #selectionScreen .heroes-grid {
+        display: grid;
+        flex: 1 1 auto;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-        margin-bottom: 10px;
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+        gap: clamp(8px, 1.5dvh, 14px);
+        width: 100%;
+        max-width: 560px;
+        min-height: 0;
+        margin: 0 auto;
       }
 
-      .hero-card {
-        padding: 8px;
+      #selectionScreen .hero-card {
+        display: flex;
+        min-height: 0;
+        flex-direction: column;
+        align-items: center;
+        padding: clamp(8px, 1.5dvh, 14px);
       }
 
-      .hero-image {
-        width: min(100%, 90px);
-        height: min(90px, 14vh);
+      #selectionScreen .hero-image {
+        width: min(100%, 17dvh, 150px);
+        height: min(17dvh, 150px);
+        margin: 0 auto clamp(4px, 1dvh, 8px);
       }
 
-      .hero-name {
+      #selectionScreen .hero-name {
         font-size: 11px;
+      }
+
+      #selectionScreen .hero-ability {
+        margin-bottom: 4px;
+      }
+
+      #selectionScreen .hero-stats {
+        width: 100%;
+        margin-top: 4px;
+      }
+
+      #selectionScreen .stat {
+        flex: 1 1 0;
+      }
+
+      #selectionScreen #startBattleBtn {
+        flex: 0 0 auto;
+        width: min(85%, 320px);
+        min-height: 48px;
+        margin: 12px auto 0;
+        padding: 10px 16px;
+        font-size: 14px;
+      }
+
+      #battleScreen .battle-screen {
+        display: flex;
+        flex: 1 1 auto;
+        min-height: 0;
+        padding: 0;
+      }
+
+      #battleScreen .battle-arena {
+        display: flex;
+        flex: 1 1 auto;
+        min-height: 0;
+        flex-direction: column;
+        padding: clamp(8px, 1.5dvh, 14px) 8px;
+        border-radius: 14px;
+        background-color: #1a0a0a;
+        background-repeat: no-repeat;
+        background-position: center !important;
+        background-size: cover !important;
+      }
+
+      #battleScreen .battle-header {
+        margin-bottom: 6px;
+      }
+
+      #battleScreen .battle-header.round-intro-active {
+        position: absolute;
+      }
+
+      #battleScreen .battle-field {
+        display: flex;
+        flex: 1 1 auto;
+        min-height: 0;
+        align-items: center;
+        gap: 4px;
+        margin-bottom: 0;
+      }
+
+      #battleScreen .combatant {
+        display: flex;
+        flex: 1 1 0;
+        min-width: 0;
+        flex-direction: column;
+        max-width: none;
+      }
+
+      #battleScreen .combatant-image {
+        width: min(100%, 32dvh, 240px);
+        height: min(32dvh, 240px);
+        object-fit: contain;
+      }
+
+      #battleScreen .battle-field > div:nth-child(2) {
+        flex: 0 0 auto;
+        font-size: clamp(24px, 8vw, 36px) !important;
+      }
+
+      #battleScreen .combatant-info {
+        width: 100%;
+        margin-top: 4px;
+      }
+
+      #battleScreen .combatant-name {
+        margin-bottom: 4px;
+        font-size: clamp(10px, 2.8vw, 13px);
+        overflow-wrap: anywhere;
+      }
+
+      #battleScreen .health-bar-container {
+        height: 24px;
+      }
+
+      #battleScreen .energy-bar-container {
+        height: 18px;
+        margin-top: 6px;
+      }
+
+      #battleScreen .health-bar-container,
+      #battleScreen .energy-bar-container {
+        position: relative;
+      }
+
+      #battleScreen .health-bar-container > .health-bar > span,
+      #battleScreen .energy-bar-container > .energy-bar > span {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 10px;
+        text-shadow: 1px 1px 2px #000, -1px -1px 2px #000;
+        z-index: 2;
+        pointer-events: none;
+      }
+
+      #battleScreen .battle-actions {
+        flex-wrap: nowrap;
+        gap: 5px;
+        margin-top: clamp(8px, 1.5dvh, 14px);
+      }
+
+      #battleScreen .action-btn {
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 48px;
+        padding: 6px 3px;
+        font-size: clamp(9px, 2.7vw, 12px);
+        line-height: 1.2;
+      }
+
+      #battleScreen .battle-log {
+        flex: 0 1 clamp(92px, 17dvh, 170px);
+        min-height: 92px;
+        max-height: min(22dvh, 180px);
+        margin-top: clamp(8px, 1.5dvh, 14px);
+        padding: 8px;
+        overscroll-behavior: contain;
+      }
+
+      #battleScreen .log-entry {
+        margin-bottom: 4px;
+        padding-bottom: 4px;
+        font-size: 10px;
+        line-height: 1.4;
       }
 
       .result-title {
@@ -1118,18 +1163,13 @@
       }
 
       .stat-row {
+        gap: 8px;
         font-size: 11px;
       }
 
       .result-btn {
         padding: 10px 12px;
         font-size: 11px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      #battleScreen .round-number.round-pop {
-        animation: none;
       }
     }
 

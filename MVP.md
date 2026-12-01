@@ -43,7 +43,11 @@ infraestructura de distribución audiovisual.
 - Nuevos videojuegos.
 - Rediseño integral.
 - Inteligencia artificial.
-- Coleccionables digitales.
+- Coleccionables digitales persistentes (excepto el bono temporal por monedas de Marvel Combat Simulator,
+  sin inventario ni persistencia).
+- Nuevas mecánicas generales en minijuegos (excepto el canje temporal de puntos por ataques,
+  el daño de los ataques especiales de Spider-Man, Wolverine y Mr. Fantastic, y el ataque final
+  de ronda 3 en Marvel Combat Simulator).
 - Cuentas de usuario.
 - PWA.
 - Nuevas funcionalidades de Shorts.

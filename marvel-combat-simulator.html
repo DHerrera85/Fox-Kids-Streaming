@@ -71,6 +71,18 @@
       font-size: 14px;
     }
 
+    .points-shop-btn {
+      padding: 6px 9px;
+      border: 1px solid #FFD200;
+      border-radius: 8px;
+      background: rgba(226,0,0,0.8);
+      color: #FFD200;
+      font: inherit;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
     .header-tier {
       font-size: 16px;
       color: #FFD200;
@@ -507,6 +519,145 @@
       border-color: #ff00ff;
     }
 
+    .coin-reward {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px auto;
+      color: #FFD200;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .coin-reward[hidden],
+    #coinBonusRow[hidden] {
+      display: none;
+    }
+
+    .coin-icon {
+      display: inline-flex;
+      width: 28px;
+      height: 28px;
+      flex: 0 0 28px;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid #fff0a6;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff27a, #ffb800 68%, #d97900);
+      box-shadow: 0 0 10px rgba(255, 210, 0, 0.65), inset 0 0 0 2px #e58b00;
+    }
+
+    .attack-shop-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: rgba(0,0,0,0.82);
+    }
+
+    .attack-shop-overlay[hidden],
+    .attack-shop-item[hidden] {
+      display: none;
+    }
+
+    .attack-shop-dialog {
+      width: min(100%, 520px);
+      max-height: min(90vh, 90dvh);
+      overflow-y: auto;
+      padding: 20px;
+      border: 3px solid #FFD200;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #250808, #090909);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.7);
+    }
+
+    .attack-shop-header,
+    .attack-shop-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .attack-shop-header h2 {
+      margin: 0;
+      color: #FFD200;
+      font-size: 20px;
+    }
+
+    .attack-shop-intro,
+    .attack-shop-item p {
+      color: #ddd;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .attack-shop-balance {
+      color: #FFD200;
+      font-weight: 900;
+    }
+
+    .attack-shop-item {
+      margin-top: 10px;
+      padding: 12px;
+      border: 1px solid rgba(255,210,0,0.35);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.04);
+    }
+
+    .attack-shop-item h3,
+    .attack-shop-item p {
+      margin: 0;
+    }
+
+    .attack-shop-item h3 {
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .attack-shop-item p {
+      margin-top: 4px;
+      font-size: 11px;
+    }
+
+    .attack-shop-buy,
+    .attack-shop-close {
+      flex: 0 0 auto;
+      padding: 9px 12px;
+      border: 2px solid #FFD200;
+      border-radius: 9px;
+      background: #b00000;
+      color: #FFD200;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .attack-shop-buy:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .attack-shop-feedback {
+      min-height: 20px;
+      margin: 12px 0;
+      color: #8dff8d;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .attack-shop-feedback.error {
+      color: #ff7777;
+    }
+
+    .attack-shop-close {
+      display: block;
+      margin: 0 0 0 auto;
+      background: transparent;
+    }
+
     /* Battle Log */
     .battle-log {
       background: rgba(0,0,0,0.7);
@@ -915,7 +1066,10 @@
       .start-battle-btn,
       .action-btn,
       .result-btn,
-      .back-btn {
+      .back-btn,
+      .points-shop-btn,
+      .attack-shop-buy,
+      .attack-shop-close {
         touch-action: manipulation;
       }
 
@@ -1154,6 +1308,14 @@
         line-height: 1.2;
       }
 
+      #battleScreen .battle-actions.has-final-attack {
+        flex-wrap: wrap;
+      }
+
+      #battleScreen .battle-actions.has-final-attack #finalAttackBtn {
+        flex: 1 0 100%;
+      }
+
       #battleScreen .battle-log {
         flex: 0 1 clamp(92px, 17dvh, 170px);
         min-height: 92px;
@@ -1228,6 +1390,7 @@
     <div class="header-points" id="marvel-points-display" style="display:none;">
       <i class="fas fa-star header-tier" id="marvel-tier-icon">★</i>
       <span class="header-points-value" id="marvel-points-value">0</span>
+      <button class="points-shop-btn" id="openAttackShopBtn" type="button" hidden>Canjear</button>
     </div>
     <a href="index.html" class="back-btn">◀ Volver</a>
   </div>
@@ -1300,7 +1463,9 @@
           <!-- Battle Actions -->
           <div class="battle-actions">
             <button class="action-btn" id="attackBtn">⚔ Ataque</button>
-            <button class="action-btn special" id="specialBtn">✨ Especial</button>
+            <button class="action-btn special" id="specialBtn">✨ Especial 50⚡</button>
+            <button class="action-btn special" id="specialLightBtn">✨ Especial 25⚡</button>
+            <button class="action-btn special" id="finalAttackBtn" type="button" hidden>💥 Ataque final 100⚡</button>
             <button class="action-btn" id="defendBtn">🛡 Defender</button>
           </div>
 
@@ -1310,6 +1475,7 @@
           </div>
         </div>
       </div>
+
     </div>
 
     <!-- Round Result Screen -->
@@ -1332,10 +1498,16 @@
           </div>
         </div>
 
+        <div class="coin-reward" id="roundCoinReward" hidden aria-live="polite">
+          <span class="coin-icon" aria-hidden="true"></span>
+          <span id="roundCoinRewardText"></span>
+        </div>
+
         <div class="result-actions" id="roundResultActions">
           <button class="result-btn" id="nextRoundBtn">▶ Siguiente Ronda</button>
         </div>
       </div>
+
     </div>
 
     <!-- Final Result Screen -->
@@ -1356,6 +1528,10 @@
             <span class="label">Puntos Ganados:</span>
             <span class="value" id="pointsEarned">+50</span>
           </div>
+          <div class="stat-row" id="coinBonusRow" hidden>
+            <span class="label">Monedas:</span>
+            <span class="value" id="coinBonusText"></span>
+          </div>
         </div>
 
         <div class="result-actions">
@@ -1363,6 +1539,39 @@
           <a href="index.html" class="result-btn secondary">◀ Volver al Inicio</a>
         </div>
       </div>
+    </div>
+
+    <div class="attack-shop-overlay" id="attackShopModal" hidden>
+      <section class="attack-shop-dialog" role="dialog" aria-modal="true" aria-labelledby="attackShopTitle">
+        <div class="attack-shop-header">
+          <h2 id="attackShopTitle">Canje de ataques</h2>
+        </div>
+        <p class="attack-shop-intro">Canjeá puntos una vez por partida. Los ataques desbloqueados siguen consumiendo energía.</p>
+        <p class="attack-shop-balance" id="attackShopBalance">Puntos disponibles: —</p>
+        <div class="attack-shop-item" id="lightAttackShopItem">
+          <div>
+            <h3>Ataque especial · 25⚡</h3>
+            <p id="lightAttackDescription">100 puntos · Uso limitado solo por energía.</p>
+          </div>
+          <button class="attack-shop-buy" id="buyLightAttackBtn" type="button">Canjear</button>
+        </div>
+        <div class="attack-shop-item" id="strongAttackShopItem">
+          <div>
+            <h3>Ataque especial · 50⚡</h3>
+            <p id="strongAttackDescription">200 puntos · Hasta 3 usos por ronda.</p>
+          </div>
+          <button class="attack-shop-buy" id="buyStrongAttackBtn" type="button">Canjear</button>
+        </div>
+        <div class="attack-shop-item" id="finalAttackShopItem" hidden>
+          <div>
+            <h3>Ataque final · 100⚡</h3>
+            <p id="finalAttackDescription">200 puntos · Disponible para la ronda 3, una vez y con doble potencia.</p>
+          </div>
+          <button class="attack-shop-buy" id="buyFinalAttackBtn" type="button">Canjear</button>
+        </div>
+        <p class="attack-shop-feedback" id="attackShopFeedback" role="status" aria-live="polite"></p>
+        <button class="attack-shop-close" id="closeAttackShopBtn" type="button">Cerrar</button>
+      </section>
     </div>
   </div>
 
@@ -1544,6 +1753,11 @@
       });
     }
 
+    function playCoinSound() {
+      playSound(988, 0.08, 'square', 0.18);
+      setTimeout(() => playSound(1318, 0.1, 'square', 0.18), 80);
+    }
+
     function playDefeatSound() {
       // Buzzer de fallo
       if (!audioContext) initAudio();
@@ -1590,6 +1804,35 @@
       { id: 'galactus', name: 'Galactus', image: 'img/games/combat-simulator/galactus-villain-300px-300px-hero.png', hp: 200, attack: 35, defense: 25 }
     ];
 
+    const attackShopProducts = {
+      specialLight: {
+        cost: 100,
+        itemId: 'lightAttackShopItem',
+        buttonId: 'buyLightAttackBtn',
+        descriptionId: 'lightAttackDescription',
+        description: '100 puntos · Uso limitado solo por energía.'
+      },
+      special: {
+        cost: 200,
+        itemId: 'strongAttackShopItem',
+        buttonId: 'buyStrongAttackBtn',
+        descriptionId: 'strongAttackDescription',
+        description: '200 puntos · Hasta 3 usos por ronda.'
+      },
+      final: {
+        cost: 200,
+        itemId: 'finalAttackShopItem',
+        buttonId: 'buyFinalAttackBtn',
+        descriptionId: 'finalAttackDescription',
+        description: '200 puntos · Disponible para la ronda 3, una vez y con doble potencia.'
+      }
+    };
+    const unlockedAttacks = {
+      specialLight: false,
+      special: false,
+      final: false
+    };
+
     // Game State
     let selectedHero = null;
     let currentEnemy = null;
@@ -1603,6 +1846,10 @@
     let totalDamageDealt = 0;
     let roundDamageDealt = 0;
     let specialCharges = 3;
+    let finalAttackUsed = false;
+    let coinsCollected = 0;
+    let lastCoinAwardedRound = 0;
+    let shopReturnFocus = null;
     
     // Combo System
     let playerCombo = 0;
@@ -1616,9 +1863,11 @@
     // Special Effects
     let enemyAttackReduced = false;
     let enemyAttackReducedTurns = 0;
+    let enemyAttackReduction = 0.5;
     let playerDefenseBoost = false;
     let playerDefenseBoostTurns = 0;
     let nextEnemyAttackReduced = false;
+    let nextEnemyAttackReduction = 0.75;
 
     // Initialize
     function init() {
@@ -1626,8 +1875,24 @@
       document.getElementById('startBattleBtn').addEventListener('click', startBattle);
       document.getElementById('attackBtn').addEventListener('click', () => playerAction('attack'));
       document.getElementById('specialBtn').addEventListener('click', () => playerAction('special'));
+      document.getElementById('specialLightBtn').addEventListener('click', () => playerAction('specialLight'));
+      document.getElementById('finalAttackBtn').addEventListener('click', () => playerAction('final'));
       document.getElementById('defendBtn').addEventListener('click', () => playerAction('defend'));
       document.getElementById('nextRoundBtn').addEventListener('click', nextRound);
+      document.getElementById('openAttackShopBtn').addEventListener('click', openAttackShop);
+      document.getElementById('buyLightAttackBtn').addEventListener('click', () => purchaseAttack('specialLight'));
+      document.getElementById('buyStrongAttackBtn').addEventListener('click', () => purchaseAttack('special'));
+      document.getElementById('buyFinalAttackBtn').addEventListener('click', () => purchaseAttack('final'));
+      document.getElementById('closeAttackShopBtn').addEventListener('click', closeAttackShop);
+      document.getElementById('attackShopModal').addEventListener('click', event => {
+        if (event.target.id === 'attackShopModal') closeAttackShop();
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !document.getElementById('attackShopModal').hidden) {
+          closeAttackShop();
+        }
+      });
+      updateShopAvailability();
     }
 
     function loadHeroes() {
@@ -1670,6 +1935,126 @@
       cardElement.classList.add('selected');
       selectedHero = hero;
       document.getElementById('startBattleBtn').disabled = false;
+    }
+
+    function getPointsAccount() {
+      if (typeof FoxKidsGameSystem === 'undefined' ||
+          typeof FoxKidsGameSystem.getUser !== 'function' ||
+          typeof FoxKidsGameSystem.removePoints !== 'function') return null;
+
+      const user = FoxKidsGameSystem.getUser();
+      return user && Number.isFinite(user.totalPoints) ? user : null;
+    }
+
+    function setAttackShopFeedback(message, isError = false) {
+      const feedback = document.getElementById('attackShopFeedback');
+      feedback.textContent = message;
+      feedback.classList.toggle('error', isError);
+    }
+
+    function renderAttackShop() {
+      const user = getPointsAccount();
+      const balance = user ? user.totalPoints : 0;
+      document.getElementById('attackShopBalance').textContent = user
+        ? `Puntos disponibles: ${balance.toLocaleString()}`
+        : 'Puntos disponibles: no se pudo leer el saldo';
+
+      Object.entries(attackShopProducts).forEach(([attackId, product]) => {
+        const item = document.getElementById(product.itemId);
+        const button = document.getElementById(product.buttonId);
+        document.getElementById(product.descriptionId).textContent = product.description;
+        item.hidden = attackId === 'final' && round < 2;
+
+        if (item.hidden) {
+          button.disabled = true;
+          return;
+        }
+
+        if (unlockedAttacks[attackId]) {
+          button.textContent = 'Desbloqueado';
+          button.disabled = true;
+        } else if (!user) {
+          button.textContent = 'No disponible';
+          button.disabled = true;
+        } else if (balance < product.cost) {
+          button.textContent = `Faltan ${product.cost - balance}`;
+          button.disabled = true;
+        } else {
+          button.textContent = `Canjear ${product.cost}`;
+          button.disabled = false;
+        }
+      });
+
+      if (!user) {
+        setAttackShopFeedback('No se pudo consultar o actualizar el saldo de puntos.', true);
+      }
+    }
+
+    function updateShopAvailability() {
+      const activeScreen = document.querySelector('.screen.active');
+      const shopAvailable = activeScreen &&
+        ['selectionScreen', 'roundResultScreen'].includes(activeScreen.id);
+      document.getElementById('openAttackShopBtn').hidden = !shopAvailable;
+    }
+
+    function openAttackShop() {
+      const activeScreen = document.querySelector('.screen.active');
+      if (!activeScreen || !['selectionScreen', 'roundResultScreen'].includes(activeScreen.id)) return;
+
+      shopReturnFocus = document.activeElement;
+      setAttackShopFeedback('');
+      renderAttackShop();
+      const modal = document.getElementById('attackShopModal');
+      modal.hidden = false;
+      document.getElementById('closeAttackShopBtn').focus();
+    }
+
+    function closeAttackShop() {
+      document.getElementById('attackShopModal').hidden = true;
+      if (shopReturnFocus && typeof shopReturnFocus.focus === 'function') {
+        shopReturnFocus.focus();
+      }
+      shopReturnFocus = null;
+    }
+
+    function purchaseAttack(attackId) {
+      const product = attackShopProducts[attackId];
+      if (!product) {
+        setAttackShopFeedback('Ese ataque no está disponible para canje.', true);
+        return;
+      }
+      if (unlockedAttacks[attackId]) {
+        setAttackShopFeedback('Ese ataque ya está desbloqueado para esta partida.');
+        return;
+      }
+      if (attackId === 'final' &&
+          (round !== 2 || !document.getElementById('roundResultScreen').classList.contains('active'))) {
+        setAttackShopFeedback('El ataque final se puede canjear al pasar de la ronda 2 a la 3.', true);
+        return;
+      }
+
+      const user = getPointsAccount();
+      if (!user) {
+        renderAttackShop();
+        return;
+      }
+      if (user.totalPoints < product.cost) {
+        setAttackShopFeedback(`Necesitás ${product.cost - user.totalPoints} puntos más para este ataque.`, true);
+        renderAttackShop();
+        return;
+      }
+
+      const pointsRemoved = FoxKidsGameSystem.removePoints(product.cost, `marvel-combat-unlock-${attackId}`);
+      if (!pointsRemoved) {
+        renderAttackShop();
+        setAttackShopFeedback('No se pudo completar el canje. Revisá tu saldo e intentá otra vez.', true);
+        return;
+      }
+
+      unlockedAttacks[attackId] = true;
+      renderAttackShop();
+      setAttackShopFeedback(`Ataque desbloqueado para esta partida por ${product.cost} puntos.`);
+      updateSpecialButtons();
     }
 
         let roundIntroActive = false;
@@ -1717,6 +2102,10 @@
 
     function startBattle() {
       if (!selectedHero) return;
+      if (round === 1) {
+        coinsCollected = 0;
+        lastCoinAwardedRound = 0;
+      }
 
       // Select random enemy based on round - more difficult as round increases
       let availableVillains = villains;
@@ -1737,17 +2126,18 @@
       battleArena.style.backgroundPosition = 'center';
 
       // Initialize HP
-      if (round === 1) playerHP = selectedHero.hp;
-      playerMaxHP = selectedHero.hp;
+      playerMaxHP = currentEnemy.hp;
+      playerHP = playerMaxHP;
       enemyHP = currentEnemy.hp;
       enemyMaxHP = currentEnemy.hp;
       isDefending = false;
       specialCharges = 3;
+      if (round === 3) finalAttackUsed = false;
       roundDamageDealt = 0;
       
       // Initialize Combo/Energy System
       playerCombo = 0;
-      playerEnergy = 0;
+      if (round === 1) playerEnergy = playerMaxEnergy;
       enemyCombo = 0;
       enemyEnergy = 0;
       lastActionWasAttack = false;
@@ -1760,6 +2150,8 @@
       document.getElementById('roundNumber').textContent = `Ronda ${round}`;
 
       updateHealthBars();
+      updateEnergyBars();
+      updateSpecialButtons();
       updateBattleLog('¡Combate iniciado! ' + selectedHero.name + ' vs ' + currentEnemy.name);
       
       showScreen('battleScreen');
@@ -1793,24 +2185,50 @@
         if (playerEnergy >= playerMaxEnergy) {
           setTimeout(playEnergyFullSound, 100);
         }
-      } else if (action === 'special') {
-        if (specialCharges > 0 && playerEnergy >= 50) {
-          playerCombo = 0; // Reset combo al usar especial
-          playerEnergy = Math.max(0, playerEnergy - 50);
-          specialCharges--;
-          playSpecialSound();
-          
-          // Ejecutar habilidad especial según el héroe
-          executeHeroAbility(selectedHero.id);
-          
-          if (specialCharges === 0) {
-            document.getElementById('specialBtn').disabled = true;
-          }
-        } else if (playerEnergy < 50) {
-          updateBattleLog(`¡Energía insuficiente! Se necesitan 50 puntos de energía`, 'warning');
+      } else if (action === 'special' || action === 'specialLight') {
+        const isLightSpecial = action === 'specialLight';
+        const attackId = isLightSpecial ? 'specialLight' : 'special';
+        const energyCost = isLightSpecial ? 25 : 50;
+        if (!unlockedAttacks[attackId]) {
+          updateBattleLog('Canjeá este ataque con tus puntos para poder usarlo.', 'warning');
           enableActions();
           return;
         }
+        if ((isLightSpecial || specialCharges > 0) && playerEnergy >= energyCost) {
+          playerCombo = 0; // Reset combo al usar especial
+          playerEnergy = Math.max(0, playerEnergy - energyCost);
+          if (!isLightSpecial) specialCharges--;
+          playSpecialSound();
+          
+          // Ejecutar habilidad especial según el héroe
+          executeHeroAbility(selectedHero.id, isLightSpecial ? 0.5 : 1);
+          
+        } else if (playerEnergy < energyCost) {
+          updateBattleLog(`¡Energía insuficiente! Se necesitan ${energyCost} puntos de energía`, 'warning');
+          enableActions();
+          return;
+        } else if (specialCharges <= 0) {
+          updateBattleLog('¡No quedan usos del especial de 50 puntos en esta ronda!', 'warning');
+          enableActions();
+          return;
+        }
+        lastActionWasAttack = false;
+      } else if (action === 'final') {
+        if (!unlockedAttacks.final || round !== 3 || finalAttackUsed) {
+          updateBattleLog('El ataque final no está disponible.', 'warning');
+          enableActions();
+          return;
+        }
+        if (playerEnergy < 100) {
+          updateBattleLog('¡Energía insuficiente! El ataque final necesita 100 puntos de energía.', 'warning');
+          enableActions();
+          return;
+        }
+        playerCombo = 0;
+        playerEnergy = Math.max(0, playerEnergy - 100);
+        finalAttackUsed = true;
+        playSpecialSound();
+        executeHeroAbility(selectedHero.id, 2);
         lastActionWasAttack = false;
       } else if (action === 'defend') {
         isDefending = true;
@@ -1842,22 +2260,28 @@
       }, 1000);
     }
 
-    function executeHeroAbility(heroId) {
+    function executeHeroAbility(heroId, powerScale = 1) {
+      const directDamage = Math.floor(50 * powerScale);
+
       switch(heroId) {
         case 'spiderman': {
-          // Telaraña: Reduce ataque enemigo 50%
+          const reductionPercent = Math.min(100, Math.round(50 * powerScale));
           enemyAttackReduced = true;
           enemyAttackReducedTurns = 1;
-          updateBattleLog(`¡${selectedHero.name} lanza una telaraña! ¡El ataque de ${currentEnemy.name} se reduce 50%!`, 'critical');
+          enemyAttackReduction = reductionPercent / 100;
+          dealDamage('enemy', directDamage);
+          updateBattleLog(`${powerScale > 1 ? '¡ATAQUE FINAL! ' : ''}¡${selectedHero.name} lanza una telaraña e inflige ${directDamage} de daño! ¡El ataque de ${currentEnemy.name} se reduce ${reductionPercent}%!`, 'critical');
           animateAttack('player');
           break;
         }
         case 'wolverine': {
           // Regeneración: Recupera HP + Energía
-          const hpRestore = 25;
+          const hpRestore = Math.floor(25 * powerScale);
+          const energyRestore = Math.floor(30 * powerScale);
           playerHP = Math.min(playerMaxHP, playerHP + hpRestore);
-          playerEnergy = Math.min(playerMaxEnergy, playerEnergy + 30);
-          updateBattleLog(`¡${selectedHero.name} se regenera! Recupera ${hpRestore} HP + 30 de energía!`, 'heal');
+          playerEnergy = Math.min(playerMaxEnergy, playerEnergy + energyRestore);
+          dealDamage('enemy', directDamage);
+          updateBattleLog(`${powerScale > 1 ? '¡ATAQUE FINAL! ' : ''}¡${selectedHero.name} se regenera e inflige ${directDamage} de daño! Recupera ${hpRestore} HP + ${energyRestore} de energía!`, 'heal');
           animateAttack('player');
           updateHealthBars();
           updateEnergyBars();
@@ -1865,10 +2289,16 @@
         }
         case 'cyclops': {
           // Rayo Óptico: Crítico garantizado + daño 1.5x
-          const damage = calculateDamage(selectedHero.special, currentEnemy.defense, true, 2);
+          let damage = calculateDamage(selectedHero.special, currentEnemy.defense, true, 2);
+          if (powerScale !== 1) damage = Math.max(5, Math.floor(damage * powerScale));
           dealDamage('enemy', damage);
           animateAttack('player');
-          updateBattleLog(`¡${selectedHero.name} dispara su Rayo Óptico! ¡CRÍTICO GARANTIZADO! ${damage} de daño!`, 'critical');
+          const attackMessage = powerScale < 1
+            ? 'Ataque reducido. '
+            : powerScale > 1
+              ? '¡ATAQUE FINAL! '
+              : '¡CRÍTICO GARANTIZADO! ';
+          updateBattleLog(`¡${selectedHero.name} dispara su Rayo Óptico! ${attackMessage}${damage} de daño!`, 'critical');
           playCriticalSound();
           break;
         }
@@ -1877,7 +2307,9 @@
           playerDefenseBoost = true;
           playerDefenseBoostTurns = 1;
           nextEnemyAttackReduced = true;
-          updateBattleLog(`¡${selectedHero.name} crea una barrera elástica! ¡Reduce el próximo ataque 75%!`, 'critical');
+          nextEnemyAttackReduction = Math.min(1, 0.75 * powerScale);
+          dealDamage('enemy', directDamage);
+          updateBattleLog(`${powerScale > 1 ? '¡ATAQUE FINAL! ' : ''}¡${selectedHero.name} ataca con su barrera elástica e inflige ${directDamage} de daño! ¡Reduce el próximo ataque ${Math.round(nextEnemyAttackReduction * 100)}%!`, 'critical');
           animateAttack('player');
           break;
         }
@@ -1896,21 +2328,24 @@
         
         // Aplicar reducción de ataque si está activa
         if (enemyAttackReduced) {
-          comboMultiplier *= 0.5;
+          comboMultiplier *= 1 - enemyAttackReduction;
           updateBattleLog(`¡El ataque de ${currentEnemy.name} está reducido por la telaraña!`, 'heal');
           enemyAttackReducedTurns--;
           if (enemyAttackReducedTurns <= 0) {
             enemyAttackReduced = false;
+            enemyAttackReduction = 0.5;
           }
         }
         
         let damage = calculateDamage(currentEnemy.attack, selectedHero.defense, false, comboMultiplier);
+        if (comboMultiplier === 0) damage = 0;
         
         // Aplicar reducción de siguiente ataque (Barrera Elástica)
         if (nextEnemyAttackReduced) {
-          damage = Math.floor(damage * 0.25);
+          damage = Math.floor(damage * (1 - nextEnemyAttackReduction));
           updateBattleLog(`¡La barrera elástica reduce el ataque a ${damage}!`, 'heal');
           nextEnemyAttackReduced = false;
+          nextEnemyAttackReduction = 0.75;
         }
         
         if (isDefending) {
@@ -2064,28 +2499,63 @@
     function disableActions() {
       document.getElementById('attackBtn').disabled = true;
       document.getElementById('specialBtn').disabled = true;
+      document.getElementById('specialLightBtn').disabled = true;
+      document.getElementById('finalAttackBtn').disabled = true;
       document.getElementById('defendBtn').disabled = true;
     }
 
     function enableActions() {
       if (roundIntroActive) return;
       document.getElementById('attackBtn').disabled = false;
-      if (specialCharges > 0) {
-        document.getElementById('specialBtn').disabled = false;
-      }
+      updateSpecialButtons();
       document.getElementById('defendBtn').disabled = false;
+    }
+
+    function updateSpecialButtons() {
+      document.getElementById('specialBtn').disabled =
+        !unlockedAttacks.special || specialCharges <= 0 || playerEnergy < 50;
+      document.getElementById('specialLightBtn').disabled =
+        !unlockedAttacks.specialLight || playerEnergy < 25;
+
+      const finalButton = document.getElementById('finalAttackBtn');
+      const finalAvailable = round === 3 && unlockedAttacks.final;
+      finalButton.hidden = !finalAvailable;
+      finalButton.disabled = !finalAvailable || finalAttackUsed || playerEnergy < 100;
+      document.querySelector('#battleScreen .battle-actions')
+        .classList.toggle('has-final-attack', finalAvailable);
+    }
+
+    function getCoinBonusPercent() {
+      return Math.min(coinsCollected * 5, 20);
+    }
+
+    function applyCoinBonus(points) {
+      return Math.round(points * (1 + getCoinBonusPercent() / 100));
+    }
+
+    function updateCoinBonusDisplay() {
+      const coinBonusRow = document.getElementById('coinBonusRow');
+      if (coinsCollected === 0) {
+        coinBonusRow.hidden = true;
+        return;
+      }
+
+      document.getElementById('coinBonusText').textContent =
+        `${coinsCollected} ${coinsCollected === 1 ? 'moneda' : 'monedas'} (+${getCoinBonusPercent()}%)`;
+      coinBonusRow.hidden = false;
     }
 
     function endBattle(victory) {
       if (!victory) {
         // Player was defeated
         playDefeatSound();
-        const points = 20;
+        const points = applyCoinBonus(20);
         document.getElementById('resultTitle').textContent = 'Derrota';
         document.getElementById('resultTitle').className = 'result-title defeat';
         document.getElementById('totalRounds').textContent = round - 1;
         document.getElementById('totalDamage').textContent = totalDamageDealt;
         document.getElementById('pointsEarned').textContent = '+' + points;
+        updateCoinBonusDisplay();
         
         // GAMIFICACIÓN: Registrar puntos por derrota
         if(typeof FoxKidsGameSystem !== 'undefined' && FoxKidsGameSystem.addPoints) {
@@ -2094,6 +2564,8 @@
             opponent: currentEnemy.name,
             roundsReached: round - 1,
             damageDealt: totalDamageDealt,
+            coinsCollected,
+            coinBonusPercent: getCoinBonusPercent(),
             victory: false,
             timestamp: new Date().toISOString()
           });
@@ -2103,6 +2575,11 @@
       } else {
         // Player won this round
         playVictorySound();
+        if (lastCoinAwardedRound !== round) {
+          lastCoinAwardedRound = round;
+          coinsCollected = Math.min(4, coinsCollected + 1);
+          setTimeout(playCoinSound, 350);
+        }
         const damageThisRound = roundDamageDealt;
         const hpLeft = playerHP;
         
@@ -2112,15 +2589,20 @@
           document.getElementById('roundNumber2').textContent = round;
           document.getElementById('roundDamage').textContent = damageThisRound;
           document.getElementById('roundHPLeft').textContent = hpLeft;
+          document.getElementById('roundCoinRewardText').textContent =
+            `+1 moneda · +${getCoinBonusPercent()}% acumulado para los puntos`;
+          document.getElementById('roundCoinReward').hidden = false;
           setTimeout(() => showScreen('roundResultScreen'), 500);
         } else {
           // Final victory - completed all rounds
-          const points = 40 + Math.round(totalDamageDealt * 0.04);
+          const basePoints = 40 + Math.round(totalDamageDealt * 0.04);
+          const points = applyCoinBonus(basePoints);
           document.getElementById('resultTitle').textContent = '¡Victoria Total!';
           document.getElementById('resultTitle').className = 'result-title victory';
           document.getElementById('totalRounds').textContent = round;
           document.getElementById('totalDamage').textContent = totalDamageDealt;
           document.getElementById('pointsEarned').textContent = '+' + points;
+          updateCoinBonusDisplay();
           
           // GAMIFICACIÓN: Registrar puntos por victoria total
           if(typeof FoxKidsGameSystem !== 'undefined' && FoxKidsGameSystem.addPoints) {
@@ -2129,6 +2611,8 @@
               opponent: currentEnemy.name,
               roundsCompleted: maxRounds,
               damageDealt: totalDamageDealt,
+              coinsCollected,
+              coinBonusPercent: getCoinBonusPercent(),
               victory: true,
               perfectedRounds: round === maxRounds ? maxRounds : round - 1,
               timestamp: new Date().toISOString()
@@ -2143,23 +2627,26 @@
     function nextRound() {
       if (round >= maxRounds || playerHP <= 0 ||
           !document.getElementById('roundResultScreen').classList.contains('active')) return;
+      if (round === 1) {
+        playerEnergy = Math.min(playerMaxEnergy, Math.max(playerEnergy, playerMaxEnergy * 0.8));
+      } else {
+        playerEnergy = Math.min(playerMaxEnergy, Math.max(playerEnergy, playerMaxEnergy * 0.7));
+      }
       round++;
       roundDamageDealt = 0;
-      // Keep player HP for next round
-      // Preserve remaining HP without changing hero stats.
       // Clear battle log
       document.getElementById('battleLog').innerHTML = '<div class="log-entry">¡Combate iniciado!</div>';
-      // Re-enable special button
-      document.getElementById('specialBtn').disabled = false;
       // Reset combos for new round
       playerCombo = 0;
       enemyCombo = 0;
       // Reset special effects
       enemyAttackReduced = false;
       enemyAttackReducedTurns = 0;
+      enemyAttackReduction = 0.5;
       playerDefenseBoost = false;
       playerDefenseBoostTurns = 0;
       nextEnemyAttackReduced = false;
+      nextEnemyAttackReduction = 0.75;
       startBattle();
       // Enable actions after battle starts
       setTimeout(() => {
@@ -2170,6 +2657,7 @@
     function showScreen(screenId) {
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       document.getElementById(screenId).classList.add('active');
+      updateShopAvailability();
     }
 
     // GAMIFICACIÓN: Inicializar display de puntos

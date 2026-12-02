@@ -1546,21 +1546,28 @@
         <div class="attack-shop-header">
           <h2 id="attackShopTitle">Canje de ataques</h2>
         </div>
-        <p class="attack-shop-intro">Canjeá puntos una vez por partida. Los ataques desbloqueados siguen consumiendo energía.</p>
+        <p class="attack-shop-intro">Los ataques especiales se habilitan con energía. Durante el combate, canjeá puntos si te falta energía o para activar la superprotección.</p>
         <p class="attack-shop-balance" id="attackShopBalance">Puntos disponibles: —</p>
         <div class="attack-shop-item" id="lightAttackShopItem">
           <div>
             <h3>Ataque especial · 25⚡</h3>
-            <p id="lightAttackDescription">100 puntos · Uso limitado solo por energía.</p>
+            <p id="lightAttackDescription">100 puntos · Un uso inmediato sin consumir energía si te faltan 25⚡.</p>
           </div>
           <button class="attack-shop-buy" id="buyLightAttackBtn" type="button">Canjear</button>
         </div>
         <div class="attack-shop-item" id="strongAttackShopItem">
           <div>
             <h3>Ataque especial · 50⚡</h3>
-            <p id="strongAttackDescription">200 puntos · Hasta 3 usos por ronda.</p>
+            <p id="strongAttackDescription">200 puntos · Un uso inmediato sin consumir energía si te faltan 50⚡. Máximo 3 usos por ronda.</p>
           </div>
           <button class="attack-shop-buy" id="buyStrongAttackBtn" type="button">Canjear</button>
+        </div>
+        <div class="attack-shop-item" id="protectionShopItem">
+          <div>
+            <h3>Superprotección · 2 ataques</h3>
+            <p id="protectionDescription">200 puntos · Bloquea los próximos 2 ataques rivales, sin perder HP ni energía.</p>
+          </div>
+          <button class="attack-shop-buy" id="buyProtectionBtn" type="button">Canjear</button>
         </div>
         <div class="attack-shop-item" id="finalAttackShopItem" hidden>
           <div>
@@ -1817,7 +1824,14 @@
         itemId: 'strongAttackShopItem',
         buttonId: 'buyStrongAttackBtn',
         descriptionId: 'strongAttackDescription',
-        description: '200 puntos · Hasta 3 usos por ronda.'
+        description: '200 puntos · Un uso inmediato sin consumir energía si te faltan 50⚡. Máximo 3 usos por ronda.'
+      },
+      protection: {
+        cost: 200,
+        itemId: 'protectionShopItem',
+        buttonId: 'buyProtectionBtn',
+        descriptionId: 'protectionDescription',
+        description: '200 puntos · Bloquea los próximos 2 ataques rivales, sin perder HP ni energía.'
       },
       final: {
         cost: 200,
@@ -1828,9 +1842,11 @@
       }
     };
     const unlockedAttacks = {
-      specialLight: false,
-      special: false,
       final: false
+    };
+    const pointFundedSpecialUses = {
+      specialLight: 0,
+      special: 0
     };
 
     // Game State
@@ -1846,6 +1862,7 @@
     let totalDamageDealt = 0;
     let roundDamageDealt = 0;
     let specialCharges = 3;
+    let superProtectionHitsRemaining = 0;
     let finalAttackUsed = false;
     let coinsCollected = 0;
     let lastCoinAwardedRound = 0;
@@ -1882,6 +1899,7 @@
       document.getElementById('openAttackShopBtn').addEventListener('click', openAttackShop);
       document.getElementById('buyLightAttackBtn').addEventListener('click', () => purchaseAttack('specialLight'));
       document.getElementById('buyStrongAttackBtn').addEventListener('click', () => purchaseAttack('special'));
+      document.getElementById('buyProtectionBtn').addEventListener('click', () => purchaseAttack('protection'));
       document.getElementById('buyFinalAttackBtn').addEventListener('click', () => purchaseAttack('final'));
       document.getElementById('closeAttackShopBtn').addEventListener('click', closeAttackShop);
       document.getElementById('attackShopModal').addEventListener('click', event => {
@@ -1955,6 +1973,9 @@
     function renderAttackShop() {
       const user = getPointsAccount();
       const balance = user ? user.totalPoints : 0;
+      const activeScreen = document.querySelector('.screen.active');
+      const inBattle = activeScreen && activeScreen.id === 'battleScreen';
+      const inRoundResult = activeScreen && activeScreen.id === 'roundResultScreen';
       document.getElementById('attackShopBalance').textContent = user
         ? `Puntos disponibles: ${balance.toLocaleString()}`
         : 'Puntos disponibles: no se pudo leer el saldo';
@@ -1963,9 +1984,41 @@
         const item = document.getElementById(product.itemId);
         const button = document.getElementById(product.buttonId);
         document.getElementById(product.descriptionId).textContent = product.description;
-        item.hidden = attackId === 'final' && round < 2;
+        const isSpecial = attackId === 'specialLight' || attackId === 'special';
+        const energyCost = attackId === 'specialLight' ? 25 : 50;
+        item.hidden = attackId === 'final'
+          ? round < 2 || !inRoundResult
+          : attackId === 'protection'
+            ? !inBattle
+            : !inBattle || (playerEnergy >= energyCost && pointFundedSpecialUses[attackId] === 0);
 
         if (item.hidden) {
+          button.disabled = true;
+          return;
+        }
+
+        if (isSpecial) {
+          if (pointFundedSpecialUses[attackId] > 0) {
+            button.textContent = 'Uso ya canjeado';
+            button.disabled = true;
+          } else if (attackId === 'special' && specialCharges <= 0) {
+            button.textContent = 'Límite alcanzado';
+            button.disabled = true;
+          } else if (!user) {
+            button.textContent = 'No disponible';
+            button.disabled = true;
+          } else if (balance < product.cost) {
+            button.textContent = `Faltan ${product.cost - balance}`;
+            button.disabled = true;
+          } else {
+            button.textContent = `Canjear ${product.cost}`;
+            button.disabled = false;
+          }
+          return;
+        }
+
+        if (attackId === 'protection' && superProtectionHitsRemaining > 0) {
+          button.textContent = `Activa · ${superProtectionHitsRemaining} ataques`;
           button.disabled = true;
           return;
         }
@@ -1993,13 +2046,13 @@
     function updateShopAvailability() {
       const activeScreen = document.querySelector('.screen.active');
       const shopAvailable = activeScreen &&
-        ['selectionScreen', 'roundResultScreen'].includes(activeScreen.id);
+        ['battleScreen', 'roundResultScreen'].includes(activeScreen.id);
       document.getElementById('openAttackShopBtn').hidden = !shopAvailable;
     }
 
     function openAttackShop() {
       const activeScreen = document.querySelector('.screen.active');
-      if (!activeScreen || !['selectionScreen', 'roundResultScreen'].includes(activeScreen.id)) return;
+      if (!activeScreen || !['battleScreen', 'roundResultScreen'].includes(activeScreen.id)) return;
 
       shopReturnFocus = document.activeElement;
       setAttackShopFeedback('');
@@ -2023,8 +2076,37 @@
         setAttackShopFeedback('Ese ataque no está disponible para canje.', true);
         return;
       }
+      const activeScreen = document.querySelector('.screen.active');
+      const inBattle = activeScreen && activeScreen.id === 'battleScreen';
       if (unlockedAttacks[attackId]) {
         setAttackShopFeedback('Ese ataque ya está desbloqueado para esta partida.');
+        return;
+      }
+      if ((attackId === 'specialLight' || attackId === 'special') && !inBattle) {
+        setAttackShopFeedback('Los usos especiales se canjean durante el combate, cuando falta energía.', true);
+        return;
+      }
+      if (attackId === 'specialLight' || attackId === 'special') {
+        const energyCost = attackId === 'specialLight' ? 25 : 50;
+        if (playerEnergy >= energyCost) {
+          setAttackShopFeedback('Tenés energía suficiente: usá el botón especial sin gastar puntos.', true);
+          return;
+        }
+        if (pointFundedSpecialUses[attackId] > 0) {
+          setAttackShopFeedback('Ya tenés un uso canjeado disponible.');
+          return;
+        }
+        if (attackId === 'special' && specialCharges <= 0) {
+          setAttackShopFeedback('Ya alcanzaste el límite de 3 usos del especial de 50⚡ en esta ronda.', true);
+          return;
+        }
+      }
+      if (attackId === 'protection' && !inBattle) {
+        setAttackShopFeedback('La superprotección se canjea durante el combate.', true);
+        return;
+      }
+      if (attackId === 'protection' && superProtectionHitsRemaining > 0) {
+        setAttackShopFeedback('La superprotección ya está activa.');
         return;
       }
       if (attackId === 'final' &&
@@ -2044,16 +2126,30 @@
         return;
       }
 
-      const pointsRemoved = FoxKidsGameSystem.removePoints(product.cost, `marvel-combat-unlock-${attackId}`);
+      const pointsReason = attackId === 'final'
+        ? 'marvel-combat-unlock-final'
+        : `marvel-combat-combat-redemption-${attackId}`;
+      const pointsRemoved = FoxKidsGameSystem.removePoints(product.cost, pointsReason);
       if (!pointsRemoved) {
         renderAttackShop();
         setAttackShopFeedback('No se pudo completar el canje. Revisá tu saldo e intentá otra vez.', true);
         return;
       }
 
-      unlockedAttacks[attackId] = true;
+      if (attackId === 'specialLight' || attackId === 'special') {
+        pointFundedSpecialUses[attackId]++;
+      } else if (attackId === 'protection') {
+        superProtectionHitsRemaining = 2;
+      } else {
+        unlockedAttacks[attackId] = true;
+      }
       renderAttackShop();
-      setAttackShopFeedback(`Ataque desbloqueado para esta partida por ${product.cost} puntos.`);
+      const confirmation = attackId === 'protection'
+        ? 'Superprotección activada: bloquea los próximos 2 ataques rivales.'
+        : attackId === 'final'
+          ? `Ataque final desbloqueado para esta partida por ${product.cost} puntos.`
+          : `Un uso del especial quedó canjeado por ${product.cost} puntos; no consumirá energía.`;
+      setAttackShopFeedback(confirmation);
       updateSpecialButtons();
     }
 
@@ -2105,6 +2201,7 @@
       if (round === 1) {
         coinsCollected = 0;
         lastCoinAwardedRound = 0;
+        superProtectionHitsRemaining = 0;
       }
 
       // Select random enemy based on round - more difficult as round increases
@@ -2189,26 +2286,34 @@
         const isLightSpecial = action === 'specialLight';
         const attackId = isLightSpecial ? 'specialLight' : 'special';
         const energyCost = isLightSpecial ? 25 : 50;
-        if (!unlockedAttacks[attackId]) {
-          updateBattleLog('Canjeá este ataque con tus puntos para poder usarlo.', 'warning');
+        const hasEnergy = playerEnergy >= energyCost;
+        const hasPointFundedUse = pointFundedSpecialUses[attackId] > 0;
+        if (!isLightSpecial && specialCharges <= 0) {
+          updateBattleLog('¡No quedan usos del especial de 50 puntos en esta ronda!', 'warning');
           enableActions();
           return;
         }
-        if ((isLightSpecial || specialCharges > 0) && playerEnergy >= energyCost) {
+        if (hasEnergy || hasPointFundedUse) {
           playerCombo = 0; // Reset combo al usar especial
-          playerEnergy = Math.max(0, playerEnergy - energyCost);
+          if (hasEnergy) {
+            playerEnergy = Math.max(0, playerEnergy - energyCost);
+          } else {
+            pointFundedSpecialUses[attackId]--;
+          }
           if (!isLightSpecial) specialCharges--;
-          playSpecialSound();
-          
-          // Ejecutar habilidad especial según el héroe
-          executeHeroAbility(selectedHero.id, isLightSpecial ? 0.5 : 1);
+          dealDamage('enemy', energyCost);
+          const paymentMessage = hasEnergy ? `consume ${energyCost}⚡` : 'por canje de puntos, sin consumir energía';
+          updateBattleLog(`¡${selectedHero.name} usa su ataque especial (${paymentMessage}) e inflige ${energyCost} de daño!`, 'critical');
+          try {
+            playSpecialSound();
+          } catch (error) {
+            console.warn('Special attack sound unavailable:', error);
+          }
+
+          executeHeroAbility(selectedHero.id, isLightSpecial ? 0.5 : 1, false);
           
         } else if (playerEnergy < energyCost) {
-          updateBattleLog(`¡Energía insuficiente! Se necesitan ${energyCost} puntos de energía`, 'warning');
-          enableActions();
-          return;
-        } else if (specialCharges <= 0) {
-          updateBattleLog('¡No quedan usos del especial de 50 puntos en esta ronda!', 'warning');
+          updateBattleLog(`¡Energía insuficiente! Se necesitan ${energyCost}⚡; canjeá un uso durante el combate o acumulá energía.`, 'warning');
           enableActions();
           return;
         }
@@ -2260,9 +2365,9 @@
       }, 1000);
     }
 
-    function executeHeroAbility(heroId, powerScale = 1) {
+    function executeHeroAbility(heroId, powerScale = 1, applyCombatDamage = true) {
       const directDamage = Math.floor(50 * powerScale);
-      if (heroId !== 'cyclops') {
+      if (applyCombatDamage && heroId !== 'cyclops') {
         dealDamage('enemy', directDamage);
       }
 
@@ -2272,7 +2377,10 @@
           enemyAttackReduced = true;
           enemyAttackReducedTurns = 1;
           enemyAttackReduction = reductionPercent / 100;
-          updateBattleLog(`${powerScale > 1 ? '¡ATAQUE FINAL! ' : ''}¡${selectedHero.name} lanza una telaraña e inflige ${directDamage} de daño! ¡El ataque de ${currentEnemy.name} se reduce ${reductionPercent}%!`, 'critical');
+          const abilityLog = powerScale > 1
+            ? `¡ATAQUE FINAL! ¡${selectedHero.name} lanza una telaraña e inflige ${directDamage} de daño! ¡El ataque de ${currentEnemy.name} se reduce ${reductionPercent}%!`
+            : `¡${selectedHero.name} lanza una telaraña! ¡El ataque de ${currentEnemy.name} se reduce ${reductionPercent}%!`;
+          updateBattleLog(abilityLog, 'critical');
           animateAttack('player');
           break;
         }
@@ -2282,7 +2390,10 @@
           const energyRestore = Math.floor(30 * powerScale);
           playerHP = Math.min(playerMaxHP, playerHP + hpRestore);
           playerEnergy = Math.min(playerMaxEnergy, playerEnergy + energyRestore);
-          updateBattleLog(`${powerScale > 1 ? '¡ATAQUE FINAL! ' : ''}¡${selectedHero.name} se regenera e inflige ${directDamage} de daño! Recupera ${hpRestore} HP + ${energyRestore} de energía!`, 'heal');
+          const abilityLog = powerScale > 1
+            ? `¡ATAQUE FINAL! ¡${selectedHero.name} se regenera e inflige ${directDamage} de daño! Recupera ${hpRestore} HP + ${energyRestore} de energía!`
+            : `¡${selectedHero.name} se regenera! Recupera ${hpRestore} HP + ${energyRestore} de energía!`;
+          updateBattleLog(abilityLog, 'heal');
           animateAttack('player');
           updateHealthBars();
           updateEnergyBars();
@@ -2290,17 +2401,26 @@
         }
         case 'cyclops': {
           // Rayo Óptico: Crítico garantizado + daño 1.5x
-          let damage = calculateDamage(selectedHero.special, currentEnemy.defense, true, 2);
-          if (powerScale !== 1) damage = Math.max(5, Math.floor(damage * powerScale));
-          dealDamage('enemy', damage);
           animateAttack('player');
-          const attackMessage = powerScale < 1
-            ? 'Ataque reducido. '
-            : powerScale > 1
-              ? '¡ATAQUE FINAL! '
-              : '¡CRÍTICO GARANTIZADO! ';
-          updateBattleLog(`¡${selectedHero.name} dispara su Rayo Óptico! ${attackMessage}${damage} de daño!`, 'critical');
-          playCriticalSound();
+          if (applyCombatDamage) {
+            let damage = calculateDamage(selectedHero.special, currentEnemy.defense, true, 2);
+            if (powerScale !== 1) damage = Math.max(5, Math.floor(damage * powerScale));
+            dealDamage('enemy', damage);
+            const attackMessage = powerScale < 1
+              ? 'Ataque reducido. '
+              : powerScale > 1
+                ? '¡ATAQUE FINAL! '
+                : '¡CRÍTICO GARANTIZADO! ';
+            updateBattleLog(`¡${selectedHero.name} dispara su Rayo Óptico! ${attackMessage}${damage} de daño!`, 'critical');
+            playCriticalSound();
+          } else {
+            updateBattleLog(`¡${selectedHero.name} dispara su Rayo Óptico!`, 'critical');
+            try {
+              playCriticalSound();
+            } catch (error) {
+              console.warn('Critical attack sound unavailable:', error);
+            }
+          }
           break;
         }
         case 'fantastic': {
@@ -2309,11 +2429,28 @@
           playerDefenseBoostTurns = 1;
           nextEnemyAttackReduced = true;
           nextEnemyAttackReduction = Math.min(1, 0.75 * powerScale);
-          updateBattleLog(`${powerScale > 1 ? '¡ATAQUE FINAL! ' : ''}¡${selectedHero.name} ataca con su barrera elástica e inflige ${directDamage} de daño! ¡Reduce el próximo ataque ${Math.round(nextEnemyAttackReduction * 100)}%!`, 'critical');
+          const abilityLog = powerScale > 1
+            ? `¡ATAQUE FINAL! ¡${selectedHero.name} ataca con su barrera elástica e inflige ${directDamage} de daño! ¡Reduce el próximo ataque ${Math.round(nextEnemyAttackReduction * 100)}%!`
+            : `¡${selectedHero.name} crea una barrera elástica! ¡Reduce el próximo ataque ${Math.round(nextEnemyAttackReduction * 100)}%!`;
+          updateBattleLog(abilityLog, 'critical');
           animateAttack('player');
           break;
         }
       }
+    }
+
+    function dealEnemyDamage(damage) {
+      if (superProtectionHitsRemaining > 0) {
+        superProtectionHitsRemaining--;
+        const remainingMessage = superProtectionHitsRemaining === 0
+          ? 'La superprotección terminó.'
+          : `Queda${superProtectionHitsRemaining === 1 ? '' : 'n'} ${superProtectionHitsRemaining} ataque${superProtectionHitsRemaining === 1 ? '' : 's'} protegido${superProtectionHitsRemaining === 1 ? '' : 's'}.`;
+        updateBattleLog(`¡Superprotección bloquea el ataque de ${currentEnemy.name}! No perdés HP ni energía. ${remainingMessage}`, 'heal');
+        if (!document.getElementById('attackShopModal').hidden) renderAttackShop();
+        return;
+      }
+
+      dealDamage('player', damage);
     }
 
     function enemyTurn() {
@@ -2360,13 +2497,13 @@
             updateBattleLog(`${currentEnemy.name} ataca e inflige ${damage} de daño!`, 'damage');
           }
         }
-        dealDamage('player', damage);
+        dealEnemyDamage(damage);
         animateAttack('enemy');
       } else {
         enemyCombo = 0;
         enemyEnergy = Math.max(0, enemyEnergy - 50);
         const damage = calculateDamage(currentEnemy.attack * 1.5, selectedHero.defense, true, 1.5);
-        dealDamage('player', damage);
+        dealEnemyDamage(damage);
         animateAttack('enemy');
         playSpecialSound();
         updateBattleLog(`¡${currentEnemy.name} usa un ataque devastador! ${damage} de daño!`, 'critical');
@@ -2513,9 +2650,9 @@
 
     function updateSpecialButtons() {
       document.getElementById('specialBtn').disabled =
-        !unlockedAttacks.special || specialCharges <= 0 || playerEnergy < 50;
+        specialCharges <= 0 || (playerEnergy < 50 && pointFundedSpecialUses.special === 0);
       document.getElementById('specialLightBtn').disabled =
-        !unlockedAttacks.specialLight || playerEnergy < 25;
+        playerEnergy < 25 && pointFundedSpecialUses.specialLight === 0;
 
       const finalButton = document.getElementById('finalAttackBtn');
       const finalAvailable = round === 3 && unlockedAttacks.final;

@@ -1186,6 +1186,359 @@
 
   // Funci•n para reproducir shorts locales
   // Sistema de reproducción estilo Instagram Stories
+  // ========== FOX KIDS HOME ROTATION ==========
+  const FoxKidsHomeRotation = (() => {
+    const storageKey = 'foxKidsHomeRotationV1';
+    let history = {};
+
+    try {
+      const saved = JSON.parse(
+        localStorage.getItem(storageKey) || '{}'
+      );
+
+      if (saved && typeof saved === 'object' &&
+          !Array.isArray(saved)) {
+        history = saved;
+      }
+    } catch (error) {
+      console.warn('Home rotation history unavailable', error);
+    }
+
+    function save() {
+      try {
+        localStorage.setItem(
+          storageKey,
+          JSON.stringify(history)
+        );
+      } catch (error) {
+        console.warn('Home rotation storage unavailable', error);
+      }
+    }
+
+    function getRecord(type, id) {
+      return history[type + ':' + id] || {};
+    }
+
+    function markSelected(type, id) {
+      if (!id) return;
+
+      const key = type + ':' + id;
+      const record = getRecord(type, id);
+
+      history[key] = {
+        ...record,
+        lastSelected: Date.now(),
+        selections: (record.selections || 0) + 1
+      };
+
+      save();
+    }
+
+    function markShown(type, items) {
+      const now = Date.now();
+
+      items.forEach(item => {
+        const key = type + ':' + item.id;
+        const record = getRecord(type, item.id);
+
+        history[key] = {
+          ...record,
+          lastShown: now,
+          appearances: (record.appearances || 0) + 1
+        };
+      });
+
+      save();
+    }
+
+    function select(type, items, limit) {
+      const unique = Array.from(
+        new Map(
+          items.filter(item => item.id)
+            .map(item => [item.id, item])
+        ).values()
+      );
+
+      return unique.map(item => ({
+        item,
+        record: getRecord(type, item.id),
+        random: Math.random()
+      })).sort((a, b) => {
+        const selectedA = a.record.lastSelected || 0;
+        const selectedB = b.record.lastSelected || 0;
+
+        if (selectedA !== selectedB) {
+          return selectedA - selectedB;
+        }
+
+        const shownA = a.record.lastShown || 0;
+        const shownB = b.record.lastShown || 0;
+
+        if (shownA !== shownB) {
+          return shownA - shownB;
+        }
+
+        return a.random - b.random;
+      }).slice(0, limit).map(entry => entry.item);
+    }
+
+    return {
+      select,
+      markSelected,
+      markShown
+    };
+  })();
+  // ========== END HOME ROTATION ==========
+
+  // ========== HOME DYNAMIC CATALOGS ==========
+
+  async function fetchHomeCatalog(file) {
+    const response = await fetch(file);
+
+    if (!response.ok) {
+      throw new Error('Catalog unavailable: ' + file);
+    }
+
+    return new DOMParser().parseFromString(
+      await response.text(),
+      'text/html'
+    );
+  }
+
+  async function rotateHomeShorts() {
+    const carousel = document.getElementById('shortsCarousel');
+    if (!carousel) return;
+
+    const catalog = await fetchHomeCatalog('shorts.html');
+    const items = [];
+
+    catalog.querySelectorAll('.short[onclick]').forEach(card => {
+      const action = card.getAttribute('onclick') || '';
+      const match = action.match(/playShort\('([^']+)'/);
+
+      if (!match) return;
+      if (card.closest('.locked, .unlockable')) return;
+
+      const path = match[1];
+      const type = card.getAttribute('data-type');
+
+      if (!['opening', 'promo'].includes(type)) return;
+
+      const title = card.querySelector('.t')?.textContent.trim();
+      if (!title || !card.style.backgroundImage) return;
+
+      const queueAction =
+        card.querySelector('.add')?.getAttribute('onclick') || '';
+
+      const ratio = card.getAttribute('data-aspect-ratio') ||
+        (queueAction.includes("'horizontal'") ? 'horizontal' : 'vertical');
+
+      items.push({
+        id: path,
+        type,
+        title,
+        ratio,
+        style: card.style.cssText
+      });
+    });
+
+    if (window.FoxKidsGameSystem &&
+        typeof window.FoxKidsGameSystem.getAllLockableShorts === 'function') {
+
+      const lockable =
+        window.FoxKidsGameSystem.getAllLockableShorts();
+
+      const blocked = new Set();
+
+      function collectPaths(value) {
+        if (typeof value === 'string' && /\.mp4$/i.test(value)) {
+          blocked.add(value);
+        } else if (value && typeof value === 'object') {
+          Object.values(value).forEach(collectPaths);
+        }
+      }
+
+      collectPaths(lockable);
+
+      for (let i = items.length - 1; i >= 0; i--) {
+        if (blocked.has(items[i].id)) items.splice(i, 1);
+      }
+    }
+
+    const selected = FoxKidsHomeRotation.select(
+      'short', items, 16
+    );
+
+    if (selected.length < 16) return;
+
+    const fragment = document.createDocumentFragment();
+
+    selected.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'short';
+      card.style.cssText = item.style;
+
+      card.setAttribute('data-type', item.type);
+      card.setAttribute('data-aspect-ratio', item.ratio);
+
+      const safePath = item.id
+        .replace(/\\/g, '\\\\')
+        .replace(/'/g, "\\'");
+
+      card.setAttribute(
+        'onclick',
+        "playShort('" + safePath + "', event)"
+      );
+
+      const badge = document.createElement('div');
+      badge.className = 'badge';
+      badge.textContent = item.type.toUpperCase();
+
+      const play = document.createElement('div');
+      play.className = 'play';
+      play.textContent = '\u25B6';
+
+      const title = document.createElement('div');
+      title.className = 't';
+      title.textContent = item.title;
+
+      card.append(badge, play, title);
+      fragment.appendChild(card);
+    });
+
+    carousel.querySelectorAll('.short:not(.view-more-card)')
+      .forEach(card => card.remove());
+
+    const more = carousel.querySelector('.view-more-card');
+    carousel.insertBefore(fragment, more || null);
+
+    FoxKidsHomeRotation.markShown('short', selected);
+
+    if (typeof window.reinitVideoPreview === 'function') {
+      window.reinitVideoPreview();
+    }
+
+    console.info('Home rotation: Shorts', selected.length);
+  }
+
+  async function rotateHomeSeries() {
+    const carousel = document.getElementById('seriesCarouselHome');
+    if (!carousel) return;
+
+    const catalog = await fetchHomeCatalog('series.html');
+    const items = [];
+    const nameToId = new Map();
+
+    catalog.querySelectorAll('script').forEach(script => {
+      const mapping = script.textContent.match(
+        /const\s+serieNameToId\s*=\s*\{([\s\S]*?)\};/
+      );
+
+      if (!mapping) return;
+
+      const pattern = /(['"])(.*?)\1\s*:\s*(['"])(.*?)\3/g;
+      let entry;
+
+      while ((entry = pattern.exec(mapping[1])) !== null) {
+        nameToId.set(entry[2], entry[4]);
+      }
+    });
+
+    catalog.querySelectorAll('.serie-card').forEach(card => {
+      const img = card.querySelector('img');
+      if (!img) return;
+
+      const title = img.getAttribute('alt');
+      const image = img.getAttribute('src');
+      const action = card.getAttribute('onclick') || '';
+      const match = action.match(/serie\.html\?id=([^'"]+)/);
+
+      const id = match ? match[1] : nameToId.get(title);
+      if (!id || !title || !image) return;
+
+      const section = card.closest('.gallery-section');
+
+      const category =
+        section?.querySelector('h3')?.textContent.trim() ||
+        'SERIES';
+
+      items.push({ id, title, image, category });
+    });
+
+    const selected = FoxKidsHomeRotation.select(
+      'series', items, 5
+    );
+
+    if (selected.length < 5) return;
+
+    const fragment = document.createDocumentFragment();
+
+    selected.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'short';
+
+      card.style.backgroundImage =
+        'url(' + JSON.stringify(item.image) + ')';
+
+      card.style.backgroundSize = 'cover';
+      card.style.backgroundPosition = 'center';
+
+      card.setAttribute(
+        'onclick',
+        "location.href='serie.html?id=" +
+        encodeURIComponent(item.id) + "'"
+      );
+
+      const badge = document.createElement('div');
+      badge.className = 'badge';
+      badge.textContent = item.category;
+
+      const title = document.createElement('div');
+      title.className = 't';
+      title.textContent = item.title;
+
+      card.append(badge, title);
+      fragment.appendChild(card);
+    });
+
+    carousel.querySelectorAll('.short:not(.view-more-card)')
+      .forEach(card => card.remove());
+
+    const more = carousel.querySelector('.view-more-card');
+    carousel.insertBefore(fragment, more || null);
+
+    FoxKidsHomeRotation.markShown('series', selected);
+
+    console.info('Home rotation: Series', selected.length);
+  }
+
+  window.addEventListener('load', () => {
+    rotateHomeShorts().catch(error => {
+      console.warn('Shorts rotation unavailable', error);
+    });
+
+    rotateHomeSeries().catch(error => {
+      console.warn('Series rotation unavailable', error);
+    });
+  });
+
+  // ========== END HOME DYNAMIC CATALOGS ==========
+
+
+  // Track series selections from Home
+  document.getElementById('seriesCarouselHome')
+    ?.addEventListener('click', event => {
+      const card = event.target.closest('.short');
+      if (!card) return;
+
+      const action = card.getAttribute('onclick') || '';
+      const match = action.match(/serie\.html\?id=([^'"]+)/);
+
+      if (match) {
+        FoxKidsHomeRotation.markSelected('series', match[1]);
+      }
+    }, true);
+
   let storiesPlayer = null;
   
   function playShort(videoPath, event){
@@ -1326,6 +1679,10 @@
       this.video.addEventListener('timeupdate', () => this.updateProgress());
       this.video.addEventListener('ended', () => this.next());
       this.video.addEventListener('play', () => this.isPlaying = true);
+
+      this.video.addEventListener('playing', () => {
+        FoxKidsHomeRotation.markSelected('short', current.path);
+      }, { once: true });
       this.video.addEventListener('pause', () => this.isPlaying = false);
       
       // Click en el video para pausar/reanudar

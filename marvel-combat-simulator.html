@@ -2262,6 +2262,9 @@
 
     function executeHeroAbility(heroId, powerScale = 1) {
       const directDamage = Math.floor(50 * powerScale);
+      if (heroId !== 'cyclops') {
+        dealDamage('enemy', directDamage);
+      }
 
       switch(heroId) {
         case 'spiderman': {
@@ -2269,7 +2272,6 @@
           enemyAttackReduced = true;
           enemyAttackReducedTurns = 1;
           enemyAttackReduction = reductionPercent / 100;
-          dealDamage('enemy', directDamage);
           updateBattleLog(`${powerScale > 1 ? '¡ATAQUE FINAL! ' : ''}¡${selectedHero.name} lanza una telaraña e inflige ${directDamage} de daño! ¡El ataque de ${currentEnemy.name} se reduce ${reductionPercent}%!`, 'critical');
           animateAttack('player');
           break;
@@ -2280,7 +2282,6 @@
           const energyRestore = Math.floor(30 * powerScale);
           playerHP = Math.min(playerMaxHP, playerHP + hpRestore);
           playerEnergy = Math.min(playerMaxEnergy, playerEnergy + energyRestore);
-          dealDamage('enemy', directDamage);
           updateBattleLog(`${powerScale > 1 ? '¡ATAQUE FINAL! ' : ''}¡${selectedHero.name} se regenera e inflige ${directDamage} de daño! Recupera ${hpRestore} HP + ${energyRestore} de energía!`, 'heal');
           animateAttack('player');
           updateHealthBars();
@@ -2308,7 +2309,6 @@
           playerDefenseBoostTurns = 1;
           nextEnemyAttackReduced = true;
           nextEnemyAttackReduction = Math.min(1, 0.75 * powerScale);
-          dealDamage('enemy', directDamage);
           updateBattleLog(`${powerScale > 1 ? '¡ATAQUE FINAL! ' : ''}¡${selectedHero.name} ataca con su barrera elástica e inflige ${directDamage} de daño! ¡Reduce el próximo ataque ${Math.round(nextEnemyAttackReduction * 100)}%!`, 'critical');
           animateAttack('player');
           break;

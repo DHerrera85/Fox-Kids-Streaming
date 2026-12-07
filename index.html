@@ -1186,6 +1186,39 @@
 
   // Funci•n para reproducir shorts locales
   // Sistema de reproducción estilo Instagram Stories
+    // ========== FOX KIDS LIVE ROTATION ==========
+  (() => {
+    const grid = document.querySelector(
+      '[data-section="live"] .live-grid'
+    );
+
+    if (!grid) return;
+
+    const cards = Array.from(grid.children)
+      .filter(card => card.matches('article.card'));
+
+    if (cards.length !== 2) return;
+
+    const storageKey = 'foxKidsLiveOrderV1';
+
+    try {
+      const reverse = localStorage.getItem(storageKey) === '1';
+
+      if (reverse) {
+        grid.insertBefore(cards[1], cards[0]);
+      }
+
+      localStorage.setItem(
+        storageKey,
+        reverse ? '0' : '1'
+      );
+
+    } catch (error) {
+      console.warn('Live rotation storage unavailable', error);
+    }
+  })();
+  // ========== END LIVE ROTATION ==========
+
   // ========== FOX KIDS HOME ROTATION ==========
   const FoxKidsHomeRotation = (() => {
     const storageKey = 'foxKidsHomeRotationV1';

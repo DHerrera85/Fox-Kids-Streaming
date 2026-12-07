@@ -382,6 +382,10 @@
   state.muted = state.muted || false;
 
   let session = null;
+  let sessionCounter = 0;
+  let transitionTimeout = null;
+  let memoryHideTimeout = null;
+  let reflexRetryTimeout = null;
   let tapClicks = 0, tapTimer = null, tapLeft = 5.0;
   let memSeq = [], memIndex = 0;
   let timingRAF = null, timingStart = 0, timingSpeed = 0.9, timingPos = 0.0;
@@ -392,7 +396,7 @@
   const picker = document.getElementById('picker');
   const diffSelect = document.getElementById('diffSelect');
   diffSelect.value = state.difficulty;
-  const difficultyLabel = () => DIFF[state.difficulty] || DIFF.normal;
+  const difficultyLabel = () => DIFF[session && !session.finished ? session.difficulty : state.difficulty] || DIFF.normal;
   const muteBtn = document.getElementById('btnMute');
   DIGI.forEach(d => {
     const el = document.createElement('div');
@@ -411,6 +415,10 @@
   });
 
   function pick(id){
+    if(session && !session.finished){
+      toast('Terminá la sesión antes de cambiar de Digimon');
+      return;
+    }
     selected = id;
     state.selected = id;
     saveState();
@@ -499,9 +507,23 @@
   }
 
   function startSession(){
+    if(session && !session.finished){
+      toast('Ya hay una sesión en curso');
+      return;
+    }
     if(!selected){ toast('Elegí un Digimon primero'); return; }
     stopAll();
-    session = {step:0, total:3, earned:0, current:null};
+    session = {
+      id: ++sessionCounter,
+      digimonId: selected,
+      difficulty: state.difficulty,
+      step: 0,
+      total: 3,
+      earned: 0,
+      current: null,
+      challengeResolved: false,
+      finished: false
+    };
     sessionMeta.textContent = `0/3 pruebas`;
     bar.style.width = '0%';
     bar.style.background = 'linear-gradient(90deg,#ef4444,#ffd000)';
@@ -510,6 +532,9 @@
   }
 
   function nextChallenge(){
+    if(!session || session.finished) return;
+    if(session.step > 0 && !session.challengeResolved) return;
+    session.challengeResolved = false;
     if(!session) return;
     session.step += 1;
     const progress = Math.min(100, ((session.step-1)/session.total)*100);
@@ -526,12 +551,19 @@
   }
 
   function award(points, label){
+    if(!session || session.finished || session.challengeResolved) return;
+    session.challengeResolved = true;
     session.earned += points;
     chPts.textContent = `+${points}`;
     toast(`+${points} pts (${label})`);
     bar.style.width = Math.min(100, ((session.step)/session.total)*100) + '%';
     sessionMeta.textContent = `${Math.min(session.step,session.total)}/${session.total} pruebas`;
-    setTimeout(()=>nextChallenge(), 650);
+    const sessionId = session.id;
+    transitionTimeout = setTimeout(()=>{
+      transitionTimeout = null;
+      if(!session || session.id !== sessionId || session.finished) return;
+      nextChallenge();
+    }, 650);
   }
 
   const tapCountEl = document.getElementById('tapCount');
@@ -565,6 +597,8 @@
     }, 50);
   }
   function tap(){
+    if(!session || session.finished || session.challengeResolved) return;
+    if(session.step !== 1) return;
     if(!tapTimer) return;
     tapClicks += 1;
     tapCountEl.textContent = tapClicks;
@@ -604,7 +638,12 @@
     memProg.textContent = '0';
     memShow.textContent = 'Secuencia: ' + memSeq.map(x=>x.k).join(' ');
 
-    setTimeout(()=>{ memShow.textContent = 'Secuencia: (oculta)'; }, 1200);
+    const sessionId = session.id;
+    memoryHideTimeout = setTimeout(()=>{
+      memoryHideTimeout = null;
+      if(!session || session.id !== sessionId || session.finished || session.current !== 'mem') return;
+      memShow.textContent = 'Secuencia: (oculta)';
+    }, 1200);
 
     MEM_KEYS.forEach(item=>{
       const b = document.createElement('button');
@@ -616,6 +655,8 @@
   }
 
   function pressMem(item, btn){
+    if(!session || session.finished || session.challengeResolved) return;
+    if(session.step !== 2 || memIndex >= memSeq.length) return;
     if(!session || session.step !== 2) return;
     const expected = memSeq[memIndex];
     if(item.k === expected.k){
@@ -687,6 +728,8 @@
   }
 
   function hitTiming(){
+    if(!session || session.finished || session.challengeResolved) return;
+    if(session.step !== 3 || session.current !== 'time') return;
     if(!session || session.step !== 3) return;
     const left = parseFloat(dot.style.left || '0');
     const pos = left / 100;
@@ -711,6 +754,8 @@
   }
 
   function skipTiming(){
+    if(!session || session.finished || session.challengeResolved) return;
+    if(session.step !== 3 || session.current !== 'time') return;
     if(!session || session.step !== 3) return;
     const diff = difficultyLabel();
     timingStart = performance.now();
@@ -750,6 +795,7 @@
   }
 
   function hitReflex(){
+    if(!session || session.finished || session.challengeResolved) return;
     if(!session || session.step !== 3 || session.current !== 'reflex') return;
     if(reflexReady){
       reflexReady = false;
@@ -771,17 +817,26 @@
       playClick();
       haptic(6);
       if(reflexTimeout){ clearTimeout(reflexTimeout); }
-      setTimeout(()=>scheduleReflex(), 420);
+      if(reflexRetryTimeout) clearTimeout(reflexRetryTimeout);
+      const sessionId = session.id;
+      reflexRetryTimeout = setTimeout(()=>{
+        reflexRetryTimeout = null;
+        if(!session || session.id !== sessionId || session.finished || session.current !== 'reflex' || session.challengeResolved) return;
+        scheduleReflex();
+      }, 420);
     }
   }
 
   function endSession(){
+    if(!session || session.finished) return;
+    if(session.step <= session.total) return;
+    session.finished = true;
     stopAll();
     showStage('done');
     const earned = session ? session.earned : 0;
     document.getElementById('sumPts').textContent = String(earned);
 
-    state.scores[selected] = pointsFor(selected) + earned;
+    state.scores[session.digimonId] = pointsFor(session.digimonId) + earned;
     saveState();
     renderStats();
     updateBanner();
@@ -796,8 +851,8 @@
     if(typeof FoxKidsGameSystem !== 'undefined' && FoxKidsGameSystem.addPoints) {
       const finalPoints = 50 + Math.round(earned * 0.05);
       FoxKidsGameSystem.addPoints(finalPoints, 'digi-training', {
-        digimon: getD(selected).name,
-        difficulty: difficultyLabel().label,
+        digimon: getD(session.digimonId).name,
+        difficulty: session.difficulty,
         sessionScore: earned,
         timestamp: new Date().toISOString()
       });
@@ -809,7 +864,7 @@
   }
 
   function goHome(){
-    stopAll();
+    cancelSession();
     chTitle.textContent = 'Esperando…';
     chMeta.textContent  = 'Elegí un Digimon y tocá “Empezar sesión”';
     chPts.textContent   = '+0';
@@ -819,7 +874,27 @@
     Object.values(stages).forEach(s=>s.classList.remove('active'));
   }
 
+  function cancelSession(){
+    if(session){
+      session.finished = true;
+    }
+    stopAll();
+    session = null;
+  }
+
   function stopAll(){
+    if(transitionTimeout !== null){
+      clearTimeout(transitionTimeout);
+      transitionTimeout = null;
+    }
+    if(memoryHideTimeout !== null){
+      clearTimeout(memoryHideTimeout);
+      memoryHideTimeout = null;
+    }
+    if(reflexRetryTimeout !== null){
+      clearTimeout(reflexRetryTimeout);
+      reflexRetryTimeout = null;
+    }
     if(tapTimer){ clearInterval(tapTimer); tapTimer=null; }
     stopTimingLoop();
     if(reflexTimeout){ clearTimeout(reflexTimeout); reflexTimeout=null; }
@@ -828,7 +903,7 @@
   }
 
   function resetAll(){
-    stopAll();
+    cancelSession();
     localStorage.removeItem(LS_KEY);
     state = {scores:{}, difficulty:'normal', muted:false};
     selected = null;
@@ -843,6 +918,11 @@
   }
 
   function setDifficulty(val){
+    if(session && !session.finished){
+      diffSelect.value = session.difficulty;
+      toast('No podés cambiar la dificultad durante una sesión');
+      return;
+    }
     if(!DIFF[val]) return;
     state.difficulty = val;
     saveState();

@@ -63,6 +63,29 @@ infraestructura de distribución audiovisual.
 - No utilizar git add .
 - No iniciar otra fase sin finalizar la anterior.
 
+## Mantenimiento de funcionalidades existentes
+
+### Digi-Training Arena
+
+- [x] Auditoría técnica del motor de entrenamiento.
+- [x] Estabilización del ciclo de vida de las sesiones.
+- [x] Control y cancelación de temporizadores.
+- [x] Protección contra recompensas duplicadas.
+- [x] Protección del Digimon y la dificultad durante una sesión.
+- [x] Corrección de los controles de Timing.
+- [x] Prueba general de funcionamiento en escritorio y móvil.
+- [ ] Validación específica de cancelación y reinicio.
+- [ ] Corrección de inconsistencias en las pruebas de entrenamiento.
+- [ ] Revisión de las mecánicas y la progresión existentes.
+- [ ] Validación de la integración con el sistema de puntos.
+- [ ] Validación integral y cierre del mantenimiento.
+
+Commit de estabilización: `2d79a7a`.
+
+Las intervenciones se limitan a corregir errores, estabilizar
+y ajustar las funcionalidades existentes, sin ampliar el
+alcance del MVP 2.0.
+
 ## Criterios de finalización
 
 - [ ] Funcionalidades del MVP implementadas.

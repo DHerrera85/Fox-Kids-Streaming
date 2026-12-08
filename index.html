@@ -1068,7 +1068,7 @@
 </div>
 
 <nav class="bottom-nav" id="sidebar" aria-label="Navegaci•n inferior">
-  <div class="sidebar-toggle" onclick="toggleSidebar()">
+  <div class="sidebar-toggle" onclick="toggleHomeSidebar()">
     <div class="ni"><i class="fas fa-bars"></i></div>
   </div>
   <div class="nav-item active" onclick="location.href='index.html'"><div class="ni"><i class="fas fa-house"></i></div><div class="label">Inicio</div></div>
@@ -1093,11 +1093,11 @@
 <script>
   const views = {home: document.getElementById('view-home'), schedule: document.getElementById('view-schedule')};
   
-  function toggleSidebar(){
+  function toggleHomeSidebar(){
     const sidebar = document.getElementById('sidebar');
     const body = document.body;
-    sidebar.classList.toggle('expanded');
-    body.classList.toggle('sidebar-expanded');
+    const expanded = sidebar.classList.toggle('expanded');
+    body.classList.toggle('sidebar-expanded', expanded);
   }
   
   function go(tab){

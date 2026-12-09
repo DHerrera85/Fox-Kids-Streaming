@@ -86,6 +86,12 @@ Las intervenciones se limitan a corregir errores, estabilizar
 y ajustar las funcionalidades existentes, sin ampliar el
 alcance del MVP 2.0.
 
+### Shorts existentes
+
+- [x] Centralizar la validación de acceso por ID, ruta y saldo real.
+- [x] Restringir reproducción, previews y cola según los umbrales vigentes.
+- [x] Preservar la rotación semanal y los Shorts gratuitos existentes.
+
 ## Criterios de finalización
 
 - [ ] Funcionalidades del MVP implementadas.

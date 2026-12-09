@@ -44,8 +44,72 @@ class FoxKidsSearch {
       // Intentar aún así derivar whitelist desde series.html
       await this.loadAllowedSeriesFromSeriesHtml();
     }
+    this.integrateShortsCatalog();
     this.setupUI();
     this.setupEventListeners();
+  }
+
+  integrateShortsCatalog() {
+    const catalog = window.FoxKidsShortsCatalog;
+    const existing = this.index.videos || [];
+
+    const normalize = path =>
+      String(path || '').toLowerCase();
+
+    const isShort = video =>
+      normalize(video.file).startsWith('videos/shorts/');
+
+    const metadata = new Map(
+      existing.filter(isShort).map(video =>
+        [normalize(video.file), video]
+      )
+    );
+
+    const otherVideos = existing.filter(video => !isShort(video));
+
+    if (!Array.isArray(catalog)) {
+      this.index.videos = otherVideos;
+      console.warn('Shorts catalog unavailable');
+      return;
+    }
+
+    const shorts = catalog.map(item => {
+      const previous = metadata.get(normalize(item.videoPath)) || {};
+
+      return {
+        ...previous,
+        id: item.id,
+        name: item.title,
+        type: 'video',
+        category: 'Shorts',
+        subcategory: item.type === 'opening' ? 'Openings' : 'Promos',
+        series: previous.series || 'Fox Kids',
+        file: item.videoPath,
+        image: item.thumbnail,
+        duration: previous.duration || '',
+        aspectRatio: item.aspectRatio,
+        pointsRequired: item.pointsRequired,
+        searchTerms: [
+          ...(previous.searchTerms || []),
+          previous.series || '',
+          item.title,
+          item.type,
+          item.category,
+          'shorts'
+        ].filter(Boolean)
+      };
+    });
+
+    this.index.videos = [...otherVideos, ...shorts];
+
+    console.log('Shorts catalog integrated:', shorts.length);
+  }
+
+  canAccessVideo(video) {
+    if (video.category !== 'Shorts') return true;
+
+    const access = window.FoxKidsShortsAccess;
+    return Boolean(access && access.canAccess(video));
   }
 
   getDefaultIndex() {
@@ -256,11 +320,13 @@ class FoxKidsSearch {
     console.log('🔍 Buscando:', query);
     this.results = [];
     this.selectedIndex = 0;
-    // Limitar búsqueda solo a series
+    // Buscar series y videos disponibles
     const seriesMatches = this.searchSeries(query);
     console.log('📺 Series encontradas:', seriesMatches.length);
 
-    this.results = [...seriesMatches];
+    const videoMatches = this.searchVideos(query);
+
+    this.results = [...seriesMatches, ...videoMatches];
 
     console.log('✅ Total resultados:', this.results.length);
 
@@ -318,6 +384,7 @@ class FoxKidsSearch {
     if (!this.index.videos) return matches;
 
     this.index.videos.forEach((video) => {
+      if (!this.canAccessVideo(video)) return;
       const relevance = this.calculateRelevance(query, video.name, video.searchTerms);
       if (relevance > 0) {
         matches.push({
@@ -616,7 +683,15 @@ class FoxKidsSearch {
     const result = this.results[index];
     if (!result) return;
 
-    // Redirigir siempre a la subpágina de serie
+    if (result.resultType === 'video') {
+      if (!this.canAccessVideo(result)) return;
+
+      this.closeSearch();
+      this.playVideo(result);
+      return;
+    }
+
+    // Redirigir a la subpagina de serie
     window.location.href = `serie.html?id=${result.id}`;
   }
 
@@ -669,11 +744,21 @@ class FoxKidsSearch {
   }
 
   playVideo(video) {
+    if (!this.canAccessVideo(video)) return;
     // Crear modal de video si no existe
-    let videoModal = document.getElementById('videoModal');
+    let videoModal = document.getElementById('searchVideoModal');
+    const stopVideo = () => {
+      const player = videoModal.querySelector('video');
+      if (!player) return;
+
+      player.pause();
+      player.removeAttribute('src');
+      player.load();
+    };
+
     if (!videoModal) {
       videoModal = document.createElement('div');
-      videoModal.id = 'videoModal';
+      videoModal.id = 'searchVideoModal';
       videoModal.className = 'video-modal';
       videoModal.innerHTML = `
         <div class="video-modal-content">
@@ -682,13 +767,13 @@ class FoxKidsSearch {
             <button class="video-modal-close" type="button">✕</button>
           </div>
           <div class="video-player-wrapper">
-            <video id="videoPlayer" class="video-player" controls autoplay>
+            <video id="searchVideoPlayer" class="video-player" controls autoplay>
               Tu navegador no soporta video HTML5
             </video>
           </div>
           <div class="video-info">
-            <div class="video-title" id="videoTitle"></div>
-            <div class="video-meta" id="videoMeta"></div>
+            <div class="video-title" id="searchVideoTitle"></div>
+            <div class="video-meta" id="searchVideoMeta"></div>
           </div>
         </div>
       `;
@@ -696,12 +781,14 @@ class FoxKidsSearch {
 
       // Agregar evento al botón cerrar
       videoModal.querySelector('.video-modal-close').addEventListener('click', () => {
+        stopVideo();
         videoModal.style.display = 'none';
       });
 
       // Cerrar modal al hacer clic en el fondo
       videoModal.addEventListener('click', (e) => {
         if (e.target === videoModal) {
+          stopVideo();
           videoModal.style.display = 'none';
         }
       });
@@ -709,15 +796,16 @@ class FoxKidsSearch {
       // Cerrar modal con ESC
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && videoModal.style.display === 'flex') {
+          stopVideo();
           videoModal.style.display = 'none';
         }
       });
     }
 
     // Configurar y reproducir video
-    const videoPlayer = document.getElementById('videoPlayer');
-    const videoTitle = document.getElementById('videoTitle');
-    const videoMeta = document.getElementById('videoMeta');
+    const videoPlayer = document.getElementById('searchVideoPlayer');
+    const videoTitle = document.getElementById('searchVideoTitle');
+    const videoMeta = document.getElementById('searchVideoMeta');
 
     if (videoPlayer && videoTitle && videoMeta) {
       videoPlayer.src = video.file;

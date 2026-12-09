@@ -33,6 +33,15 @@
 
     .content{padding:14px;}
 
+    .short.short-locked{filter:grayscale(1);border-color:#777;}
+    .short.short-locked .lock-points{
+      display:block;
+      margin-top:5px;
+      font-size:11px;
+      color:#fff;
+      text-shadow:0 2px 6px rgba(0,0,0,.9);
+    }
+
     /* Player estilo shorts */
     .video-gallery{padding:10px 0;}
     .section-title{display:flex;align-items:baseline;justify-content:space-between;margin:8px 2px 10px;gap:6px;}
@@ -213,6 +222,7 @@
   </div>
 
   <script src="script.js"></script>
+  <script src="js/shorts-catalog.js"></script>
   <script src="search.js"></script>
   <script>
     let searchIndex=null; 
@@ -226,11 +236,70 @@
       try{
         const resp=await fetch('data/search-index.json'); 
         searchIndex=await resp.json();
+        integrateSeriesShorts();
         console.log('✅ Índice cargado:', searchIndex);
       }catch(e){
         console.error('❌ Error cargando índice',e); 
         showError('No se pudo cargar la serie');
       }
+    }
+
+    function normalizeShortPath(path){
+      return String(path || '').replace(/\\/g,'/').toLowerCase();
+    }
+
+    function integrateSeriesShorts(){
+      const catalog=window.FoxKidsShortsCatalog;
+      const existing=searchIndex.videos || [];
+      const isShort=video=>
+        normalizeShortPath(video.file).startsWith('videos/shorts/');
+
+      const metadata=new Map(
+        existing.filter(isShort).map(v=>[
+          normalizeShortPath(v.file),v
+        ])
+      );
+      const otherVideos=existing.filter(video=>!isShort(video));
+
+      if(!Array.isArray(catalog)){
+        searchIndex.videos=otherVideos;
+        return;
+      }
+
+      const shorts=catalog.map(item=>{
+        const previous=metadata.get(
+          normalizeShortPath(item.videoPath)
+        ) || {};
+
+        return {
+          ...previous,
+          id:item.id,
+          name:item.title,
+          file:item.videoPath,
+          image:item.thumbnail,
+          category:'Shorts',
+          subcategory:item.type==='opening'?'Openings':'Promos',
+          region:item.category==='promos-latam'?'LATAM':
+            item.category==='promos-us'?'US':previous.region,
+          pointsRequired:item.pointsRequired,
+          aspectRatio:item.aspectRatio
+        };
+      });
+
+      searchIndex.videos=[...otherVideos,...shorts];
+    }
+
+    function getCatalogShort(item){
+      return window.FoxKidsShortsAccess?.getShort(item) || null;
+    }
+
+    function canPlaySeriesShort(item){
+      if(!normalizeShortPath(item.file).startsWith('videos/shorts/')){
+        return true;
+      }
+      return Boolean(
+        window.FoxKidsShortsAccess?.canAccess(item)
+      );
     }
 
     function getParam(name){
@@ -294,15 +363,20 @@
     }
 
     function renderShortCard(item){
+      const locked=!canPlaySeriesShort(item);
+      const lockClass=locked?' short-locked':'';
+      const lockLabel=locked
+        ? item.pointsRequired+' puntos requeridos'
+        : '';
       const bg=item.image?`background-image:url('${item.image}');background-size:cover;background-position:center;background-repeat:no-repeat;`:`background:linear-gradient(135deg,#ff7a00,#ff2b70 55%,#7c3aed);`; 
       const badge=norm(item.category)==='openings'||norm(item.subcategory)==='openings'?'OPENING':'PROMO'; 
       const displayRegion=item.regionLabel||item.region; 
       const region=displayRegion?` • ${displayRegion}`:'';
       const payload=JSON.stringify(item).replace(/"/g,'&quot;'); // encode to avoid breaking attribute when names have apostrophes
-      return `<div class="short" style="${bg}" data-item="${payload}" onclick="playShort(JSON.parse(this.dataset.item))">
+      return `<div class="short${lockClass}" style="${bg}" data-item="${payload}" ${locked?'aria-disabled="true" title="Short bloqueado"':''} onclick="playShort(JSON.parse(this.dataset.item))">
         <div class="badge">${badge}${region}</div>
-        <div class="play">▶</div>
-        <div class="t">${item.name}</div>
+        <div class="play">${locked?"&#128274;":"&#9654;"}</div>
+        <div class="t">${item.name}${locked?'<small class="lock-points">'+lockLabel+'</small>':''}</div>
       </div>`;
     }
 
@@ -351,6 +425,13 @@
     }
     
     function playShort(item){
+      if(!canPlaySeriesShort(item)){
+        const required=getCatalogShort(item)?.pointsRequired;
+        alert(required
+          ? 'Necesitas '+required+' puntos para desbloquear este Short.'
+          : 'Short no disponible.');
+        return;
+      }
       const idx=playingQueue.findIndex(x=>x.file===item.file);
       if(idx===-1){
         playingQueue.push(item); 
@@ -386,7 +467,6 @@
     
     function jumpTo(i){
       if(i<0||i>=playingQueue.length) return; 
-      currentIndex=i; 
       playShort(playingQueue[i]);
     }
     
@@ -398,14 +478,14 @@
     
     function nextInQueue(){
       if(!playingQueue.length) return; 
-      currentIndex=(currentIndex+1)%playingQueue.length; 
-      playShort(playingQueue[currentIndex]);
+      const nextIndex=(currentIndex+1)%playingQueue.length;
+      playShort(playingQueue[nextIndex]);
     }
     
     function prevInQueue(){
       if(!playingQueue.length) return; 
-      currentIndex=(currentIndex-1+playingQueue.length)%playingQueue.length; 
-      playShort(playingQueue[currentIndex]);
+      const previousIndex=(currentIndex-1+playingQueue.length)%playingQueue.length;
+      playShort(playingQueue[previousIndex]);
     }
     
     function togglePlayPause(){

@@ -694,5 +694,79 @@
     }
   ];
 
+  function normalizePath(path) {
+    return String(path || '').replace(/\\/g, '/').toLowerCase();
+  }
+
+  function getShort(reference, videoPath) {
+    const isObject = reference && typeof reference === 'object';
+    const id = isObject ? reference.id : reference;
+    const path = isObject
+      ? reference.file || reference.videoPath
+      : videoPath;
+    const byPath = path
+      ? catalog.find(item =>
+        normalizePath(item.videoPath) === normalizePath(path)
+      )
+      : null;
+    const byId = id
+      ? catalog.find(item => item.id === id)
+      : null;
+
+    if (path && !byPath) return null;
+    if (id && (!byId || (byPath && byId !== byPath))) return null;
+
+    return byPath || byId;
+  }
+
+  function getPointsBalance() {
+    const system = root.FoxKidsGameSystem;
+
+    if (system && typeof system.getUser === 'function') {
+      const user = system.getUser();
+      if (user && Number.isFinite(user.totalPoints) &&
+          user.totalPoints >= 0) {
+        return user.totalPoints;
+      }
+    }
+
+    try {
+      const storage = root.localStorage;
+      const raw = storage && storage.getItem('foxKidsUser');
+      if (!raw) return null;
+
+      const user = JSON.parse(raw);
+      if (!user || !Number.isFinite(user.totalPoints) ||
+          user.totalPoints < 0) {
+        console.warn('Invalid foxKidsUser points balance');
+        return null;
+      }
+
+      return user.totalPoints;
+    } catch (error) {
+      console.error('Unable to read foxKidsUser points balance:', error);
+      return null;
+    }
+  }
+
+  function canAccess(reference, videoPath) {
+    const item = getShort(reference, videoPath);
+    if (!item || !Number.isFinite(item.pointsRequired) ||
+        item.pointsRequired < 0) {
+      return false;
+    }
+    if (item.pointsRequired === 0) return true;
+
+    const balance = getPointsBalance();
+    return balance !== null && balance >= item.pointsRequired;
+  }
+
   root.FoxKidsShortsCatalog = catalog;
+  root.FoxKidsShortsAccess = {
+    getShort,
+    getByPath: path => getShort(null, path),
+    getPointsBalance,
+    canAccess,
+    canAccessPath: path => canAccess(null, path)
+  };
 })(typeof window !== 'undefined' ? window : globalThis);

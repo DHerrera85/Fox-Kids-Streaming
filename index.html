@@ -835,26 +835,7 @@
         
         <!-- Mixed Openings & Promos -->
         <div class="shorts-wrapper">
-          <div class="shorts" id="shortsCarousel">
-            <!-- 1. Fantastic Four Opening -->
-            <div class="short" data-aspect-ratio="vertical" onclick="playShort('videos/shorts/openings/fantastic-four-opening-1994.mp4', event)" data-type="opening" style="background-image:url('videos/shorts/openings/fantastic-four.jpg');background-size:contain;background-position:center;"><div class="badge">OPENING</div><div class="play">▶</div><div class="t">Fantastic Four • Opening</div></div>
-            
-            <!-- 2. Digimon Tamers Promo -->
-            <div class="short" data-aspect-ratio="horizontal" onclick="playShort('videos/shorts/promos/US/digimon-tamers-promo-US-2002.mp4', event)" data-type="promo" style="background-image:url('videos/shorts/promos/US/digimon-tamers-promo-US-2002.jpg');background-size:cover;background-position:center;"><div class="badge">PROMO</div><div class="play">▶</div><div class="t">Digimon Tamers • Promo</div></div>
-            
-            <!-- 3. Iron Man Opening -->
-            <div class="short" data-aspect-ratio="vertical" onclick="playShort('videos/shorts/openings/iron-man-opening-1996.mp4', event)" data-type="opening" style="background-image:url('videos/shorts/openings/iron-man-short.jpg');background-size:contain;background-position:center;"><div class="badge">OPENING</div><div class="play">▶</div><div class="t">Iron Man • Opening</div></div>
-            
-            <!-- 4. Escaflowne Promo -->
-            <div class="short" data-aspect-ratio="horizontal" onclick="playShort('videos/shorts/promos/US/escaflowne-US-promo-2002.mp4', event)" data-type="promo" style="background-image:url('videos/shorts/promos/US/escaflowne-US-promo-2002.jpg');background-size:cover;background-position:center;"><div class="badge">PROMO</div><div class="play">▶</div><div class="t">Escaflowne • Promo</div></div>
-            
-            <!-- 5. The Magician Promo -->
-            <div class="short" data-aspect-ratio="horizontal" onclick="playShort('videos/shorts/promos/US/the-magician-promo-US-1999.mp4', event)" data-type="promo" style="background-image:url('videos/shorts/promos/US/the-magician-promo-US-1999.jpg');background-size:cover;background-position:center;"><div class="badge">PROMO</div><div class="play">▶</div><div class="t">The Magician • Promo</div></div>
-            
-            <!-- 6. Angela Anaconda Promo -->
-            <div class="short" data-aspect-ratio="horizontal" onclick="playShort('videos/shorts/promos/US/angela-anaconda-promo-US-2000.mp4', event)" data-type="promo" style="background-image:url('videos/shorts/promos/US/angela-anaconda-promo-US-2000.jpg');background-size:cover;background-position:center;"><div class="badge">PROMO</div><div class="play">▶</div><div class="t">Angela Anaconda • Promo</div></div>
-            
-          </div>
+          <div class="shorts" id="shortsCarousel"></div>
           <div class="shorts-nav left" onclick="scrollShortsLeft('shortsCarousel')" title="Anterior">‹</div>
           <div class="shorts-nav right" onclick="scrollShortsRight('shortsCarousel')" title="Siguiente">›</div>
         </div>
@@ -1310,61 +1291,38 @@
     const carousel = document.getElementById('shortsCarousel');
     if (!carousel) return;
 
-    const catalog = await fetchHomeCatalog('shorts.html');
-    const items = [];
+    const catalog = window.FoxKidsShortsCatalog;
+    const engine = window.FoxKidsShortsRotation;
 
-    catalog.querySelectorAll('.short[onclick]').forEach(card => {
-      const action = card.getAttribute('onclick') || '';
-      const match = action.match(/playShort\('([^']+)'/);
-
-      if (!match) return;
-      if (card.closest('.locked, .unlockable')) return;
-
-      const path = match[1];
-      const type = card.getAttribute('data-type');
-
-      if (!['opening', 'promo'].includes(type)) return;
-
-      const title = card.querySelector('.t')?.textContent.trim();
-      if (!title || !card.style.backgroundImage) return;
-
-      const queueAction =
-        card.querySelector('.add')?.getAttribute('onclick') || '';
-
-      const ratio = card.getAttribute('data-aspect-ratio') ||
-        (queueAction.includes("'horizontal'") ? 'horizontal' : 'vertical');
-
-      items.push({
-        id: path,
-        type,
-        title,
-        ratio,
-        style: card.style.cssText
-      });
-    });
-
-    if (window.FoxKidsGameSystem &&
-        typeof window.FoxKidsGameSystem.getAllLockableShorts === 'function') {
-
-      const lockable =
-        window.FoxKidsGameSystem.getAllLockableShorts();
-
-      const blocked = new Set();
-
-      function collectPaths(value) {
-        if (typeof value === 'string' && /\.mp4$/i.test(value)) {
-          blocked.add(value);
-        } else if (value && typeof value === 'object') {
-          Object.values(value).forEach(collectPaths);
-        }
-      }
-
-      collectPaths(lockable);
-
-      for (let i = items.length - 1; i >= 0; i--) {
-        if (blocked.has(items[i].id)) items.splice(i, 1);
-      }
+    if (!Array.isArray(catalog) || !engine) {
+      throw new Error('Shorts catalog unavailable');
     }
+
+    const openings = catalog.filter(item =>
+      item.category === 'openings' &&
+      item.pointsRequired === 0
+    );
+
+    const usa = engine.getRotation(catalog, 'promos-us').items
+      .filter(item => item.pointsRequired === 0);
+    const latam = engine.getRotation(catalog, 'promos-latam').items
+      .filter(item => item.pointsRequired === 0);
+
+    const items = Array.from(new Map(
+      [...openings, ...usa, ...latam]
+        .filter(item => item.pointsRequired === 0)
+        .map(item => [item.videoPath, item])
+    ).values())
+      .map(item => ({
+        id: item.videoPath,
+        type: item.type,
+        title: item.title,
+        ratio: item.aspectRatio,
+        style: "background-image:url('" + item.thumbnail +
+          "');background-size:" +
+          (item.type === 'opening' ? 'contain' : 'cover') +
+          ";background-position:center;"
+      }));
 
     const selected = FoxKidsHomeRotation.select(
       'short', items, 6
@@ -1543,7 +1501,18 @@
   let storiesPlayer = null;
   
   function playShort(videoPath, event){
-    event.stopPropagation();
+    event?.stopPropagation();
+
+    const access = window.FoxKidsShortsAccess;
+    const short = access?.getByPath(videoPath);
+
+    if (!short || !access.canAccess(short.id, short.videoPath)) {
+      const required = short?.pointsRequired;
+      alert(required
+        ? 'Necesitas '+required+' puntos para desbloquear este Short.'
+        : 'Short no disponible.');
+      return;
+    }
     
     // Obtener todos los videos de shorts
     const allShorts = Array.from(document.querySelectorAll('.short[onclick*="playShort"]'));
@@ -1658,6 +1627,13 @@
       }
       
       const current = this.videos[this.currentIndex];
+      const access = window.FoxKidsShortsAccess;
+      const short = access?.getByPath(current.path);
+      if (!short || !access.canAccess(short.id, short.videoPath)) {
+        this.close();
+        return;
+      }
+
       this.video = document.createElement('video');
       this.video.src = current.path;
       this.video.autoplay = true;
@@ -1698,9 +1674,13 @@
       
       // Precargar siguiente video
       if(this.currentIndex < this.videos.length - 1) {
-        const nextVideo = document.createElement('video');
-        nextVideo.src = this.videos[this.currentIndex + 1].path;
-        nextVideo.preload = 'auto';
+        const next = this.videos[this.currentIndex + 1];
+        const nextShort = access.getByPath(next.path);
+        if (nextShort && access.canAccess(nextShort.id, nextShort.videoPath)) {
+          const nextVideo = document.createElement('video');
+          nextVideo.src = next.path;
+          nextVideo.preload = 'auto';
+        }
       }
     }
     
@@ -2205,32 +2185,38 @@
    * Actualiza el banner de shorts desbloqueables en la página principal
    */
   function updateUnlockableBanner() {
-    if (!window.FoxKidsGameSystem) {
-      return;
-    }
-
-    const user = window.FoxKidsGameSystem.getUser();
-    if (!user) return;
-
-    const lockableShorts = window.FoxKidsGameSystem.getAllLockableShorts();
-    const allShorts = [...lockableShorts.openings, ...lockableShorts.promos];
-    
-    const unlockedCount = allShorts.filter(s => s.unlocked).length;
-    const lockedCount = allShorts.filter(s => !s.unlocked).length;
-    const totalCount = allShorts.length;
-
+    const catalog = window.FoxKidsShortsCatalog;
+    const access = window.FoxKidsShortsAccess;
     const banner = document.getElementById('unlockableBanner');
     const text = document.getElementById('unlockableText');
     const nextUnlockHint = document.getElementById('nextUnlockHint');
+
+    if (!Array.isArray(catalog) || !access ||
+        !banner || !text || !nextUnlockHint) {
+      return;
+    }
+
+    const unlockableShorts = catalog
+      .filter(item => item.pointsRequired > 0)
+      .sort((a,b) => a.pointsRequired - b.pointsRequired);
+    const points = access.getPointsBalance() || 0;
+    const unlockedCount = unlockableShorts.filter(item =>
+      access.canAccess(item.id, item.videoPath)
+    ).length;
+    const lockedShorts = unlockableShorts.filter(item =>
+      !access.canAccess(item.id, item.videoPath)
+    );
+    const totalCount = unlockableShorts.length;
+    const lockedCount = lockedShorts.length;
 
     if (lockedCount > 0 || unlockedCount > 0) {
       banner.style.display = 'block';
       text.textContent = `${unlockedCount} de ${totalCount} desbloqueados • ${lockedCount} por descubrir`;
       
       // Mostrar próximo desbloqueo
-      const nextUnlock = window.FoxKidsGameSystem.getNextUnlock();
+      const nextUnlock = lockedShorts[0];
       if (nextUnlock) {
-        const pointsNeeded = nextUnlock.pointsRequired - user.totalPoints;
+        const pointsNeeded = Math.max(0, nextUnlock.pointsRequired - points);
         nextUnlockHint.style.display = 'block';
         nextUnlockHint.innerHTML = `🎯 Próximo: <strong>${nextUnlock.title}</strong> (${pointsNeeded} pts más)`;
       } else {
@@ -2251,6 +2237,8 @@
     updateUnlockableBanner();
   });
 </script>
+<script src="js/shorts-catalog.js"></script>
+<script src="js/shorts-rotation.js"></script>
 <script src="script.js"></script>
 <script src="search.js"></script>
 <script src="shorts-video-preview.js"></script>

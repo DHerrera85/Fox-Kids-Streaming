@@ -32,6 +32,8 @@
       if (!match) return;
       
       const videoPath = match[1];
+      const access = window.FoxKidsShortsAccess;
+      if (!access || !access.canAccessPath(videoPath)) return;
       
       // Crear elemento de video (oculto por defecto)
       const videoElement = createVideoElement(videoPath, short);
@@ -52,6 +54,7 @@
   function createVideoElement(videoPath, short) {
     const video = document.createElement('video');
     video.className = 'short-preview-video';
+    video.dataset.shortPath = videoPath;
     video.src = videoPath;
     video.muted = true; // CRÍTICO: muted para que funcione en móviles
     video.loop = false; // No hacer loop automático
@@ -183,6 +186,12 @@
    * Iniciar preview del video
    */
   function startPreview(short, video) {
+    const access = window.FoxKidsShortsAccess;
+    if (!access || !access.canAccessPath(video.dataset.shortPath)) {
+      stopPreview(short, video);
+      return;
+    }
+
     // Detener cualquier preview anterior
     if (currentActiveVideo && currentActiveVideo !== video) {
       stopPreview(currentActiveShort, currentActiveVideo);

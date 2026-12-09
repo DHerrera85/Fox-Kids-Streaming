@@ -155,6 +155,17 @@
     cursor: grabbing !important;
     user-select: none;
   }
+
+  /* Etiquetas de programacion semanal */
+  .short .badge.rotation-new {
+    background: #15803d;
+    color: #fff;
+  }
+
+  .short .badge.rotation-leaving {
+    background: #b00000;
+    color: #fff;
+  }
 </style>
 </head>
 <body>
@@ -302,6 +313,7 @@
 </div>
 
 <script src="js/shorts-catalog.js"></script>
+<script src="js/shorts-rotation.js"></script>
 <script>
   let currentlyPlayingShort = null;
   let queue = [];
@@ -746,6 +758,17 @@
     card.innerHTML = '<div class="badge"></div><div class="add">＋</div><div class="play">▶</div><div class="t"></div>';
     card.querySelector('.badge').textContent = item.type.toUpperCase();
     card.querySelector('.t').textContent = item.title;
+
+    if (item.rotationStatus) {
+      const label = card.querySelector('.badge');
+
+      label.classList.add(
+        'rotation-' + item.rotationStatus
+      );
+
+      label.textContent =
+        item.rotationStatus === 'new' ? 'NUEVO' : 'SE VAN';
+    }
     card.querySelector('.add').addEventListener('click', event => {
       addToQueue(item.videoPath, item.title, item.aspectRatio, event);
     });
@@ -771,7 +794,12 @@
         ...available.filter(item => !selectedIds.has(item.id))
       ].slice(0, config.limit);
 
-      carousel.replaceChildren(...selected.map(createCatalogCard));
+      const visibleItems = config.category === 'openings'
+        ? selected
+        : window.FoxKidsShortsRotation
+            .getRotation(catalog, config.category).items;
+
+      carousel.replaceChildren(...visibleItems.map(createCatalogCard));
     }
   }
 

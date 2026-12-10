@@ -9,6 +9,27 @@ y un prototipo de streaming bajo demanda.
 
 ### Fase 1 - Fox Kids Live
 
+- [x] Inventario general del proyecto.
+- [x] Auditoría de programación existente.
+- [x] Auditoría de reproductores.
+- [x] Auditoría de catálogos y recursos audiovisuales.
+- [x] Auditoría de componentes reutilizables y dependencias.
+- [x] Consolidar conclusiones y documentación técnica.
+- [x] Validar la documentación de auditoría.
+- [ ] Diseñar la arquitectura de Fox Kids Live.
+
+Documento técnico: [Auditoría de Fox Kids Live](docs/implementation/FOX_KIDS_LIVE_AUDIT.md).
+
+Propuesta provisoria de Live TV:
+
+- Goosebumps.
+- Power Rangers Official.
+- Marvel HQ (identidad provisoria).
+
+Evaluar la integración de videos, transmisiones y listas de
+reproducción autorizadas de YouTube, siguiendo el mockup
+conceptual y preservando el objetivo del motor dinámico.
+
 - [ ] Implementar un motor de programación dinámica.
 - [ ] Configurar tres canales virtuales.
 - [ ] Mostrar el programa actual y el próximo.
@@ -105,6 +126,22 @@ alcance del MVP 2.0.
 
 Commit de implementación: `ada7b28`.
 
+### Marvel Combat Simulator
+
+- [ ] Revisar y estabilizar las mecánicas existentes.
+
+### Sistema de puntos
+
+- [ ] Revisar la consistencia y la integración con las
+  funcionalidades existentes.
+
+### Reproductor independiente
+
+- [ ] Evaluar la validación de acceso a contenidos en player.html.
+
+Estos mantenimientos quedan registrados para futuras
+intervenciones, sin ampliar el alcance de Fox Kids Live.
+
 ## Criterios de finalización
 
 - [ ] Funcionalidades del MVP implementadas.
@@ -117,6 +154,6 @@ Commit de implementación: `ada7b28`.
 ## Estado
 
 - Versión objetivo: 2.0
-- Etapa actual: planificación finalizada.
+- Etapa actual: auditoría técnica de Fox Kids Live finalizada.
 - Alcance: aprobado y cerrado.
-- Desarrollo: pendiente de iniciar Fase 1 - Fox Kids Live.
+- Desarrollo: Fase 1 iniciada. Próxima etapa: diseño de arquitectura.

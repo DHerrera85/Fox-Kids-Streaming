@@ -92,6 +92,15 @@ alcance del MVP 2.0.
 - [x] Restringir reproducción, previews y cola según los umbrales vigentes.
 - [x] Preservar la rotación semanal y los Shorts gratuitos existentes.
 
+- [x] Incorporar ocho Shorts desbloqueables permanentes.
+- [x] Actualizar estados de bloqueo según el saldo.
+- [x] Validar 40 tarjetas sin duplicados.
+- [x] Proteger la reproducción y restauración de la cola.
+- [x] Validar los umbrales con saldos simulados.
+- [ ] Completar pruebas de regresión de previews y navegación móvil.
+
+Commit de implementación: `ada7b28`.
+
 ## Criterios de finalización
 
 - [ ] Funcionalidades del MVP implementadas.

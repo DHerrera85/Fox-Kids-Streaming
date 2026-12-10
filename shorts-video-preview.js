@@ -112,7 +112,11 @@
         isHoveringButton = false;
         // Reanudar preview si estaba activo
         if (currentActiveVideo === video && video && video.paused) {
-          video.play().catch(() => {});
+          if (window.FoxKidsShortsAccess?.canAccessPath(video.dataset.shortPath)) {
+            video.play().catch(() => {});
+          } else {
+            stopPreview(short, video);
+          }
         }
       });
     }
@@ -232,6 +236,11 @@
         console.warn('Autoplay prevented:', error);
         // Si falla, intentar una vez más después de un pequeño delay
         setTimeout(() => {
+          if (currentActiveVideo !== video) return;
+          if (!window.FoxKidsShortsAccess?.canAccessPath(video.dataset.shortPath)) {
+            stopPreview(short, video);
+            return;
+          }
           video.muted = true;
           video.play().catch(() => {
             // Si falla de nuevo, simplemente mostrar el thumbnail
@@ -303,7 +312,13 @@
   }
   
   // Exponer función de reinicio (útil si se cargan shorts dinámicamente)
-  window.refreshAvailableShortPreviews = initVideoPreview;
+  window.refreshAvailableShortPreviews = function() {
+    if (currentActiveVideo &&
+        !window.FoxKidsShortsAccess?.canAccessPath(currentActiveVideo.dataset.shortPath)) {
+      stopPreview(currentActiveShort, currentActiveVideo);
+    }
+    initVideoPreview();
+  };
 
     window.reinitVideoPreview = function() {
     // Limpiar previews anteriores

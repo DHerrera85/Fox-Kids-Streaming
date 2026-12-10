@@ -97,7 +97,11 @@ alcance del MVP 2.0.
 - [x] Validar 40 tarjetas sin duplicados.
 - [x] Proteger la reproducción y restauración de la cola.
 - [x] Validar los umbrales con saldos simulados.
-- [ ] Completar pruebas de regresión de previews y navegación móvil.
+- [x] Completar pruebas de regresión de previews y navegación móvil.
+- [x] Validar el acceso antes de reanudar previews.
+- [x] Proteger los reintentos diferidos de reproducción.
+- [x] Detener previews activos ante la pérdida de acceso.
+- [x] Validar las cinco pruebas automatizadas y los cinco escenarios de bloqueo dinámico.
 
 Commit de implementación: `ada7b28`.
 

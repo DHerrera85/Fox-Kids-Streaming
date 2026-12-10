@@ -166,6 +166,21 @@
     background: #b00000;
     color: #fff;
   }
+  #unlockedShortsCarousel .short.reward-locked {
+      filter: grayscale(1);
+      border-color: #777;
+    }
+    #unlockedShortsCarousel .reward-locked .add {
+      display: none;
+    }
+    #unlockedShortsCarousel .reward-locked .badge {
+      background: #333;
+      color: #fff;
+    }
+    #unlockedShortsCarousel .reward-unlocked .badge {
+      background: #16803c;
+      color: #fff;
+    }
 </style>
 </head>
 <body>
@@ -232,6 +247,19 @@
       </div>
     </section>
     
+    <!-- UNLOCKABLE SHORTS -->
+    <section>
+      <div class="section-title" style="margin-bottom:10px;">
+        <h2>Shorts Desbloqueados</h2>
+        <span class="hint" id="unlockedShortsCount"></span>
+      </div>
+      <div class="shorts-wrapper">
+        <div class="shorts" id="unlockedShortsCarousel"></div>
+        <div class="shorts-nav left" onclick="scrollShortsLeft('unlockedShortsCarousel')" title="Anterior">&#8249;</div>
+        <div class="shorts-nav right" onclick="scrollShortsRight('unlockedShortsCarousel')" title="Siguiente">&#8250;</div>
+      </div>
+    </section>
+
     <!-- OPENINGS -->
     <section>
       <div class="section-title" style="margin-bottom:10px;">
@@ -322,6 +350,7 @@
 
   function playShort(videoSrc, event) {
     event?.stopPropagation();
+    if (!validateShortAccess(videoSrc)) return;
     const mainVideo = document.getElementById('mainVideo');
     const playerPlaceholder = document.getElementById('playerPlaceholder');
     const playerTitle = document.getElementById('playerTitle');
@@ -394,6 +423,7 @@
 
   function addToQueue(src, title, aspect, e){
     e?.stopPropagation();
+    if (!validateShortAccess(src)) return;
     const thumb = window.FoxKidsShortsCatalog?.find(item => item.videoPath === src)?.thumbnail || src.replace('.mp4', '.jpg');
     queue.push({src, title, aspect, thumb});
     updateQueueBadge();
@@ -482,7 +512,9 @@
       if(!raw) return;
       const data = JSON.parse(raw);
       if(Array.isArray(data)){
-        queue = data;
+        queue = data.filter(item =>
+          item && window.FoxKidsShortsAccess?.canAccessPath(item.src)
+        );
         updateQueueBadge();
         renderQueue();
       }
@@ -531,8 +563,9 @@
 
   function playFromQueue(index){
     if(index < 0 || index >= queue.length) return;
+    const item = queue[index];
+    if (!validateShortAccess(item.src)) return;
     currentIndex = index;
-    const item = queue[currentIndex];
     
     // Update player
     const mainVideo = document.getElementById('mainVideo');
@@ -576,6 +609,7 @@
     const mainVideo = document.getElementById('mainVideo');
     const playPauseBtn = document.getElementById('playPauseBtn');
     if(mainVideo.paused){
+      if (!validateShortAccess(currentlyPlayingShort)) return;
       mainVideo.play();
       playPauseBtn.textContent = '⏸ Pausar';
     } else {
@@ -588,10 +622,24 @@
     const carousel = document.getElementById(carouselId);
     if (!carousel) return;
     
-    const config = initialShortRows[carouselId];
-    if (!config) return;
-    queue = window.FoxKidsShortsCatalog.filter(item => item.category === config.category && item.pointsRequired === 0).map(item => ({
-      src: item.videoPath, title: item.title, aspect: item.aspectRatio, thumb: item.thumbnail
+    const access = window.FoxKidsShortsAccess;
+    if (!access) return;
+
+    const items = Array.from(
+      carousel.querySelectorAll('[data-short-id]')
+    ).map(card => access.getShort(card.dataset.shortId))
+      .filter(item => item && access.canAccess(item.id, item.videoPath));
+
+    if (!items.length) {
+      showToast('No hay Shorts disponibles');
+      return;
+    }
+
+    queue = items.map(item => ({
+      src: item.videoPath,
+      title: item.title,
+      aspect: item.aspectRatio,
+      thumb: item.thumbnail
     }));
 
     // Actualizar badge y renderizar cola
@@ -744,6 +792,91 @@
   }
 };
 
+  function validateShortAccess(src) {
+    const access = window.FoxKidsShortsAccess;
+    if (access?.canAccessPath(src)) return true;
+
+    const item = access?.getByPath(src);
+    showToast(item?.pointsRequired
+      ? 'Necesitas ' + item.pointsRequired + ' puntos'
+      : 'Short no disponible');
+    return false;
+  }
+
+  function getRewardShorts() {
+    return window.FoxKidsShortsCatalog
+      .filter(item => item.pointsRequired > 0)
+      .sort((a, b) => a.pointsRequired - b.pointsRequired);
+  }
+
+  function updateRewardCards() {
+    const access = window.FoxKidsShortsAccess;
+    const carousel = document.getElementById('unlockedShortsCarousel');
+    if (!carousel || !access) return;
+
+    let unlockedCount = 0;
+    const rewards = getRewardShorts();
+
+    rewards.forEach(item => {
+      const card = carousel.querySelector(
+        '[data-short-id="' + item.id + '"]'
+      );
+      if (!card) return;
+
+      const unlocked = access.canAccess(item.id, item.videoPath);
+      if (unlocked) unlockedCount++;
+
+      card.classList.toggle('reward-locked', !unlocked);
+      card.classList.toggle('reward-unlocked', unlocked);
+
+      card.querySelector('.badge').textContent = unlocked
+        ? 'LIBERADO'
+        : item.pointsRequired + ' PTS';
+
+      card.querySelector('.play').textContent = unlocked
+        ? '\u25B6'
+        : '\uD83D\uDD12';
+
+      card.title = unlocked
+        ? item.title
+        : item.title + ' - ' + item.pointsRequired + ' puntos';
+
+      if (!unlocked) {
+        card.querySelectorAll('video').forEach(video => {
+          video.pause();
+          video.style.opacity = '0';
+        });
+      }
+    });
+
+    document.getElementById('unlockedShortsCount').textContent =
+      unlockedCount + ' de ' + rewards.length + ' desbloqueados';
+
+    if (currentlyPlayingShort &&
+        !access.canAccessPath(currentlyPlayingShort)) {
+      const video = document.getElementById('mainVideo');
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      video.style.display = 'none';
+      document.getElementById('playerPlaceholder').style.display = '';
+      document.getElementById('playerTitle').textContent = 'Selecciona un video';
+      document.getElementById('playPauseBtn').textContent = 'Reproducir';
+      currentlyPlayingShort = null;
+      currentIndex = -1;
+    }
+
+    window.refreshAvailableShortPreviews?.();
+  }
+
+  function renderRewardShorts() {
+    const carousel = document.getElementById('unlockedShortsCarousel');
+    carousel.replaceChildren(
+      ...getRewardShorts().map(createCatalogCard)
+    );
+    updateRewardCards();
+  }
+
   function createCatalogCard(item) {
     const card = document.createElement('div');
     card.className = 'short';
@@ -753,6 +886,7 @@
     card.style.backgroundImage = `url('${item.thumbnail}')`;
     card.style.backgroundSize = item.type === 'opening' ? 'contain' : 'cover';
     card.style.backgroundPosition = 'center';
+    card.style.backgroundRepeat = 'no-repeat';
     // El preview existente necesita este atributo literal.
     card.setAttribute('onclick', `playShort('${item.videoPath}', event)`);
     card.innerHTML = '<div class="badge"></div><div class="add">＋</div><div class="play">▶</div><div class="t"></div>';
@@ -805,6 +939,18 @@
 
   // Renderizar antes de DOMContentLoaded y de la inicializacion de previews.
   renderInitialShorts();
+  renderRewardShorts();
+
+  document.addEventListener('foxKidsPointsUpdated', updateRewardCards);
+
+  window.addEventListener('storage', event => {
+    if (event.key === 'foxKidsUser' || event.key === null) {
+      updateRewardCards();
+    }
+  });
+
+  window.addEventListener('pageshow', updateRewardCards);
+  window.addEventListener('load', updateRewardCards);
 
   function enableShortsDrag(carousel) {
     let pressed = false;

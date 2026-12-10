@@ -21,6 +21,7 @@
     const shorts = document.querySelectorAll('.short');
     
     shorts.forEach(short => {
+        if (short.querySelector('.short-preview-video')) return;
       // Saltar el card de "Ver más"
       if (short.classList.contains('view-more-card')) return;
       
@@ -302,7 +303,9 @@
   }
   
   // Exponer función de reinicio (útil si se cargan shorts dinámicamente)
-  window.reinitVideoPreview = function() {
+  window.refreshAvailableShortPreviews = initVideoPreview;
+
+    window.reinitVideoPreview = function() {
     // Limpiar previews anteriores
     document.querySelectorAll('.short-preview-video').forEach(v => v.remove());
     initVideoPreview();

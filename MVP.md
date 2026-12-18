@@ -16,9 +16,11 @@ y un prototipo de streaming bajo demanda.
 - [x] Auditoría de componentes reutilizables y dependencias.
 - [x] Consolidar conclusiones y documentación técnica.
 - [x] Validar la documentación de auditoría.
-- [ ] Diseñar la arquitectura de Fox Kids Live.
+- [x] Diseñar la arquitectura de Fox Kids Live.
 
 Documento técnico: [Auditoría de Fox Kids Live](docs/implementation/FOX_KIDS_LIVE_AUDIT.md).
+
+Documento técnico: [Arquitectura de Fox Kids Live](docs/implementation/FOX_KIDS_LIVE_ARCHITECTURE.md).
 
 Propuesta provisoria de Live TV:
 
@@ -154,6 +156,6 @@ intervenciones, sin ampliar el alcance de Fox Kids Live.
 ## Estado
 
 - Versión objetivo: 2.0
-- Etapa actual: auditoría técnica de Fox Kids Live finalizada.
+- Etapa actual: diseño de arquitectura de Fox Kids Live finalizado.
 - Alcance: aprobado y cerrado.
-- Desarrollo: Fase 1 iniciada. Próxima etapa: diseño de arquitectura.
+- Desarrollo: Fase 1 en curso. Próxima etapa: implementación del motor de programación dinámica.

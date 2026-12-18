@@ -1,0 +1,20 @@
+[
+  {
+    "id": "goosebumps",
+    "name": "Goosebumps",
+    "logo": null,
+    "status": "pending_validation"
+  },
+  {
+    "id": "power-rangers",
+    "name": "Power Rangers",
+    "logo": null,
+    "status": "pending_validation"
+  },
+  {
+    "id": "marvel-hq",
+    "name": "Marvel HQ",
+    "logo": null,
+    "status": "pending_validation"
+  }
+]

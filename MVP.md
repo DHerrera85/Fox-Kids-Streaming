@@ -33,7 +33,7 @@ reproducción autorizadas de YouTube, siguiendo el mockup
 conceptual y preservando el objetivo del motor dinámico.
 
 - [x] Implementar un motor de programación dinámica.
-- [ ] Configurar tres canales virtuales.
+- [x] Configurar tres canales virtuales (configuración técnica inicial; validación audiovisual pendiente).
 - [ ] Mostrar el programa actual y el próximo.
 - [ ] Mostrar una barra de progreso según el horario.
 - [ ] Permitir cambiar de canal.
@@ -44,6 +44,41 @@ conceptual y preservando el objetivo del motor dinámico.
 - Archivos implementados: `js/live/schedule-engine.js` y `tests/live-schedule.test.js`.
 - Validación: 51 pruebas del motor y 5 pruebas de regresión de Shorts aprobadas.
 - Próxima etapa: configuración de los tres canales virtuales.
+
+### Fase 1 - Etapa 4: Configuración y validación de canales (completada)
+
+- [x] Definir el contrato de datos de Fox Kids Live.
+- [x] Configurar los tres canales virtuales candidatos.
+- [x] Crear los catálogos de canales, programación y medios.
+- [x] Implementar el validador de configuración.
+- [x] Validar la integridad referencial y la aptitud audiovisual.
+- [x] Completar las pruebas automatizadas de integración.
+- [x] Realizar la validación integral.
+
+Archivos implementados:
+
+- `data/live-channels.json`.
+- `data/live-schedule.json`.
+- `data/live-media.json`.
+- `js/live/config-validator.js`.
+- `tests/live-config.test.js`.
+
+Validación automatizada:
+
+- 51 pruebas del motor temporal.
+- 41 pruebas del validador de configuración.
+- 5 pruebas de regresión de Shorts.
+- Total: 97 pruebas aprobadas, sin fallos.
+
+Los tres canales conservan el estado `pending_validation`.
+Los catálogos de programación y medios permanecen vacíos
+hasta disponer de recursos audiovisuales verificados.
+No se incorporaron referencias ficticias a los catálogos reales.
+
+Pendiente: confirmar las fuentes audiovisuales, su autorización,
+disponibilidad e inserción, y validar la reproducción efectiva.
+
+Próxima etapa: implementación del controlador de Fox Kids Live.
 
 ### Fase 2 - Time Machine
 
@@ -162,6 +197,6 @@ intervenciones, sin ampliar el alcance de Fox Kids Live.
 ## Estado
 
 - Versión objetivo: 2.0
-- Etapa actual: diseño de arquitectura y Etapa 3 (motor temporal) de Fox Kids Live completados.
+- Etapa actual: Etapas 1 a 4 de Fox Kids Live completadas; configuración técnica de canales validada.
 - Alcance: aprobado y cerrado.
-- Desarrollo: Fase 1 en curso. Próxima etapa: configuración de los tres canales virtuales.
+- Desarrollo: Fase 1 en curso. Próxima etapa: implementación del controlador de Fox Kids Live.

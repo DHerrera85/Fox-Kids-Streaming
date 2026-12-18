@@ -341,3 +341,218 @@ La validacion audiovisual de Goosebumps, Power Rangers y
 Marvel HQ continua pendiente. La siguiente etapa es configurar
 los tres canales virtuales; esta implementacion no incorpora
 canales ni recursos audiovisuales.
+
+## 15. Etapa 4.1 - Contrato de datos
+
+Los catalogos de Fox Kids Live se almacenaran como arreglos JSON
+en:
+
+- `data/live-channels.json`
+- `data/live-schedule.json`
+- `data/live-media.json`
+
+Cada archivo tendra un arreglo como valor JSON de nivel superior.
+Los identificadores son cadenas estables, no vacias y unicas dentro
+de su catalogo, salvo la unicidad compuesta de recursos indicada
+en la seccion de medios. Los catalogos pueden estar vacios mientras
+no haya datos verificados; no se agregaran filas de ejemplo ni
+referencias ficticias.
+
+### Canales: `live-channels.json`
+
+Cada elemento representa un canal virtual y contiene:
+
+| Campo | Tipo y regla |
+|---|---|
+| `id` | Cadena no vacia y unica. Identificadores candidatos: `goosebumps`, `power-rangers` y `marvel-hq`. |
+| `name` | Cadena no vacia. Marvel HQ conserva identidad provisoria y requiere confirmacion. |
+| `logo` | Ruta relativa a un recurso local aprobado o `null` mientras no haya un logo validado. No se inventaran rutas ni logos. |
+| `status` | Uno de `pending_validation`, `available` o `unavailable`. |
+
+`pending_validation` indica que la identidad o disponibilidad
+del canal aun no se valido; `available` indica que puede ofrecerse
+como canal configurado; `unavailable` indica que no debe ofrecerse.
+El estado del canal no sustituye los estados de validacion de cada
+recurso audiovisual.
+
+### Programacion: `live-schedule.json`
+
+El archivo contiene directamente un arreglo de bloques compatible
+con `validateSchedule(schedule)`. Se conserva exactamente el modelo
+validado por el motor:
+
+| Campo | Tipo y regla |
+|---|---|
+| `id` | Obligatorio, cadena no vacia y unica en toda la programacion. |
+| `channelId` | Obligatorio, cadena no vacia; referencia a un `id` existente en `live-channels.json`. |
+| `title` | Obligatorio, cadena no vacia. |
+| `start` | Obligatorio; fecha y hora ISO 8601 valida con segundos y desplazamiento explicito o `Z`. |
+| `end` | Obligatorio; mismo formato que `start` y posterior al inicio. |
+| `description` | Opcional; cadena o `null`. |
+| `mediaId` | Opcional; cadena o `null`. Preferir `null` cuando no exista un recurso audiovisual validado. |
+| `image` | Opcional; cadena o `null`. |
+
+La zona horaria de referencia para interpretar y generar los horarios
+es `America/Argentina/Catamarca`. Los valores almacenados deben
+representar instantes con desplazamiento explicito o UTC mediante
+`Z`; no se admiten fechas locales ambiguas.
+
+Se mantienen las reglas de `validateSchedule`: identificadores de
+bloque unicos, fechas validas, inicio anterior al fin y ausencia de
+superposiciones dentro del mismo canal. Se permiten bloques
+consecutivos y horarios simultaneos en canales distintos.
+
+`schedule-engine.js` no comprueba que `channelId` exista en el
+catalogo de canales ni que `mediaId` exista en el catalogo audiovisual.
+Estas referencias se validaran fuera del motor temporal.
+
+### Medios: `live-media.json`
+
+Cada elemento identifica un recurso audiovisual concreto:
+
+| Campo | Tipo y regla |
+|---|---|
+| `id` | Cadena no vacia y unica en `live-media.json`. |
+| `provider` | Valor controlado. Durante esta fase, el unico admitido es `youtube`. |
+| `externalId` | Identificador estable y no vacio del recurso en el proveedor; no es una URL de canal ni una URL de reproduccion. |
+| `type` | Uno de `vod` o `live`. |
+| `effectiveDurationMs` | Opcional; entero positivo cuando se conoce y corresponde. No usar cero como sustituto de un valor desconocido. |
+| `availabilityStatus` | Uno de `pending_validation`, `available` o `unavailable`. |
+| `embedStatus` | Uno de `unverified`, `allowed` o `denied`. |
+| `authorizationStatus` | Uno de `unverified`, `authorized` o `not_authorized`. |
+
+La pareja `(provider, externalId)` debe ser unica. Los registros
+deben referirse a recursos especificos, no a canales de YouTube
+presentados como si fueran elementos reproducibles. No se inventaran
+identificadores externos, duraciones ni fuentes autorizadas.
+
+Un recurso solo es apto para asociarse a un bloque cuando se cumplen
+simultaneamente estas condiciones:
+
+- `availabilityStatus` es `available`.
+- `embedStatus` es `allowed`.
+- `authorizationStatus` es `authorized`.
+
+No asociar a bloques recursos pendientes, no disponibles, cuya
+insercion este denegada o cuya autorizacion no este confirmada.
+La combinacion de estados permite seleccionarlo para emision, pero
+no garantiza que la reproduccion efectiva funcione en todas las
+regiones, navegadores o condiciones del proveedor.
+
+### Integridad y validacion entre catalogos
+
+- Los IDs de canal, bloque y medio son unicos en sus respectivos
+  catalogos; `(provider, externalId)` tambien es unico.
+- Cada `channelId` de programacion debe coincidir con un ID de
+  `live-channels.json`.
+- Un `mediaId` omitido o `null` representa un bloque sin recurso
+  audiovisual asociado. Si contiene una cadena, debe coincidir con
+  un ID de `live-media.json` y el medio debe cumplir los tres estados
+  de aptitud para emision.
+- Los campos, tipos, estados y valores controlados se validaran al
+  cargar los arreglos. `validateSchedule` valida la forma temporal y
+  los intervalos de la grilla, pero no la integridad referencial ni
+  los estados de canales o medios.
+- La validacion referencial y de aptitud audiovisual corresponde a
+  una capa de configuracion externa al motor temporal.
+
+## 16. Implementacion efectiva de la Etapa 4
+
+### Catalogos implementados
+
+- `data/live-channels.json`: tres canales configurados.
+- `data/live-schedule.json`: arreglo vacio valido.
+- `data/live-media.json`: arreglo vacio valido.
+
+Los canales configurados son `goosebumps`, `power-rangers`
+y `marvel-hq`. Todos conservan el estado `pending_validation`
+y el campo `logo` con valor `null`.
+
+Marvel HQ mantiene su identidad provisoria. No se incorporaron
+bloques de programacion, identificadores audiovisuales ni logos
+sin validacion previa.
+
+### Validador de configuracion
+
+Archivo: `js/live/config-validator.js`.
+
+API publica:
+
+- `validateConfig(channels, schedule, media)`.
+
+La funcion devuelve `true` cuando la configuracion es valida
+y lanza una excepcion descriptiva ante inconsistencias.
+
+Responsabilidades:
+
+- Validar la estructura de los tres catalogos.
+- Validar campos obligatorios, tipos y estados controlados.
+- Comprobar identificadores unicos.
+- Comprobar la unicidad de `(provider, externalId)`.
+- Validar sintacticamente las rutas relativas de logos.
+- Comprobar referencias entre canales, bloques y medios.
+- Impedir asociaciones con medios que no cumplan los tres
+  estados de aptitud audiovisual.
+- Delegar la validacion temporal en `validateSchedule`.
+
+El componente no modifica las entradas, no consulta el reloj,
+no realiza solicitudes de red y no utiliza almacenamiento local.
+
+Es compatible con CommonJS y expone `FoxKidsConfigValidator`
+en el navegador. En este ultimo entorno, el motor temporal
+debe cargarse antes del validador.
+
+El motor temporal implementado en la Etapa 3 permanece intacto.
+
+### Pruebas automatizadas
+
+Archivo: `tests/live-config.test.js`.
+
+Se incorporaron 41 pruebas del validador, incluyendo estructura,
+canales, medios, integridad referencial, aptitud audiovisual,
+integracion temporal, inmutabilidad, determinismo, compatibilidad
+con un entorno de navegador simulado y catalogos reales.
+
+Resultado de la validacion integral:
+
+| Suite | Aprobadas |
+|---|---:|
+| Motor temporal | 51 |
+| Validador de configuracion | 41 |
+| Regresion de Shorts | 5 |
+| Total | 97 |
+
+No se registraron fallos, cancelaciones ni pruebas omitidas.
+
+Comando de validacion:
+
+```sh
+node --test tests/live-config.test.js tests/live-schedule.test.js tests/shorts-access.test.js
+```
+
+Los datos sinteticos utilizados en las pruebas permanecen
+exclusivamente dentro del archivo de pruebas.
+
+### Limitaciones y pendientes
+
+- Confirmar la identidad y disponibilidad de los canales candidatos.
+- Validar la autorizacion y posibilidad de insercion de cada medio.
+- Verificar los recursos graficos antes de incorporarlos.
+- Incorporar programacion y medios reales previamente verificados.
+- Validar la reproduccion efectiva en un navegador real.
+- Implementar el controlador, la interfaz y el adaptador audiovisual.
+
+La validacion de configuracion comprueba los estados registrados,
+pero no certifica por si misma la disponibilidad externa ni la
+autorizacion efectiva de un recurso.
+
+### Cierre tecnico
+
+La Etapa 4 completa la configuracion inicial de los canales
+y la infraestructura de validacion de los catalogos.
+
+No se modificaron Shorts, minijuegos, programacion historica
+ni la interfaz existente.
+
+La siguiente etapa corresponde a la implementacion del
+controlador de Fox Kids Live.

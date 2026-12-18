@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="search-styles.css">
+<link rel="stylesheet" href="css/live.css">
 <style>
   :root{--bg:#ff4a00;--bg2:#ff5b1a;--red:#b00000;--red2:#e20000;--yellow:#ffc400;--card:#ffffff;--ink:#0e0f14;--muted:#6b7280;--radius:18px;--shadow:0 14px 30px rgba(0,0,0,.22);--article-w:140px;--article-h:230px;--article-img-h:150px;}
   *{box-sizing:border-box} html,body{height:100%}
@@ -798,6 +799,173 @@
 
       <div class="content-section active" data-section="live">
         <div class="section-title" style="margin-top:4px;"><h2>Ahora en Vivo</h2><div class="hint">Programación en directo</div></div>
+        <!-- FOX KIDS LIVE: visual shell -->
+        <section id="fox-kids-live"
+                 class="fkl"
+                 aria-labelledby="fkl-title">
+
+          <header class="fkl-header">
+            <h2 id="fkl-title">Fox Kids Live</h2>
+            <span class="fkl-status" id="fkl-status">
+              En preparación
+            </span>
+          </header>
+
+          <div class="fkl-channels"
+               id="fkl-channels"
+               role="group"
+               aria-label="Canales virtuales">
+
+            <button type="button"
+                    class="fkl-channel"
+                    data-channel-id="goosebumps"
+                    aria-pressed="false"
+                    disabled>
+              <span class="fkl-channel-number">01</span>
+              <span class="fkl-channel-name">Goosebumps</span>
+            </button>
+
+            <button type="button"
+                    class="fkl-channel"
+                    data-channel-id="power-rangers"
+                    aria-pressed="false"
+                    disabled>
+              <span class="fkl-channel-number">02</span>
+              <span class="fkl-channel-name">Power Rangers</span>
+            </button>
+
+            <button type="button"
+                    class="fkl-channel"
+                    data-channel-id="marvel-hq"
+                    aria-pressed="false"
+                    disabled>
+              <span class="fkl-channel-number">03</span>
+              <span class="fkl-channel-name">Marvel HQ</span>
+            </button>
+
+          </div>
+
+          <div class="fkl-main">
+
+            <div class="fkl-player"
+                 id="fkl-player"
+                 aria-label="Reproductor Fox Kids Live">
+
+              <div class="fkl-player-placeholder"
+                   id="fkl-player-placeholder">
+
+                <i class="fa-solid fa-tv"
+                   aria-hidden="true"></i>
+
+                <span class="fkl-player-brand">
+                  Fox Kids Live
+                </span>
+
+                <p id="fkl-player-message">
+                  Señal pendiente de validación
+                </p>
+
+              </div>
+
+            </div>
+
+            <div class="fkl-program-panels">
+
+              <article class="fkl-program fkl-program-current">
+
+                <h3>Ahora</h3>
+
+                <p id="fkl-current-title">
+                  Sin programación disponible
+                </p>
+
+                <div class="fkl-progress"
+                     id="fkl-progress"
+                     role="progressbar"
+                     aria-label="Progreso del programa actual"
+                     aria-valuemin="0"
+                     aria-valuemax="100"
+                     aria-valuenow="0">
+
+                  <div class="fkl-progress-fill"
+                       id="fkl-progress-fill"></div>
+
+                </div>
+
+                <div class="fkl-program-time">
+                  <span id="fkl-elapsed">--:--</span>
+                  <span id="fkl-remaining">--:--</span>
+                </div>
+
+              </article>
+
+              <article class="fkl-program fkl-program-next">
+
+                <h3>A continuación</h3>
+
+                <p id="fkl-next-title">
+                  Sin programación disponible
+                </p>
+
+                <span id="fkl-next-time">--:--</span>
+
+              </article>
+
+            </div>
+
+          </div>
+
+          <section class="fkl-guide"
+                   aria-labelledby="fkl-guide-title">
+
+            <header class="fkl-guide-header">
+              <h3 id="fkl-guide-title">
+                Guía de programación
+              </h3>
+              <span>Horario local</span>
+            </header>
+
+            <div class="fkl-guide-scroll"
+                 tabindex="0"
+                 aria-label="Grilla de programación">
+
+              <table class="fkl-guide-table">
+
+                <thead>
+                  <tr>
+                    <th scope="col">Canal</th>
+                    <th scope="col">Programación</th>
+                  </tr>
+                </thead>
+
+                <tbody id="fkl-guide-body">
+
+                  <tr data-channel-id="goosebumps">
+                    <th scope="row">Goosebumps</th>
+                    <td>Sin programación disponible</td>
+                  </tr>
+
+                  <tr data-channel-id="power-rangers">
+                    <th scope="row">Power Rangers</th>
+                    <td>Sin programación disponible</td>
+                  </tr>
+
+                  <tr data-channel-id="marvel-hq">
+                    <th scope="row">Marvel HQ</th>
+                    <td>Sin programación disponible</td>
+                  </tr>
+
+                </tbody>
+
+              </table>
+
+            </div>
+
+          </section>
+
+        </section>
+        <!-- END FOX KIDS LIVE -->
+
         <div class="live-grid">
           <article class="card">
             <div class="media" style="background:url('https://i.ytimg.com/vi/eSP5L0z7JPI/maxresdefault.jpg') center/cover,radial-gradient(circle at 25% 20%, rgba(255,255,255,.65), rgba(255,255,255,.08)),linear-gradient(135deg,#00c2ff,#00ff88 55%,#ffd000);">

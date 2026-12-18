@@ -683,3 +683,135 @@ Time Machine ni Fox Play+.
 
 La siguiente etapa corresponde a la construccion visual
 de Fox Kids Live.
+
+## 18. Implementacion efectiva de la interfaz visual
+
+### Archivos
+
+- `index.html`.
+- `css/live.css`.
+
+La interfaz se incorpora dentro de la seccion Live existente
+de la pagina de inicio.
+
+Los estilos utilizan el prefijo `fkl` para limitar su alcance
+y evitar interferencias con los componentes existentes.
+
+### Componentes visuales
+
+- Encabezado Fox Kids Live.
+- Selector de Goosebumps, Power Rangers y Marvel HQ.
+- Reproductor principal con proporcion 16:9.
+- Panel del programa actual.
+- Panel del programa siguiente.
+- Representacion visual del progreso temporal.
+- Estructura inicial de la guia electronica de programacion.
+
+La interfaz conserva la tipografia Audiowide y utiliza
+una superficie oscura con acentos cromaticos por canal.
+
+### Distribucion responsive
+
+El contenedor Live tiene un ancho maximo de 1100 px.
+
+En escritorio, una consulta de contenedor permite distribuir
+el reproductor y los paneles informativos en columnas
+cuando el espacio interno alcanza los 760 px.
+
+En espacios reducidos, la distribucion es vertical.
+
+En movil:
+
+- Selector de canales con desplazamiento horizontal.
+- Reproductor ajustado al ancho disponible.
+- Paneles informativos apilados.
+- EPG con contenedor de desplazamiento horizontal.
+- Navegacion inferior existente preservada.
+
+Se realizaron ajustes localizados para corregir los
+recortes observados durante la primera revision visual.
+
+### Estados visuales iniciales
+
+Los canales se representan mediante nombres y numeros.
+No se incorporan logos pendientes de validacion.
+
+Los selectores permanecen deshabilitados durante esta etapa.
+
+El reproductor muestra un estado de senal pendiente
+de validacion, sin iniciar reproduccion audiovisual.
+
+Los paneles y la EPG muestran ausencia de programacion
+cuando no existen horarios reales incorporados.
+
+No se crean emisiones, horarios ni medios ficticios.
+
+### Compatibilidad y preservacion
+
+Se conservaron las tarjetas Live anteriores y la
+navegacion general de la aplicacion.
+
+No se modificaron:
+
+- Motor temporal.
+- Validador de configuracion.
+- Controlador Live.
+- Catalogos de canales, programacion y medios.
+- Shorts.
+- Minijuegos.
+- Programacion historica.
+- Time Machine.
+- Fox Play+.
+
+No se incorporaron nuevas dependencias.
+
+### Validacion visual
+
+Se revisaron capturas de escritorio y movil.
+
+La distribucion general de escritorio, el reproductor,
+los paneles, la EPG de escritorio y el selector movil
+presentaron resultados visuales satisfactorios.
+
+Se verifico visualmente la convivencia con las tarjetas
+Live anteriores y la navegacion existente.
+
+Queda pendiente comprobar especificamente el
+desplazamiento horizontal de la EPG en movil.
+
+La revision visual no certifica la reproduccion,
+la disponibilidad externa ni la integracion funcional.
+
+### Pruebas de regresion
+
+| Suite | Aprobadas | Fallidas |
+|---|---:|---:|
+| Motor temporal | 51 | 0 |
+| Validador de configuracion | 41 | 0 |
+| Controlador Live | 34 | 0 |
+| Regresion de Shorts | 5 | 0 |
+| Total | 131 | 0 |
+
+Las pruebas finalizaron sin fallos, cancelaciones
+ni omisiones.
+
+Se verifico mediante SHA256 que los archivos visuales
+no fueron modificados durante la ejecucion.
+
+Estas pruebas cubren la logica existente, pero no
+sustituyen las pruebas de interfaz en navegador.
+
+### Alcance y siguientes etapas
+
+La Etapa 6 implementa la estructura visual estatica
+de Fox Kids Live.
+
+La Etapa 7 incorporara la vinculacion de la interfaz
+con el controlador, la seleccion de canales, los estados
+temporales y la actualizacion de la EPG.
+
+La reproduccion audiovisual dependera de la validacion
+de fuentes, autorizaciones y condiciones de insercion.
+
+La Etapa 8 contemplara la validacion integral en
+navegadores reales y la publicacion autorizada.

@@ -1,0 +1,650 @@
+/* Fox Kids Live - MVP 2.0
+   Stage 6: isolated visual presentation */
+
+.fkl {
+    --fkl-bg: #10131c;
+    --fkl-panel: #202532;
+    --fkl-border: #394354;
+    --fkl-yellow: #ffc400;
+    --fkl-blue: #60a5fa;
+    --fkl-text: #f5f7fb;
+    --fkl-muted: #aeb6c5;
+
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
+    margin: 12px 0 20px;
+    padding: 18px;
+    border: 1px solid var(--fkl-border);
+    border-radius: 18px;
+    background: var(--fkl-bg);
+    color: var(--fkl-text);
+    font-family: 'Audiowide', Impact, sans-serif;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .28);
+}
+
+.fkl[hidden] {
+    display: none !important;
+}
+
+.fkl *,
+.fkl *::before,
+.fkl *::after {
+    box-sizing: border-box;
+}
+
+.fkl h2,
+.fkl h3,
+.fkl p {
+    margin: 0;
+}
+
+.fkl-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.fkl-header h2 {
+    color: var(--fkl-yellow);
+    font-size: clamp(20px, 3vw, 30px);
+    line-height: 1.2;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.fkl-status {
+    color: var(--fkl-muted);
+    font-size: 10px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+/* Channel selector */
+
+.fkl-channels {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.fkl-channel {
+    --fkl-channel-accent: var(--fkl-yellow);
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    min-height: 86px;
+    padding: 12px;
+    border: 1px solid var(--fkl-border);
+    border-bottom: 3px solid var(--fkl-channel-accent);
+    border-radius: 10px;
+    background: var(--fkl-panel);
+    color: var(--fkl-text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition:
+        background-color .18s ease,
+        border-color .18s ease;
+}
+
+.fkl-channel[data-channel-id="goosebumps"] {
+    --fkl-channel-accent: #a3d65c;
+}
+
+.fkl-channel[data-channel-id="power-rangers"] {
+    --fkl-channel-accent: #ff6262;
+}
+
+.fkl-channel[data-channel-id="marvel-hq"] {
+    --fkl-channel-accent: #60a5fa;
+}
+
+.fkl-channel-number {
+    color: var(--fkl-channel-accent);
+    font-size: 22px;
+    line-height: 1;
+}
+
+.fkl-channel-name {
+    font-size: 12px;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.fkl-channel:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.fkl-channel:not(:disabled):hover,
+.fkl-channel[aria-pressed="true"] {
+    border-color: var(--fkl-channel-accent);
+    background: #30394a;
+}
+
+.fkl-channel:focus-visible,
+.fkl-guide-scroll:focus-visible {
+    outline: 2px solid var(--fkl-yellow);
+    outline-offset: 3px;
+}
+
+/* Main player */
+
+.fkl-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+}
+
+.fkl-player {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid var(--fkl-border);
+    border-bottom: 4px solid var(--fkl-yellow);
+    border-radius: 12px;
+    background: #080a10;
+}
+
+.fkl-player-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+    height: 100%;
+    padding: 18px;
+    text-align: center;
+}
+
+.fkl-player-placeholder i {
+    color: var(--fkl-yellow);
+    font-size: clamp(30px, 5vw, 58px);
+}
+
+.fkl-player-brand {
+    color: var(--fkl-text);
+    font-size: clamp(17px, 3vw, 30px);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+}
+
+.fkl-player-placeholder p {
+    color: var(--fkl-muted);
+    font-size: clamp(10px, 1.5vw, 13px);
+    line-height: 1.5;
+}
+
+.fkl-player iframe,
+.fkl-player video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: contain;
+}
+
+/* Current and next programme */
+
+.fkl-program-panels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.fkl-program {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--fkl-border);
+    border-radius: 10px;
+    background: var(--fkl-panel);
+}
+
+.fkl-program h3 {
+    font-size: 12px;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+}
+
+.fkl-program-current h3 {
+    color: var(--fkl-yellow);
+}
+
+.fkl-program-next h3 {
+    color: var(--fkl-blue);
+}
+
+.fkl-program p {
+    color: var(--fkl-text);
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.fkl-progress {
+    height: 6px;
+    margin-top: auto;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #414858;
+}
+
+.fkl-progress-fill {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--fkl-yellow);
+    transition: width .25s linear;
+}
+
+.fkl-program-time {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--fkl-muted);
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+}
+
+.fkl #fkl-next-time {
+    color: var(--fkl-muted);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Electronic programme guide */
+
+.fkl-guide {
+    min-width: 0;
+    margin-top: 22px;
+}
+
+.fkl-guide-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.fkl-guide-header h3 {
+    color: var(--fkl-yellow);
+    font-size: 15px;
+    text-transform: uppercase;
+}
+
+.fkl-guide-header span {
+    color: var(--fkl-muted);
+    font-size: 10px;
+}
+
+.fkl-guide-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--fkl-border);
+    border-radius: 10px;
+    scrollbar-color: #596478 #191e29;
+}
+
+.fkl-guide-table {
+    width: 100%;
+    min-width: 480px;
+    border-collapse: collapse;
+    background: #191e29;
+    text-align: left;
+}
+
+.fkl-guide-table th,
+.fkl-guide-table td {
+    padding: 13px;
+    border-bottom: 1px solid var(--fkl-border);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.fkl-guide-table thead th {
+    background: #292f3c;
+    color: var(--fkl-yellow);
+    text-transform: uppercase;
+}
+
+.fkl-guide-table tbody th {
+    width: 32%;
+    color: var(--fkl-text);
+}
+
+.fkl-guide-table tbody td {
+    color: var(--fkl-muted);
+}
+
+.fkl-guide-table tbody tr:last-child th,
+.fkl-guide-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .fkl-channel,
+    .fkl-progress-fill {
+        transition: none;
+    }
+}
+
+
+/* Stage 6: responsive layout */
+
+@media (min-width: 1024px) {
+    .fkl {
+        padding: 24px;
+    }
+
+    .fkl-channels {
+        gap: 14px;
+    }
+
+    .fkl-channel {
+        min-height: 96px;
+        padding: 16px;
+    }
+
+    .fkl-channel-name {
+        font-size: 14px;
+    }
+
+    .fkl-program {
+        padding: 18px;
+    }
+
+    .fkl-guide-table th,
+    .fkl-guide-table td {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 767px) {
+    .fkl {
+        margin: 10px 0 18px;
+        padding: 12px;
+        border-radius: 14px;
+    }
+
+    .fkl-header {
+        margin-bottom: 14px;
+    }
+
+    .fkl-header h2 {
+        font-size: 20px;
+    }
+
+    .fkl-channels {
+        display: flex;
+        gap: 8px;
+        max-width: 100%;
+        overflow-x: auto;
+        padding: 3px 3px 8px;
+        scroll-snap-type: x proximity;
+        scrollbar-color: #596478 #191e29;
+    }
+
+    .fkl-channel {
+        flex: 0 0 138px;
+        min-height: 76px;
+        padding: 10px;
+        scroll-snap-align: start;
+    }
+
+    .fkl-channel-number {
+        font-size: 20px;
+    }
+
+    .fkl-channel-name {
+        font-size: 11px;
+    }
+
+    .fkl-player {
+        border-radius: 9px;
+    }
+
+    .fkl-player-placeholder {
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .fkl-program-panels {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .fkl-program {
+        padding: 13px;
+    }
+
+    .fkl-guide {
+        margin-top: 18px;
+    }
+
+    .fkl-guide-header h3 {
+        font-size: 13px;
+    }
+
+    .fkl-guide-table {
+        min-width: 460px;
+    }
+
+    .fkl-guide-table th,
+    .fkl-guide-table td {
+        padding: 11px;
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 360px) {
+    .fkl {
+        padding: 9px;
+    }
+
+    .fkl-channel {
+        flex-basis: 125px;
+    }
+
+    .fkl-player-brand {
+        font-size: 15px;
+    }
+
+    .fkl-player-placeholder p {
+        font-size: 10px;
+    }
+}
+
+
+/* Stage 6: visual layout refinement */
+
+.fkl {
+    width: 100%;
+    max-width: 1100px;
+    min-width: 0;
+    margin-left: auto;
+    margin-right: auto;
+    container-type: inline-size;
+}
+
+.fkl-header,
+.fkl-channels,
+.fkl-main,
+.fkl-program-panels,
+.fkl-guide,
+.fkl-guide-scroll {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.fkl-header h2,
+.fkl-status,
+.fkl-player-brand,
+.fkl-player-placeholder p,
+.fkl-program p {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.fkl-player {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    min-width: 0;
+    max-width: 100%;
+}
+
+.fkl-player-placeholder {
+    min-width: 0;
+    min-height: 0;
+    max-width: 100%;
+}
+
+.fkl-guide-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Desktop: player and information side by side */
+
+@container (min-width: 760px) {
+    .fkl-main {
+        grid-template-columns:
+            minmax(0, 2.2fr)
+            minmax(0, 1fr);
+        align-items: start;
+        gap: 16px;
+    }
+
+    .fkl-program-panels {
+        grid-template-columns: minmax(0, 1fr);
+        align-self: stretch;
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+    }
+
+    .fkl-program {
+        padding: 14px;
+    }
+
+    .fkl-player-placeholder i {
+        font-size: 42px;
+    }
+
+    .fkl-player-brand {
+        font-size: 24px;
+    }
+}
+
+/* Mobile: constrain all non-scrollable elements */
+
+@media (max-width: 767px) {
+    .fkl {
+        width: 100%;
+        max-width: 100%;
+        padding: 12px;
+    }
+
+    .fkl-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .fkl-header h2 {
+        font-size: 18px;
+        line-height: 1.3;
+    }
+
+    .fkl-status {
+        font-size: 9px;
+    }
+
+    .fkl-channels {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .fkl-channel {
+        flex: 0 0 132px;
+        min-width: 0;
+    }
+
+    .fkl-main,
+    .fkl-program-panels {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .fkl-player {
+        width: 100%;
+        max-width: 100%;
+        aspect-ratio: 16 / 9;
+    }
+
+    .fkl-player-placeholder {
+        padding: 8px;
+        gap: 8px;
+    }
+
+    .fkl-player-placeholder i {
+        font-size: 28px;
+    }
+
+    .fkl-player-brand {
+        font-size: 15px;
+        line-height: 1.3;
+    }
+
+    .fkl-player-placeholder p {
+        font-size: 9px;
+        line-height: 1.4;
+    }
+
+    .fkl-program {
+        width: 100%;
+        min-width: 0;
+        padding: 12px;
+    }
+
+    .fkl-program p {
+        font-size: 11px;
+    }
+
+    .fkl-guide-header h3 {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 360px) {
+    .fkl {
+        padding: 9px;
+    }
+
+    .fkl-channel {
+        flex-basis: 120px;
+    }
+
+    .fkl-header h2 {
+        font-size: 16px;
+    }
+}

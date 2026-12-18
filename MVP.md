@@ -113,6 +113,47 @@ validación de fuentes y pruebas en navegadores reales.
 
 Próxima etapa: construcción de la interfaz de Fox Kids Live.
 
+### Fase 1 - Etapa 6: Construcción visual (implementada)
+
+- [x] Construir la estructura HTML de Fox Kids Live.
+- [x] Incorporar los tres canales virtuales candidatos.
+- [x] Diseñar el reproductor principal en formato 16:9.
+- [x] Incorporar los paneles Ahora y A continuación.
+- [x] Incorporar la representación visual del progreso temporal.
+- [x] Construir la estructura inicial de la EPG.
+- [x] Mantener la identidad gráfica y tipografía Audiowide.
+- [x] Adaptar la distribución a escritorio y móvil.
+- [x] Preservar las transmisiones anteriores y la navegación.
+- [x] Realizar la revisión visual general.
+- [x] Ejecutar las 131 pruebas automatizadas de regresión.
+- [x] Actualizar la documentación técnica.
+- [ ] Completar la comprobación del desplazamiento de la EPG móvil.
+
+Archivos implementados:
+
+- `index.html`: estructura visual de Fox Kids Live.
+- `css/live.css`: estilos exclusivos y adaptación responsive.
+
+Resultados de regresión:
+
+- Motor temporal: 51 pruebas aprobadas.
+- Validador de configuración: 41 pruebas aprobadas.
+- Controlador Live: 34 pruebas aprobadas.
+- Shorts: 5 pruebas aprobadas.
+- Total: 131 pruebas aprobadas, sin fallos.
+
+La interfaz es una estructura visual estática.
+Los selectores permanecen deshabilitados y el reproductor
+no incorpora todavía fuentes audiovisuales.
+
+Los tres canales continúan pendientes de validación.
+No se incorporaron horarios, medios ni emisiones ficticias.
+
+La comprobación específica de la EPG móvil queda pendiente
+para la validación posterior en navegador.
+
+Próxima etapa: integración funcional de Fox Kids Live.
+
 ### Fase 2 - Time Machine
 
 - [ ] Reutilizar el motor de programación dinámica.
@@ -230,6 +271,6 @@ intervenciones, sin ampliar el alcance de Fox Kids Live.
 ## Estado
 
 - Versión objetivo: 2.0
-- Etapa actual: Etapas 1 a 4 completadas y controlador Live implementado y validado mediante pruebas automatizadas.
+- Etapa actual: Etapas 1 a 5 completadas. Etapa 6 implementada y validada mediante revisión visual general y 131 pruebas automatizadas; comprobación específica de EPG móvil pendiente.
 - Alcance: aprobado y cerrado.
-- Desarrollo: Fase 1 en curso. Próxima etapa: construcción de la interfaz de Fox Kids Live.
+- Desarrollo: Fase 1 en curso. Próxima etapa: integración funcional de Fox Kids Live.

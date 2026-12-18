@@ -80,6 +80,39 @@ disponibilidad e inserción, y validar la reproducción efectiva.
 
 Próxima etapa: implementación del controlador de Fox Kids Live.
 
+### Fase 1 - Etapa 5: Controlador Live (implementación técnica completada)
+
+- [x] Implementar la carga y validación de catálogos.
+- [x] Administrar la selección de canales.
+- [x] Resolver el programa actual y el próximo.
+- [x] Calcular el progreso mediante el motor temporal.
+- [x] Administrar actualizaciones periódicas.
+- [x] Cancelar temporizadores y descartar resultados obsoletos.
+- [x] Gestionar errores de configuración y carga.
+- [x] Completar las pruebas automatizadas del controlador.
+
+Archivos implementados:
+
+- `js/live/live-controller.js`.
+- `tests/live-controller.test.js`.
+
+Validación automatizada:
+
+- 51 pruebas del motor temporal.
+- 41 pruebas del validador de configuración.
+- 34 pruebas del controlador Live.
+- 5 pruebas de regresión de Shorts.
+- Total: 131 pruebas aprobadas, sin fallos.
+
+El controlador permanece independiente de la interfaz.
+Los canales pendientes de validación pueden seleccionarse
+sin habilitar la reproducción audiovisual.
+
+Pendiente: integración visual, adaptador audiovisual,
+validación de fuentes y pruebas en navegadores reales.
+
+Próxima etapa: construcción de la interfaz de Fox Kids Live.
+
 ### Fase 2 - Time Machine
 
 - [ ] Reutilizar el motor de programación dinámica.
@@ -197,6 +230,6 @@ intervenciones, sin ampliar el alcance de Fox Kids Live.
 ## Estado
 
 - Versión objetivo: 2.0
-- Etapa actual: Etapas 1 a 4 de Fox Kids Live completadas; configuración técnica de canales validada.
+- Etapa actual: Etapas 1 a 4 completadas y controlador Live implementado y validado mediante pruebas automatizadas.
 - Alcance: aprobado y cerrado.
-- Desarrollo: Fase 1 en curso. Próxima etapa: implementación del controlador de Fox Kids Live.
+- Desarrollo: Fase 1 en curso. Próxima etapa: construcción de la interfaz de Fox Kids Live.

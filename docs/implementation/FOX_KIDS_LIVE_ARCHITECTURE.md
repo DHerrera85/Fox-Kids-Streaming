@@ -556,3 +556,130 @@ ni la interfaz existente.
 
 La siguiente etapa corresponde a la implementacion del
 controlador de Fox Kids Live.
+
+## 17. Implementacion efectiva del controlador Live
+
+### Archivos
+
+- `js/live/live-controller.js`.
+- `tests/live-controller.test.js`.
+
+### API publica
+
+El modulo expone `createLiveController(options)` mediante
+CommonJS y `FoxKidsLiveController` en el navegador.
+
+Metodos de la instancia:
+
+- `initialize()`: carga y valida los tres catalogos.
+- `selectChannel(channelId)`: selecciona un canal permitido.
+- `refresh()`: consulta el motor temporal.
+- `start()`: inicia las actualizaciones periodicas.
+- `stop()`: cancela las actualizaciones periodicas.
+- `getState()`: devuelve una copia del estado.
+- `dispose()`: cancela el temporizador, invalida cargas
+  pendientes y libera los datos internos.
+
+### Dependencias y configuracion
+
+El controlador utiliza `FoxKidsScheduleEngine` y
+`FoxKidsConfigValidator`.
+
+Permite inyectar las funciones de carga JSON, reloj,
+temporizadores y notificacion de cambios para facilitar
+las pruebas y la futura integracion.
+
+El intervalo predeterminado de actualizacion es de 1000 ms.
+La inicializacion no inicia automaticamente el temporizador.
+
+La carga predeterminada utiliza `fetch` y las rutas relativas
+de los tres catalogos definidos en la seccion 15.
+
+### Estado y ciclo de vida
+
+Estados admitidos:
+
+- `idle`.
+- `loading`.
+- `ready`.
+- `error`.
+- `disposed`.
+
+El estado incluye:
+
+- Catalogo de canales.
+- Identificador del canal seleccionado.
+- Programa actual y proximo.
+- Tiempo transcurrido y restante.
+- Porcentaje de progreso.
+- Medio audiovisual actual, cuando corresponde.
+- Informacion de error.
+
+La interfaz recibira las actualizaciones mediante
+la funcion `onStateChange`.
+
+### Seleccion y seguridad audiovisual
+
+El controlador selecciona inicialmente el primer canal
+que no tenga estado `unavailable`.
+
+Los canales `pending_validation` pueden seleccionarse,
+pero no exponen medios para reproduccion.
+
+Los canales desconocidos o no disponibles se rechazan.
+
+La resolucion temporal se delega al motor existente.
+La validacion referencial se delega al validador existente.
+
+No se inventa programacion cuando los catalogos estan vacios.
+
+### Temporizadores y concurrencia
+
+- Solo se permite un temporizador activo por instancia.
+- Los callbacks obsoletos no actualizan el estado.
+- Una nueva inicializacion invalida resultados anteriores.
+- Los errores temporales detienen las actualizaciones.
+- La liberacion de recursos es idempotente.
+- Las copias de estado protegen los datos internos.
+
+Las cargas obsoletas se descartan por generacion.
+La implementacion no cancela fisicamente las solicitudes
+HTTP pendientes mediante AbortController.
+
+### Pruebas automatizadas
+
+| Suite | Aprobadas |
+|---|---:|
+| Motor temporal | 51 |
+| Validador de configuracion | 41 |
+| Controlador Live | 34 |
+| Regresion de Shorts | 5 |
+| Total | 131 |
+
+Comando de validacion:
+
+```sh
+node --test tests/live-controller.test.js tests/live-config.test.js tests/live-schedule.test.js tests/shorts-access.test.js
+```
+
+Las pruebas cubren inicializacion, seleccion de canales,
+transiciones temporales, progreso, errores, temporizadores,
+concurrencia, liberacion de recursos, catalogos reales
+y exposicion de la API en un navegador simulado.
+
+### Alcance y pendientes
+
+El controlador no manipula directamente el DOM,
+no crea reproductores y no inicia reproduccion audiovisual.
+
+La coordinacion efectiva con la interfaz y el adaptador
+audiovisual se incorporara en intervenciones posteriores.
+
+La guia electronica de programacion completa requerira
+su correspondiente integracion con el catalogo de horarios.
+
+No se modificaron Shorts, minijuegos, programacion historica,
+Time Machine ni Fox Play+.
+
+La siguiente etapa corresponde a la construccion visual
+de Fox Kids Live.

@@ -260,7 +260,84 @@ Cada intervencion debe ser incremental y especifica.
 Diseno de arquitectura documentado.
 
 Etapa 2 - Diseno de arquitectura completada.
-La implementacion del motor aun no ha comenzado.
+Etapa 3 - Motor temporal implementado y validado.
 
-La validacion audiovisual permanece pendiente y no
-impide desarrollar el motor temporal independiente.
+Proxima etapa: configurar los tres canales virtuales.
+
+La validacion audiovisual de las fuentes candidatas permanece
+pendiente para Goosebumps, Power Rangers y Marvel HQ.
+
+## 14. Implementacion efectiva del motor temporal
+
+Archivo implementado: `js/live/schedule-engine.js`.
+
+El motor utiliza JavaScript nativo, esta encapsulado mediante
+IIFE y expone `FoxKidsScheduleEngine` en el navegador.
+Tambien permite su importacion mediante CommonJS. No utiliza
+dependencias adicionales, DOM, red, almacenamiento, reproductores,
+temporizadores ni consultas implicitas al reloj del sistema.
+
+### API y contrato
+
+`validateSchedule(schedule)` recibe un arreglo de bloques.
+Devuelve `true` cuando toda la programacion es valida y lanza
+una excepcion cuando encuentra datos invalidos.
+
+`getScheduleState(schedule, channelId, at)` recibe el arreglo
+completo, un identificador de canal no vacio y una instancia
+valida de `Date`. Devuelve:
+
+```js
+{
+    channelId,
+    at, // fecha de consulta en formato ISO 8601 UTC
+    current, // copia del bloque activo o null
+    next, // copia del primer bloque futuro del canal o null
+    elapsedMs,
+    remainingMs,
+    progressPercent
+}
+```
+
+Los tiempos transcurrido, restante y el progreso son `null`
+durante intervalos sin programacion. El motor no modifica
+el arreglo ni los bloques recibidos.
+
+Cada bloque requiere `id`, `channelId`, `title`, `start` y
+`end`. `description`, `mediaId` e `image` son opcionales y,
+si se proporcionan, deben ser cadenas o `null`.
+Los horarios requieren fecha y hora ISO 8601 con desplazamiento
+explicito o `Z`; se convierten a timestamps en milisegundos.
+
+### Reglas y validaciones implementadas
+
+- Inicio inclusivo y fin exclusivo.
+- Calculo del bloque actual, del siguiente bloque futuro,
+  del tiempo transcurrido, del restante y del progreso sin
+  redondeo, limitado entre 0 y 100.
+- Bloques desordenados, consecutivos, cambios de dia e
+  intervalos sin programacion.
+- Sin repeticion automatica al terminar la grilla.
+- Arreglos vacios y canales sin bloques.
+- IDs de bloque unicos y campos requeridos no vacios.
+- Rechazo de tipos incorrectos, fechas ambiguas, fechas de
+  calendario invalidas y desplazamientos horarios invalidos.
+- Rechazo de intervalos con inicio igual o posterior al fin,
+  y de superposiciones dentro del mismo canal.
+- Simultaneidad permitida entre canales diferentes.
+- `TypeError` para tipos o campos invalidos y `RangeError`
+  para intervalos invalidos o superposiciones.
+
+### Pruebas ejecutadas
+
+Archivo: `tests/live-schedule.test.js`.
+
+Comando: `node --test tests\live-schedule.test.js tests\shorts-access.test.js`.
+
+Resultado: 51 pruebas del motor y 5 pruebas de regresion de
+Shorts aprobadas; 56 pruebas aprobadas en total, sin fallos.
+
+La validacion audiovisual de Goosebumps, Power Rangers y
+Marvel HQ continua pendiente. La siguiente etapa es configurar
+los tres canales virtuales; esta implementacion no incorpora
+canales ni recursos audiovisuales.

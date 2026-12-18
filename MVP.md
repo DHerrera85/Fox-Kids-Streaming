@@ -32,12 +32,18 @@ Evaluar la integración de videos, transmisiones y listas de
 reproducción autorizadas de YouTube, siguiendo el mockup
 conceptual y preservando el objetivo del motor dinámico.
 
-- [ ] Implementar un motor de programación dinámica.
+- [x] Implementar un motor de programación dinámica.
 - [ ] Configurar tres canales virtuales.
 - [ ] Mostrar el programa actual y el próximo.
 - [ ] Mostrar una barra de progreso según el horario.
 - [ ] Permitir cambiar de canal.
 - [ ] Validar funcionamiento en móvil y escritorio.
+
+### Fase 1 - Etapa 3: Motor temporal (completada)
+
+- Archivos implementados: `js/live/schedule-engine.js` y `tests/live-schedule.test.js`.
+- Validación: 51 pruebas del motor y 5 pruebas de regresión de Shorts aprobadas.
+- Próxima etapa: configuración de los tres canales virtuales.
 
 ### Fase 2 - Time Machine
 
@@ -156,6 +162,6 @@ intervenciones, sin ampliar el alcance de Fox Kids Live.
 ## Estado
 
 - Versión objetivo: 2.0
-- Etapa actual: diseño de arquitectura de Fox Kids Live finalizado.
+- Etapa actual: diseño de arquitectura y Etapa 3 (motor temporal) de Fox Kids Live completados.
 - Alcance: aprobado y cerrado.
-- Desarrollo: Fase 1 en curso. Próxima etapa: implementación del motor de programación dinámica.
+- Desarrollo: Fase 1 en curso. Próxima etapa: configuración de los tres canales virtuales.

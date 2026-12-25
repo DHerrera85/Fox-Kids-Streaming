@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "id": "goosebumps-vod-001",
+    "provider": "youtube",
+    "externalId": "D6rn8qXBhqg",
+    "type": "vod",
+    "effectiveDurationMs": 2637000,
+    "availabilityStatus": "available",
+    "embedStatus": "allowed",
+    "authorizationStatus": "unverified"
+  },
+  {
+    "id": "goosebumps-vod-002",
+    "provider": "youtube",
+    "externalId": "E7E4_UkcOpk",
+    "type": "vod",
+    "effectiveDurationMs": 1438000,
+    "availabilityStatus": "available",
+    "embedStatus": "allowed",
+    "authorizationStatus": "unverified"
+  }
+]

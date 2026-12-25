@@ -296,11 +296,103 @@ function (controllerApi) {
             }
         }
 
+        const browser = typeof window !== "undefined"
+            ? window : null;
+
+        const playerContainer = browser
+            ? root.querySelector("#fkl-player") : null;
+
+        const placeholder = browser
+            ? root.querySelector("#fkl-player-placeholder") : null;
+
+        let mediaAdapter = null;
+        let playbackKey = null;
+        let playbackStatus = null;
+
+        if (
+            browser &&
+            playerContainer &&
+            placeholder &&
+            browser.FoxKidsMediaAdapter &&
+            browser.FoxKidsYouTubePlayer
+        ) {
+            function updatePlaybackStatus(status) {
+                playbackStatus = status;
+
+                const messages = {
+                    loading: "Cargando contenido audiovisual",
+                    playing: "Reproduciendo",
+                    paused: "Reproduccion en pausa",
+                    buffering: "Cargando video",
+                    ended: "Fin del contenido",
+                    autoplay_blocked: "Pulsa reproducir en el video",
+                    error: "Contenido audiovisual no disponible"
+                };
+
+                setText(elements.playerMessage,
+                    messages[status] || "");
+            }
+
+            mediaAdapter = browser.FoxKidsMediaAdapter
+                .createMediaAdapter({
+                    createPlayer: browser.FoxKidsYouTubePlayer
+                        .createYouTubePlayerFactory({
+                            container: playerContainer,
+                            onStatus: updatePlaybackStatus
+                        }),
+                    onError() {
+                        placeholder.style.display = "";
+                        updatePlaybackStatus("error");
+                    }
+                });
+        }
+
+        function renderMedia(state) {
+            if (!mediaAdapter) return;
+
+            const media = state.currentMedia;
+
+            const available = Boolean(
+                state.status === "ready" &&
+                state.current &&
+                media &&
+                media.authorizationStatus === "authorized" &&
+                media.availabilityStatus === "available" &&
+                media.embedStatus === "allowed"
+            );
+
+            const key = available
+                ? JSON.stringify([
+                    state.selectedChannelId,
+                    state.current.id,
+                    media.id
+                ]) : null;
+
+            if (key !== playbackKey) {
+                playbackKey = key;
+                playbackStatus = available ? "loading" : null;
+
+                placeholder.style.display = available
+                    ? "none" : "";
+            }
+
+            if (available && playbackStatus === "error") {
+                placeholder.style.display = "";
+                setText(elements.playerMessage,
+                    "Contenido audiovisual no disponible");
+            }
+
+            mediaAdapter.sync(state).catch(error => {
+                console.error("[Fox Kids Live Player]", error);
+            });
+        }
+
         function render(state) {
             renderChannels(state);
             renderStatus(state);
             renderPrograms(state);
             renderGuide(state);
+            renderMedia(state);
         }
 
         const createController = options.createController ||
@@ -379,6 +471,7 @@ function (controllerApi) {
 
             listeners.length = 0;
 
+            if (mediaAdapter) mediaAdapter.dispose();
             return controller.dispose();
         }
 

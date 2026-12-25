@@ -891,3 +891,72 @@ integral de la navegacion.
 
 La siguiente etapa comprende la validacion integral y una futura
 publicacion expresamente autorizada.
+
+
+## Etapa 8.6 - Integracion del reproductor audiovisual
+
+Fecha: 2026-12-25.
+
+### Modulos implementados
+
+- js/live/media-adapter.js
+- js/live/youtube-player.js
+
+### Flujo audiovisual
+
+Schedule Engine -> Live Controller -> Live UI
+-> Media Adapter -> YouTube IFrame Player API.
+
+El adaptador recibe el estado del controlador y utiliza
+elapsedMs para determinar el desplazamiento inicial del VOD.
+
+Las actualizaciones temporales de un mismo programa no
+recrean el reproductor. Los cambios de programa generan
+una nueva instancia audiovisual.
+
+Se utiliza un identificador de generacion para descartar
+solicitudes asincronas obsoletas.
+
+Los recursos live externos no reciben desplazamiento VOD.
+
+### Pruebas automatizadas incorporadas
+
+- tests/live-media-adapter.test.js: 13 pruebas.
+- tests/live-youtube-player.test.js: 4 pruebas.
+- Total previsto de regresion: 176 pruebas.
+
+### Validacion audiovisual local
+
+Canal piloto: Goosebumps.
+
+Recursos:
+
+- The Haunted Mask.
+  YouTube: D6rn8qXBhqg.
+  Duracion: 2637000 ms.
+
+- Welcome to Dead House Part 2.
+  YouTube: E7E4_UkcOpk.
+  Duracion: 1438000 ms.
+
+Se verifico la reproduccion mediante el reproductor oficial,
+el inicio desde el tiempo transcurrido y la transicion
+automatica entre ambos episodios.
+
+La prueba integrada utilizo configuraciones temporales
+en memoria. No se modificaron los estados persistentes
+de autorizacion ni la grilla publica.
+
+### Limitaciones pendientes
+
+- Autorizacion audiovisual sin confirmar.
+- Programacion publica sin activar.
+- Cambio manual de canal pendiente de validacion.
+- Recuperacion ante errores pendiente de validacion.
+- Ajustes responsive pendientes.
+- Las restricciones de autoplay dependen del navegador.
+- La sincronizacion continua ante pausas o desplazamientos
+  manuales requiere validacion adicional.
+
+No se modificaron Time Machine, Fox Play+, Shorts
+ni los minijuegos.

@@ -322,3 +322,32 @@ intervenciones, sin ampliar el alcance de Fox Kids Live.
 - Etapa actual: Etapas 1 a 7 implementadas. Integración funcional validada con 159 pruebas automatizadas y comprobaciones en navegador.
 - Alcance: aprobado y cerrado.
 - Desarrollo: Fase 1 en curso. Próxima etapa: Etapa 8, validación integral de Fox Kids Live.
+
+
+## Etapa 8.6 - Integracion audiovisual Live
+
+Fecha: 2026-12-25.
+
+### Completado
+
+- [x] Adaptador audiovisual independiente.
+- [x] Integracion con YouTube IFrame Player API.
+- [x] Integracion del reproductor con Live UI.
+- [x] Reproduccion VOD desde el tiempo programado.
+- [x] Transicion automatica entre episodios.
+- [x] Prueba piloto integrada de Goosebumps.
+- [x] Visualizacion del programa actual y progreso.
+
+### Pendiente
+
+- [ ] Documentar autorizacion audiovisual.
+- [ ] Activar programacion publica de Goosebumps.
+- [ ] Validar cambio manual de canal.
+- [ ] Validar recuperacion ante errores audiovisuales.
+- [ ] Incorporar Power Rangers.
+- [ ] Incorporar Marvel HQ.
+- [ ] Optimizar interfaz movil y escritorio.
+- [ ] Validacion integral y cierre del MVP.
+
+La prueba local no implica autorizacion de los contenidos.
+La programacion publica permanece desactivada.

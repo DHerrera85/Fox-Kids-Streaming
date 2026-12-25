@@ -34,9 +34,9 @@ conceptual y preservando el objetivo del motor dinámico.
 
 - [x] Implementar un motor de programación dinámica.
 - [x] Configurar tres canales virtuales (configuración técnica inicial; validación audiovisual pendiente).
-- [ ] Mostrar el programa actual y el próximo.
-- [ ] Mostrar una barra de progreso según el horario.
-- [ ] Permitir cambiar de canal.
+- [x] Mostrar el programa actual y el próximo (validado mediante datos simulados).
+- [x] Mostrar una barra de progreso según el horario (validada mediante pruebas automatizadas).
+- [x] Permitir cambiar de canal.
 - [ ] Validar funcionamiento en móvil y escritorio.
 
 ### Fase 1 - Etapa 3: Motor temporal (completada)
@@ -127,7 +127,7 @@ Próxima etapa: construcción de la interfaz de Fox Kids Live.
 - [x] Realizar la revisión visual general.
 - [x] Ejecutar las 131 pruebas automatizadas de regresión.
 - [x] Actualizar la documentación técnica.
-- [ ] Completar la comprobación del desplazamiento de la EPG móvil.
+- [x] Completar la comprobación del desplazamiento de la EPG móvil (Etapa 7).
 
 Archivos implementados:
 
@@ -149,10 +149,58 @@ no incorpora todavía fuentes audiovisuales.
 Los tres canales continúan pendientes de validación.
 No se incorporaron horarios, medios ni emisiones ficticias.
 
-La comprobación específica de la EPG móvil queda pendiente
-para la validación posterior en navegador.
+La comprobación específica de la EPG móvil se completó durante la Etapa 7.
 
 Próxima etapa: integración funcional de Fox Kids Live.
+
+### Fase 1 - Etapa 7: Integración funcional (implementación técnica completada)
+
+- [x] Ampliar el controlador con la consulta del estado de la EPG.
+- [x] Implementar el módulo live-ui.js.
+- [x] Conectar el selector de canales.
+- [x] Actualizar los paneles Ahora y A continuación.
+- [x] Vincular el progreso temporal y la EPG.
+- [x] Gestionar estados de carga, error y ausencia de programación.
+- [x] Integrar los módulos Live en index.html.
+- [x] Completar las pruebas automatizadas de regresión.
+- [x] Verificar los nueve recursos HTTP locales.
+- [x] Comprobar la selección de canales en escritorio y móvil.
+- [x] Comprobar el desplazamiento horizontal de la EPG móvil.
+
+Archivos implementados o actualizados:
+
+- `index.html`.
+- `js/live/live-controller.js`.
+- `js/live/live-ui.js`.
+- `tests/live-controller.test.js`.
+- `tests/live-ui.test.js`.
+
+Validación automatizada:
+
+- Motor temporal: 51 pruebas aprobadas.
+- Validador de configuración: 41 pruebas aprobadas.
+- Controlador Live: 42 pruebas aprobadas.
+- Interfaz Live: 20 pruebas aprobadas.
+- Regresión de Shorts: 5 pruebas aprobadas.
+- Total: 159 pruebas aprobadas, sin fallos ni omisiones.
+
+Los tres canales conservan el estado pending_validation.
+Los catálogos de programación y medios permanecen vacíos.
+
+Los escenarios con programas activos, cambios temporales y progreso
+fueron comprobados mediante pruebas con datos simulados.
+
+La revisión en navegador confirmó la selección de canales y el
+funcionamiento del selector y la EPG en móvil.
+
+Pendientes para la validación integral:
+
+- Comprobación visual con programación efectivamente incorporada.
+- Validación de fuentes y reproducción audiovisual.
+- Revisión integral de navegación y convivencia de funcionalidades.
+- Publicación expresamente autorizada.
+
+Próxima etapa: Etapa 8, validación integral de Fox Kids Live.
 
 ### Fase 2 - Time Machine
 
@@ -271,6 +319,6 @@ intervenciones, sin ampliar el alcance de Fox Kids Live.
 ## Estado
 
 - Versión objetivo: 2.0
-- Etapa actual: Etapas 1 a 5 completadas. Etapa 6 implementada y validada mediante revisión visual general y 131 pruebas automatizadas; comprobación específica de EPG móvil pendiente.
+- Etapa actual: Etapas 1 a 7 implementadas. Integración funcional validada con 159 pruebas automatizadas y comprobaciones en navegador.
 - Alcance: aprobado y cerrado.
-- Desarrollo: Fase 1 en curso. Próxima etapa: integración funcional de Fox Kids Live.
+- Desarrollo: Fase 1 en curso. Próxima etapa: Etapa 8, validación integral de Fox Kids Live.

@@ -579,3 +579,162 @@ test("34. unavailable-only configuration selects no channel", async () => {
     assert.equal(state.selectedChannelId, null);
     assert.equal(state.current, null);
 });
+
+test("35. guide rejects queries before initialization", () => {
+    const { controller } = setup();
+
+    assert.throws(
+        () => controller.getGuideState(),
+        /not ready/
+    );
+});
+
+test("36. guide resolves current and next blocks for all channels", async () => {
+    const { controller } = setup();
+
+    await controller.initialize();
+
+    const guide = controller.getGuideState();
+
+    assert.equal(guide.at, "2026-12-18T15:15:00.000Z");
+
+    assert.deepEqual(
+        guide.channels.map(channel => channel.channelId),
+        ["test-a", "test-b", "test-c"]
+    );
+
+    assert.equal(guide.channels[0].current.id, "block-a");
+    assert.equal(guide.channels[0].next.id, "block-b");
+
+    assert.deepEqual(guide.channels[1], {
+        channelId: "test-b",
+        current: null,
+        next: null
+    });
+
+    assert.deepEqual(guide.channels[2], {
+        channelId: "test-c",
+        current: null,
+        next: null
+    });
+});
+
+test("37. guide uses a single temporal reference", async () => {
+    let calls = 0;
+
+    const { controller } = setup(fixture(), {
+        now: () => {
+            calls += 1;
+            return new Date("2026-12-18T12:15:00-03:00");
+        }
+    });
+
+    await controller.initialize();
+
+    calls = 0;
+
+    controller.getGuideState();
+
+    assert.equal(calls, 1);
+});
+
+test("38. guide resolves schedule transitions", async () => {
+    const { controller, setTime } = setup();
+
+    await controller.initialize();
+
+    setTime("2026-12-18T12:30:00-03:00");
+
+    const guide = controller.getGuideState();
+
+    assert.equal(guide.channels[0].current.id, "block-b");
+    assert.equal(guide.channels[0].next, null);
+
+    setTime("2026-12-18T13:00:00-03:00");
+
+    const ended = controller.getGuideState();
+
+    assert.equal(ended.channels[0].current, null);
+    assert.equal(ended.channels[0].next, null);
+});
+
+test("39. guide is independent of selected channel", async () => {
+    const { controller } = setup();
+
+    await controller.initialize();
+
+    const before = controller.getGuideState();
+
+    controller.selectChannel("test-b");
+
+    assert.deepEqual(controller.getGuideState(), before);
+    assert.equal(controller.getState().selectedChannelId, "test-b");
+});
+
+test("40. guide returns independent copies", async () => {
+    const { controller } = setup();
+
+    await controller.initialize();
+
+    const guide = controller.getGuideState();
+
+    guide.channels[0].current.title = "Modified";
+    guide.channels[0].next.title = "Modified";
+    guide.channels.pop();
+
+    const fresh = controller.getGuideState();
+
+    assert.equal(fresh.channels.length, 3);
+    assert.equal(fresh.channels[0].current.title, "Synthetic A");
+    assert.equal(fresh.channels[0].next.title, "Synthetic B");
+});
+
+test("41. guide does not load catalogs or create side effects", async () => {
+    const config = fixture();
+    let loads = 0;
+
+    const { controller, timers, states } = setup(config, {
+        loadJson: async file => {
+            loads += 1;
+
+            if (file.endsWith("channels.json")) {
+                return config.channels;
+            }
+
+            if (file.endsWith("schedule.json")) {
+                return config.schedule;
+            }
+
+            if (file.endsWith("media.json")) {
+                return config.media;
+            }
+
+            throw new Error("Unexpected catalog");
+        }
+    });
+
+    await controller.initialize();
+
+    const before = controller.getState();
+    const publications = states.length;
+
+    controller.getGuideState();
+    controller.getGuideState();
+
+    assert.equal(loads, 3);
+    assert.equal(timers.size, 0);
+    assert.equal(states.length, publications);
+    assert.deepEqual(controller.getState(), before);
+});
+
+test("42. guide rejects queries after disposal", async () => {
+    const { controller } = setup();
+
+    await controller.initialize();
+    controller.dispose();
+
+    assert.throws(
+        () => controller.getGuideState(),
+        /disposed/
+    );
+});

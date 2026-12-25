@@ -2411,5 +2411,56 @@
 <script src="search.js"></script>
 <script src="shorts-video-preview.js"></script>
 <script src="js/puntos.js"></script>
+<!-- FOX KIDS LIVE: functional integration -->
+<script src="js/live/schedule-engine.js"></script>
+<script src="js/live/config-validator.js"></script>
+<script src="js/live/live-controller.js"></script>
+<script src="js/live/live-ui.js"></script>
+<script>
+(() => {
+    "use strict";
+
+    const root = document.getElementById("fox-kids-live");
+
+    if (!root || root.dataset.liveInitialized === "true") {
+        return;
+    }
+
+    function reportError(error) {
+        console.error("[Fox Kids Live]", error);
+
+        const status = root.querySelector("#fkl-status");
+        const message = root.querySelector("#fkl-player-message");
+
+        if (status) {
+            status.textContent = "Error al iniciar Live";
+        }
+
+        if (message) {
+            message.textContent = "Servicio temporalmente no disponible";
+        }
+    }
+
+    try {
+        const ui = window.FoxKidsLiveUI.createLiveUI({ root });
+
+        root.dataset.liveInitialized = "true";
+
+        ui.initialize().catch(error => {
+            ui.dispose();
+            reportError(error);
+        });
+
+        window.addEventListener("pagehide", event => {
+            if (!event.persisted) {
+                ui.dispose();
+            }
+        });
+    } catch (error) {
+        reportError(error);
+    }
+})();
+</script>
+<!-- END FOX KIDS LIVE: functional integration -->
 </body>
 </html>

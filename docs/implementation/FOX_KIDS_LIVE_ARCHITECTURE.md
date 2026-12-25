@@ -815,3 +815,79 @@ de fuentes, autorizaciones y condiciones de insercion.
 
 La Etapa 8 contemplara la validacion integral en
 navegadores reales y la publicacion autorizada.
+
+## 19. Integracion funcional de Fox Kids Live
+
+### Controlador y EPG
+
+El metodo getGuideState() permite consultar el programa actual y el
+proximo de cada canal sin modificar el canal seleccionado ni exponer
+referencias internas.
+
+### Adaptador de interfaz
+
+El modulo js/live/live-ui.js implementa createLiveUI() y mantiene
+separadas las responsabilidades del controlador y del DOM.
+
+La interfaz sincroniza:
+
+- Selector de canales y estado aria-pressed.
+- Estados de carga, disponibilidad y error.
+- Paneles Ahora y A continuacion.
+- Barra de progreso y tiempos transcurrido y restante.
+- Guia electronica de programacion de los tres canales.
+
+Los titulos se incorporan mediante textContent, sin utilizar innerHTML.
+
+### Ciclo de vida
+
+La interfaz evita inicializaciones duplicadas.
+El metodo dispose() elimina los listeners y libera el controlador
+y sus temporizadores.
+
+La integracion en index.html respeta el orden de dependencias:
+
+1. Motor temporal.
+2. Validador de configuracion.
+3. Controlador Live.
+4. Modulo Live UI.
+5. Inicializacion de la interfaz.
+
+### Validacion automatizada
+
+| Suite | Aprobadas | Fallidas |
+|---|---:|---:|
+| Motor temporal | 51 | 0 |
+| Validador de configuracion | 41 | 0 |
+| Controlador Live | 42 | 0 |
+| Interfaz Live | 20 | 0 |
+| Regresion de Shorts | 5 | 0 |
+| Total | 159 | 0 |
+
+Comando de validacion:
+
+`node --test tests/live-schedule.test.js tests/live-config.test.js tests/live-controller.test.js tests/live-ui.test.js tests/shorts-access.test.js`
+
+Las pruebas de interfaz utilizan el controlador real, un DOM simulado
+y datos de prueba independientes de los catalogos reales.
+
+### Validacion en navegador
+
+Se verifico la disponibilidad HTTP de nueve recursos.
+
+El usuario confirmo la seleccion de canales en escritorio y movil,
+y el funcionamiento de la EPG movil.
+
+### Alcance y pendientes
+
+Los tres canales conservan el estado pending_validation.
+Los catalogos de programacion y medios permanecen vacios.
+
+No se incorporaron emisiones ni medios ficticios.
+
+Queda pendiente la comprobacion visual con programacion activa,
+la reproduccion audiovisual con fuentes verificadas y la revision
+integral de la navegacion.
+
+La siguiente etapa comprende la validacion integral y una futura
+publicacion expresamente autorizada.

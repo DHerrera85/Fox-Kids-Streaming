@@ -81,6 +81,44 @@ function (engine, validator) {
             return clone(state);
         }
 
+        function getGuideState() {
+            ensureActive();
+
+            if (state.status !== "ready") {
+                throw new Error("Controller not ready");
+            }
+
+            const at = new Date(now());
+            const timestamp = at.toISOString();
+
+            const guide = channels.map(channel => {
+                if (channel.status === "unavailable") {
+                    return {
+                        channelId: channel.id,
+                        current: null,
+                        next: null
+                    };
+                }
+
+                const result = engine.getScheduleState(
+                    schedule,
+                    channel.id,
+                    at
+                );
+
+                return {
+                    channelId: channel.id,
+                    current: result.current,
+                    next: result.next
+                };
+            });
+
+            return clone({
+                at: timestamp,
+                channels: guide
+            });
+        }
+
         function publish(patch) {
             state = { ...state, ...patch };
             onStateChange(getState());
@@ -350,6 +388,7 @@ function (engine, validator) {
             start,
             stop: stopUpdates,
             getState,
+            getGuideState,
             dispose
         });
     }

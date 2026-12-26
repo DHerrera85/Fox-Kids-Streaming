@@ -375,3 +375,21 @@ https://www.youtube.com/@Goosebumps-Classic
 
 Pendiente: confirmar despliegue publico, ampliar programacion,
 incorporar Power Rangers y Marvel HQ.
+
+## Etapa 9.2 - Activacion de Marvel HQ
+
+Fecha: 2026-12-26.
+
+- Canal Marvel HQ activado.
+- Cinco recursos VOD del canal oficial.
+- Dos clips de X-Men y tres episodios completos.
+- Programacion piloto de siete dias.
+- Insercion mediante el reproductor oficial de YouTube.
+- Cambio entre Goosebumps y Marvel HQ validado localmente.
+- Regresion: 176 pruebas aprobadas, 0 fallos.
+- Sin modificaciones del motor temporal ni del adaptador.
+
+Fuente: https://www.youtube.com/@MarvelHQ
+
+Pendiente: Power Rangers, optimizacion responsive,
+confirmacion del despliegue y cierre del MVP Live.

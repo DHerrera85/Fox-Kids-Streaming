@@ -18,5 +18,55 @@
     "availabilityStatus": "available",
     "embedStatus": "allowed",
     "authorizationStatus": "authorized"
+  },
+  {
+    "id": "marvel-vod-001",
+    "provider": "youtube",
+    "externalId": "saHL9Yl5-c0",
+    "type": "vod",
+    "effectiveDurationMs": 308000,
+    "availabilityStatus": "available",
+    "embedStatus": "allowed",
+    "authorizationStatus": "authorized"
+  },
+  {
+    "id": "marvel-vod-002",
+    "provider": "youtube",
+    "externalId": "lN187ipJH4k",
+    "type": "vod",
+    "effectiveDurationMs": 286000,
+    "availabilityStatus": "available",
+    "embedStatus": "allowed",
+    "authorizationStatus": "authorized"
+  },
+  {
+    "id": "marvel-vod-003",
+    "provider": "youtube",
+    "externalId": "-qBUiYGuv1Q",
+    "type": "vod",
+    "effectiveDurationMs": 1328000,
+    "availabilityStatus": "available",
+    "embedStatus": "allowed",
+    "authorizationStatus": "authorized"
+  },
+  {
+    "id": "marvel-vod-004",
+    "provider": "youtube",
+    "externalId": "TB9VAsCVAp4",
+    "type": "vod",
+    "effectiveDurationMs": 1328000,
+    "availabilityStatus": "available",
+    "embedStatus": "allowed",
+    "authorizationStatus": "authorized"
+  },
+  {
+    "id": "marvel-vod-005",
+    "provider": "youtube",
+    "externalId": "-UVonr4rDaI",
+    "type": "vod",
+    "effectiveDurationMs": 1326000,
+    "availabilityStatus": "available",
+    "embedStatus": "allowed",
+    "authorizationStatus": "authorized"
   }
 ]

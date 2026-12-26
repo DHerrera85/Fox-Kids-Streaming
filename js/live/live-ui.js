@@ -308,6 +308,8 @@ function (controllerApi) {
         let mediaAdapter = null;
         let playbackKey = null;
         let playbackStatus = null;
+        let playerVisible = false;
+        let visibilityObserver = null;
 
         if (
             browser &&
@@ -353,6 +355,10 @@ function (controllerApi) {
             const media = state.currentMedia;
 
             const available = Boolean(
+                playerVisible &&
+                !browser.document.hidden &&
+                playerContainer.clientWidth >= 200 &&
+                playerContainer.clientHeight >= 200 &&
                 state.status === "ready" &&
                 state.current &&
                 media &&
@@ -382,7 +388,12 @@ function (controllerApi) {
                     "Contenido audiovisual no disponible");
             }
 
-            mediaAdapter.sync(state).catch(error => {
+            if (available && playbackStatus === "error") {
+                mediaAdapter.clear();
+                return;
+            }
+
+            mediaAdapter.sync(available ? state : null).catch(error => {
                 console.error("[Fox Kids Live Player]", error);
             });
         }
@@ -423,6 +434,26 @@ function (controllerApi) {
         }
 
         render(controller.getState());
+
+        function refreshVisibility() {
+            if (!disposed) render(controller.getState());
+        }
+
+        if (mediaAdapter && browser.IntersectionObserver) {
+            visibilityObserver = new browser.IntersectionObserver(
+                entries => {
+                    playerVisible = entries[0].intersectionRatio > 0.5;
+                    refreshVisibility();
+                },
+                { threshold: [0, 0.51, 1] }
+            );
+
+            visibilityObserver.observe(playerContainer);
+
+            browser.document.addEventListener(
+                "visibilitychange", refreshVisibility
+            );
+        }
 
         function initialize() {
             if (disposed) {
@@ -470,6 +501,13 @@ function (controllerApi) {
             }
 
             listeners.length = 0;
+
+            if (visibilityObserver) {
+                visibilityObserver.disconnect();
+                browser.document.removeEventListener(
+                    "visibilitychange", refreshVisibility
+                );
+            }
 
             if (mediaAdapter) mediaAdapter.dispose();
             return controller.dispose();

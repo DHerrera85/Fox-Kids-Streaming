@@ -960,3 +960,27 @@ de autorizacion ni la grilla publica.
 
 No se modificaron Time Machine, Fox Play+, Shorts
 ni los minijuegos.
+
+## Etapa 8.7 - Activacion de Goosebumps
+
+Fecha: 2026-12-26.
+
+- Canal Goosebumps activado.
+- Dos recursos VOD del canal oficial Goosebumps - Scholastic.
+- Reproduccion mediante el reproductor oficial de YouTube.
+- Autorizacion limitada a la insercion permitida por YouTube.
+- Sin alojamiento, descarga ni retransmision independiente.
+- Programacion piloto temporal de siete dias.
+- Control de visibilidad del reproductor incorporado.
+- Cambio de canal y detencion de audio validados localmente.
+- Regresion: 176 pruebas aprobadas, 0 fallos.
+
+Bloques: 297.
+Inicio: 2026-12-26T03:20:48Z.
+Fin: 2027-01-02T03:36:25Z.
+
+Fuente:
+https://www.youtube.com/@Goosebumps-Classic
+
+Pendiente: confirmar despliegue publico, ampliar programacion,
+incorporar Power Rangers y Marvel HQ.

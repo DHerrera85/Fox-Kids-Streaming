@@ -1,1 +1,2378 @@
-[]
+[
+  {
+    "id": "goosebumps-program-0001",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-26T03:20:48Z",
+    "end": "2026-12-26T04:04:45Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0002",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-26T04:04:45Z",
+    "end": "2026-12-26T04:28:43Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0003",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-26T04:28:43Z",
+    "end": "2026-12-26T05:12:40Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0004",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-26T05:12:40Z",
+    "end": "2026-12-26T05:36:38Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0005",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-26T05:36:38Z",
+    "end": "2026-12-26T06:20:35Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0006",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-26T06:20:35Z",
+    "end": "2026-12-26T06:44:33Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0007",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-26T06:44:33Z",
+    "end": "2026-12-26T07:28:30Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0008",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-26T07:28:30Z",
+    "end": "2026-12-26T07:52:28Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0009",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-26T07:52:28Z",
+    "end": "2026-12-26T08:36:25Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0010",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-26T08:36:25Z",
+    "end": "2026-12-26T09:00:23Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0011",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-26T09:00:23Z",
+    "end": "2026-12-26T09:44:20Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0012",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-26T09:44:20Z",
+    "end": "2026-12-26T10:08:18Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0013",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-26T10:08:18Z",
+    "end": "2026-12-26T10:52:15Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0014",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-26T10:52:15Z",
+    "end": "2026-12-26T11:16:13Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0015",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-26T11:16:13Z",
+    "end": "2026-12-26T12:00:10Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0016",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-26T12:00:10Z",
+    "end": "2026-12-26T12:24:08Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0017",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-26T12:24:08Z",
+    "end": "2026-12-26T13:08:05Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0018",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-26T13:08:05Z",
+    "end": "2026-12-26T13:32:03Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0019",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-26T13:32:03Z",
+    "end": "2026-12-26T14:16:00Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0020",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-26T14:16:00Z",
+    "end": "2026-12-26T14:39:58Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0021",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-26T14:39:58Z",
+    "end": "2026-12-26T15:23:55Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0022",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-26T15:23:55Z",
+    "end": "2026-12-26T15:47:53Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0023",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-26T15:47:53Z",
+    "end": "2026-12-26T16:31:50Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0024",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-26T16:31:50Z",
+    "end": "2026-12-26T16:55:48Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0025",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-26T16:55:48Z",
+    "end": "2026-12-26T17:39:45Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0026",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-26T17:39:45Z",
+    "end": "2026-12-26T18:03:43Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0027",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-26T18:03:43Z",
+    "end": "2026-12-26T18:47:40Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0028",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-26T18:47:40Z",
+    "end": "2026-12-26T19:11:38Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0029",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-26T19:11:38Z",
+    "end": "2026-12-26T19:55:35Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0030",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-26T19:55:35Z",
+    "end": "2026-12-26T20:19:33Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0031",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-26T20:19:33Z",
+    "end": "2026-12-26T21:03:30Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0032",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-26T21:03:30Z",
+    "end": "2026-12-26T21:27:28Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0033",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-26T21:27:28Z",
+    "end": "2026-12-26T22:11:25Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0034",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-26T22:11:25Z",
+    "end": "2026-12-26T22:35:23Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0035",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-26T22:35:23Z",
+    "end": "2026-12-26T23:19:20Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0036",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-26T23:19:20Z",
+    "end": "2026-12-26T23:43:18Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0037",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-26T23:43:18Z",
+    "end": "2026-12-27T00:27:15Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0038",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-27T00:27:15Z",
+    "end": "2026-12-27T00:51:13Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0039",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-27T00:51:13Z",
+    "end": "2026-12-27T01:35:10Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0040",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-27T01:35:10Z",
+    "end": "2026-12-27T01:59:08Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0041",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-27T01:59:08Z",
+    "end": "2026-12-27T02:43:05Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0042",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-27T02:43:05Z",
+    "end": "2026-12-27T03:07:03Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0043",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-27T03:07:03Z",
+    "end": "2026-12-27T03:51:00Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0044",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-27T03:51:00Z",
+    "end": "2026-12-27T04:14:58Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0045",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-27T04:14:58Z",
+    "end": "2026-12-27T04:58:55Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0046",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-27T04:58:55Z",
+    "end": "2026-12-27T05:22:53Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0047",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-27T05:22:53Z",
+    "end": "2026-12-27T06:06:50Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0048",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-27T06:06:50Z",
+    "end": "2026-12-27T06:30:48Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0049",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-27T06:30:48Z",
+    "end": "2026-12-27T07:14:45Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0050",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-27T07:14:45Z",
+    "end": "2026-12-27T07:38:43Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0051",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-27T07:38:43Z",
+    "end": "2026-12-27T08:22:40Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0052",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-27T08:22:40Z",
+    "end": "2026-12-27T08:46:38Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0053",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-27T08:46:38Z",
+    "end": "2026-12-27T09:30:35Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0054",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-27T09:30:35Z",
+    "end": "2026-12-27T09:54:33Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0055",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-27T09:54:33Z",
+    "end": "2026-12-27T10:38:30Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0056",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-27T10:38:30Z",
+    "end": "2026-12-27T11:02:28Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0057",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-27T11:02:28Z",
+    "end": "2026-12-27T11:46:25Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0058",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-27T11:46:25Z",
+    "end": "2026-12-27T12:10:23Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0059",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-27T12:10:23Z",
+    "end": "2026-12-27T12:54:20Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0060",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-27T12:54:20Z",
+    "end": "2026-12-27T13:18:18Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0061",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-27T13:18:18Z",
+    "end": "2026-12-27T14:02:15Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0062",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-27T14:02:15Z",
+    "end": "2026-12-27T14:26:13Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0063",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-27T14:26:13Z",
+    "end": "2026-12-27T15:10:10Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0064",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-27T15:10:10Z",
+    "end": "2026-12-27T15:34:08Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0065",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-27T15:34:08Z",
+    "end": "2026-12-27T16:18:05Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0066",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-27T16:18:05Z",
+    "end": "2026-12-27T16:42:03Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0067",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-27T16:42:03Z",
+    "end": "2026-12-27T17:26:00Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0068",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-27T17:26:00Z",
+    "end": "2026-12-27T17:49:58Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0069",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-27T17:49:58Z",
+    "end": "2026-12-27T18:33:55Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0070",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-27T18:33:55Z",
+    "end": "2026-12-27T18:57:53Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0071",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-27T18:57:53Z",
+    "end": "2026-12-27T19:41:50Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0072",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-27T19:41:50Z",
+    "end": "2026-12-27T20:05:48Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0073",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-27T20:05:48Z",
+    "end": "2026-12-27T20:49:45Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0074",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-27T20:49:45Z",
+    "end": "2026-12-27T21:13:43Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0075",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-27T21:13:43Z",
+    "end": "2026-12-27T21:57:40Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0076",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-27T21:57:40Z",
+    "end": "2026-12-27T22:21:38Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0077",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-27T22:21:38Z",
+    "end": "2026-12-27T23:05:35Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0078",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-27T23:05:35Z",
+    "end": "2026-12-27T23:29:33Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0079",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-27T23:29:33Z",
+    "end": "2026-12-28T00:13:30Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0080",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-28T00:13:30Z",
+    "end": "2026-12-28T00:37:28Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0081",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-28T00:37:28Z",
+    "end": "2026-12-28T01:21:25Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0082",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-28T01:21:25Z",
+    "end": "2026-12-28T01:45:23Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0083",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-28T01:45:23Z",
+    "end": "2026-12-28T02:29:20Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0084",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-28T02:29:20Z",
+    "end": "2026-12-28T02:53:18Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0085",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-28T02:53:18Z",
+    "end": "2026-12-28T03:37:15Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0086",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-28T03:37:15Z",
+    "end": "2026-12-28T04:01:13Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0087",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-28T04:01:13Z",
+    "end": "2026-12-28T04:45:10Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0088",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-28T04:45:10Z",
+    "end": "2026-12-28T05:09:08Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0089",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-28T05:09:08Z",
+    "end": "2026-12-28T05:53:05Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0090",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-28T05:53:05Z",
+    "end": "2026-12-28T06:17:03Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0091",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-28T06:17:03Z",
+    "end": "2026-12-28T07:01:00Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0092",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-28T07:01:00Z",
+    "end": "2026-12-28T07:24:58Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0093",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-28T07:24:58Z",
+    "end": "2026-12-28T08:08:55Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0094",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-28T08:08:55Z",
+    "end": "2026-12-28T08:32:53Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0095",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-28T08:32:53Z",
+    "end": "2026-12-28T09:16:50Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0096",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-28T09:16:50Z",
+    "end": "2026-12-28T09:40:48Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0097",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-28T09:40:48Z",
+    "end": "2026-12-28T10:24:45Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0098",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-28T10:24:45Z",
+    "end": "2026-12-28T10:48:43Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0099",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-28T10:48:43Z",
+    "end": "2026-12-28T11:32:40Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0100",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-28T11:32:40Z",
+    "end": "2026-12-28T11:56:38Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0101",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-28T11:56:38Z",
+    "end": "2026-12-28T12:40:35Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0102",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-28T12:40:35Z",
+    "end": "2026-12-28T13:04:33Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0103",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-28T13:04:33Z",
+    "end": "2026-12-28T13:48:30Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0104",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-28T13:48:30Z",
+    "end": "2026-12-28T14:12:28Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0105",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-28T14:12:28Z",
+    "end": "2026-12-28T14:56:25Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0106",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-28T14:56:25Z",
+    "end": "2026-12-28T15:20:23Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0107",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-28T15:20:23Z",
+    "end": "2026-12-28T16:04:20Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0108",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-28T16:04:20Z",
+    "end": "2026-12-28T16:28:18Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0109",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-28T16:28:18Z",
+    "end": "2026-12-28T17:12:15Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0110",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-28T17:12:15Z",
+    "end": "2026-12-28T17:36:13Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0111",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-28T17:36:13Z",
+    "end": "2026-12-28T18:20:10Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0112",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-28T18:20:10Z",
+    "end": "2026-12-28T18:44:08Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0113",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-28T18:44:08Z",
+    "end": "2026-12-28T19:28:05Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0114",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-28T19:28:05Z",
+    "end": "2026-12-28T19:52:03Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0115",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-28T19:52:03Z",
+    "end": "2026-12-28T20:36:00Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0116",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-28T20:36:00Z",
+    "end": "2026-12-28T20:59:58Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0117",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-28T20:59:58Z",
+    "end": "2026-12-28T21:43:55Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0118",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-28T21:43:55Z",
+    "end": "2026-12-28T22:07:53Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0119",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-28T22:07:53Z",
+    "end": "2026-12-28T22:51:50Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0120",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-28T22:51:50Z",
+    "end": "2026-12-28T23:15:48Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0121",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-28T23:15:48Z",
+    "end": "2026-12-28T23:59:45Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0122",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-28T23:59:45Z",
+    "end": "2026-12-29T00:23:43Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0123",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-29T00:23:43Z",
+    "end": "2026-12-29T01:07:40Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0124",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-29T01:07:40Z",
+    "end": "2026-12-29T01:31:38Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0125",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-29T01:31:38Z",
+    "end": "2026-12-29T02:15:35Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0126",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-29T02:15:35Z",
+    "end": "2026-12-29T02:39:33Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0127",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-29T02:39:33Z",
+    "end": "2026-12-29T03:23:30Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0128",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-29T03:23:30Z",
+    "end": "2026-12-29T03:47:28Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0129",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-29T03:47:28Z",
+    "end": "2026-12-29T04:31:25Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0130",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-29T04:31:25Z",
+    "end": "2026-12-29T04:55:23Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0131",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-29T04:55:23Z",
+    "end": "2026-12-29T05:39:20Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0132",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-29T05:39:20Z",
+    "end": "2026-12-29T06:03:18Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0133",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-29T06:03:18Z",
+    "end": "2026-12-29T06:47:15Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0134",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-29T06:47:15Z",
+    "end": "2026-12-29T07:11:13Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0135",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-29T07:11:13Z",
+    "end": "2026-12-29T07:55:10Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0136",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-29T07:55:10Z",
+    "end": "2026-12-29T08:19:08Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0137",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-29T08:19:08Z",
+    "end": "2026-12-29T09:03:05Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0138",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-29T09:03:05Z",
+    "end": "2026-12-29T09:27:03Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0139",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-29T09:27:03Z",
+    "end": "2026-12-29T10:11:00Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0140",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-29T10:11:00Z",
+    "end": "2026-12-29T10:34:58Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0141",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-29T10:34:58Z",
+    "end": "2026-12-29T11:18:55Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0142",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-29T11:18:55Z",
+    "end": "2026-12-29T11:42:53Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0143",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-29T11:42:53Z",
+    "end": "2026-12-29T12:26:50Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0144",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-29T12:26:50Z",
+    "end": "2026-12-29T12:50:48Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0145",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-29T12:50:48Z",
+    "end": "2026-12-29T13:34:45Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0146",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-29T13:34:45Z",
+    "end": "2026-12-29T13:58:43Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0147",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-29T13:58:43Z",
+    "end": "2026-12-29T14:42:40Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0148",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-29T14:42:40Z",
+    "end": "2026-12-29T15:06:38Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0149",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-29T15:06:38Z",
+    "end": "2026-12-29T15:50:35Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0150",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-29T15:50:35Z",
+    "end": "2026-12-29T16:14:33Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0151",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-29T16:14:33Z",
+    "end": "2026-12-29T16:58:30Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0152",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-29T16:58:30Z",
+    "end": "2026-12-29T17:22:28Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0153",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-29T17:22:28Z",
+    "end": "2026-12-29T18:06:25Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0154",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-29T18:06:25Z",
+    "end": "2026-12-29T18:30:23Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0155",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-29T18:30:23Z",
+    "end": "2026-12-29T19:14:20Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0156",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-29T19:14:20Z",
+    "end": "2026-12-29T19:38:18Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0157",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-29T19:38:18Z",
+    "end": "2026-12-29T20:22:15Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0158",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-29T20:22:15Z",
+    "end": "2026-12-29T20:46:13Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0159",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-29T20:46:13Z",
+    "end": "2026-12-29T21:30:10Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0160",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-29T21:30:10Z",
+    "end": "2026-12-29T21:54:08Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0161",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-29T21:54:08Z",
+    "end": "2026-12-29T22:38:05Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0162",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-29T22:38:05Z",
+    "end": "2026-12-29T23:02:03Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0163",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-29T23:02:03Z",
+    "end": "2026-12-29T23:46:00Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0164",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-29T23:46:00Z",
+    "end": "2026-12-30T00:09:58Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0165",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-30T00:09:58Z",
+    "end": "2026-12-30T00:53:55Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0166",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-30T00:53:55Z",
+    "end": "2026-12-30T01:17:53Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0167",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-30T01:17:53Z",
+    "end": "2026-12-30T02:01:50Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0168",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-30T02:01:50Z",
+    "end": "2026-12-30T02:25:48Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0169",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-30T02:25:48Z",
+    "end": "2026-12-30T03:09:45Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0170",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-30T03:09:45Z",
+    "end": "2026-12-30T03:33:43Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0171",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-30T03:33:43Z",
+    "end": "2026-12-30T04:17:40Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0172",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-30T04:17:40Z",
+    "end": "2026-12-30T04:41:38Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0173",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-30T04:41:38Z",
+    "end": "2026-12-30T05:25:35Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0174",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-30T05:25:35Z",
+    "end": "2026-12-30T05:49:33Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0175",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-30T05:49:33Z",
+    "end": "2026-12-30T06:33:30Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0176",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-30T06:33:30Z",
+    "end": "2026-12-30T06:57:28Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0177",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-30T06:57:28Z",
+    "end": "2026-12-30T07:41:25Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0178",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-30T07:41:25Z",
+    "end": "2026-12-30T08:05:23Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0179",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-30T08:05:23Z",
+    "end": "2026-12-30T08:49:20Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0180",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-30T08:49:20Z",
+    "end": "2026-12-30T09:13:18Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0181",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-30T09:13:18Z",
+    "end": "2026-12-30T09:57:15Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0182",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-30T09:57:15Z",
+    "end": "2026-12-30T10:21:13Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0183",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-30T10:21:13Z",
+    "end": "2026-12-30T11:05:10Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0184",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-30T11:05:10Z",
+    "end": "2026-12-30T11:29:08Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0185",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-30T11:29:08Z",
+    "end": "2026-12-30T12:13:05Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0186",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-30T12:13:05Z",
+    "end": "2026-12-30T12:37:03Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0187",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-30T12:37:03Z",
+    "end": "2026-12-30T13:21:00Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0188",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-30T13:21:00Z",
+    "end": "2026-12-30T13:44:58Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0189",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-30T13:44:58Z",
+    "end": "2026-12-30T14:28:55Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0190",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-30T14:28:55Z",
+    "end": "2026-12-30T14:52:53Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0191",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-30T14:52:53Z",
+    "end": "2026-12-30T15:36:50Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0192",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-30T15:36:50Z",
+    "end": "2026-12-30T16:00:48Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0193",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-30T16:00:48Z",
+    "end": "2026-12-30T16:44:45Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0194",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-30T16:44:45Z",
+    "end": "2026-12-30T17:08:43Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0195",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-30T17:08:43Z",
+    "end": "2026-12-30T17:52:40Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0196",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-30T17:52:40Z",
+    "end": "2026-12-30T18:16:38Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0197",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-30T18:16:38Z",
+    "end": "2026-12-30T19:00:35Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0198",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-30T19:00:35Z",
+    "end": "2026-12-30T19:24:33Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0199",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-30T19:24:33Z",
+    "end": "2026-12-30T20:08:30Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0200",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-30T20:08:30Z",
+    "end": "2026-12-30T20:32:28Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0201",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-30T20:32:28Z",
+    "end": "2026-12-30T21:16:25Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0202",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-30T21:16:25Z",
+    "end": "2026-12-30T21:40:23Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0203",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-30T21:40:23Z",
+    "end": "2026-12-30T22:24:20Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0204",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-30T22:24:20Z",
+    "end": "2026-12-30T22:48:18Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0205",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-30T22:48:18Z",
+    "end": "2026-12-30T23:32:15Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0206",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-30T23:32:15Z",
+    "end": "2026-12-30T23:56:13Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0207",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-30T23:56:13Z",
+    "end": "2026-12-31T00:40:10Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0208",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-31T00:40:10Z",
+    "end": "2026-12-31T01:04:08Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0209",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-31T01:04:08Z",
+    "end": "2026-12-31T01:48:05Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0210",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-31T01:48:05Z",
+    "end": "2026-12-31T02:12:03Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0211",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-31T02:12:03Z",
+    "end": "2026-12-31T02:56:00Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0212",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-31T02:56:00Z",
+    "end": "2026-12-31T03:19:58Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0213",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-31T03:19:58Z",
+    "end": "2026-12-31T04:03:55Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0214",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-31T04:03:55Z",
+    "end": "2026-12-31T04:27:53Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0215",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-31T04:27:53Z",
+    "end": "2026-12-31T05:11:50Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0216",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-31T05:11:50Z",
+    "end": "2026-12-31T05:35:48Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0217",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-31T05:35:48Z",
+    "end": "2026-12-31T06:19:45Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0218",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-31T06:19:45Z",
+    "end": "2026-12-31T06:43:43Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0219",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-31T06:43:43Z",
+    "end": "2026-12-31T07:27:40Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0220",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-31T07:27:40Z",
+    "end": "2026-12-31T07:51:38Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0221",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-31T07:51:38Z",
+    "end": "2026-12-31T08:35:35Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0222",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-31T08:35:35Z",
+    "end": "2026-12-31T08:59:33Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0223",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-31T08:59:33Z",
+    "end": "2026-12-31T09:43:30Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0224",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-31T09:43:30Z",
+    "end": "2026-12-31T10:07:28Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0225",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-31T10:07:28Z",
+    "end": "2026-12-31T10:51:25Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0226",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-31T10:51:25Z",
+    "end": "2026-12-31T11:15:23Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0227",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-31T11:15:23Z",
+    "end": "2026-12-31T11:59:20Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0228",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-31T11:59:20Z",
+    "end": "2026-12-31T12:23:18Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0229",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-31T12:23:18Z",
+    "end": "2026-12-31T13:07:15Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0230",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-31T13:07:15Z",
+    "end": "2026-12-31T13:31:13Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0231",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-31T13:31:13Z",
+    "end": "2026-12-31T14:15:10Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0232",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-31T14:15:10Z",
+    "end": "2026-12-31T14:39:08Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0233",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-31T14:39:08Z",
+    "end": "2026-12-31T15:23:05Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0234",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-31T15:23:05Z",
+    "end": "2026-12-31T15:47:03Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0235",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-31T15:47:03Z",
+    "end": "2026-12-31T16:31:00Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0236",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-31T16:31:00Z",
+    "end": "2026-12-31T16:54:58Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0237",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-31T16:54:58Z",
+    "end": "2026-12-31T17:38:55Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0238",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-31T17:38:55Z",
+    "end": "2026-12-31T18:02:53Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0239",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-31T18:02:53Z",
+    "end": "2026-12-31T18:46:50Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0240",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-31T18:46:50Z",
+    "end": "2026-12-31T19:10:48Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0241",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-31T19:10:48Z",
+    "end": "2026-12-31T19:54:45Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0242",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-31T19:54:45Z",
+    "end": "2026-12-31T20:18:43Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0243",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-31T20:18:43Z",
+    "end": "2026-12-31T21:02:40Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0244",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-31T21:02:40Z",
+    "end": "2026-12-31T21:26:38Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0245",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-31T21:26:38Z",
+    "end": "2026-12-31T22:10:35Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0246",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-31T22:10:35Z",
+    "end": "2026-12-31T22:34:33Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0247",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-31T22:34:33Z",
+    "end": "2026-12-31T23:18:30Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0248",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2026-12-31T23:18:30Z",
+    "end": "2026-12-31T23:42:28Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0249",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2026-12-31T23:42:28Z",
+    "end": "2027-01-01T00:26:25Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0250",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2027-01-01T00:26:25Z",
+    "end": "2027-01-01T00:50:23Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0251",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2027-01-01T00:50:23Z",
+    "end": "2027-01-01T01:34:20Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0252",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2027-01-01T01:34:20Z",
+    "end": "2027-01-01T01:58:18Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0253",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2027-01-01T01:58:18Z",
+    "end": "2027-01-01T02:42:15Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0254",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2027-01-01T02:42:15Z",
+    "end": "2027-01-01T03:06:13Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0255",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2027-01-01T03:06:13Z",
+    "end": "2027-01-01T03:50:10Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0256",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2027-01-01T03:50:10Z",
+    "end": "2027-01-01T04:14:08Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0257",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2027-01-01T04:14:08Z",
+    "end": "2027-01-01T04:58:05Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0258",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2027-01-01T04:58:05Z",
+    "end": "2027-01-01T05:22:03Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0259",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2027-01-01T05:22:03Z",
+    "end": "2027-01-01T06:06:00Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0260",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2027-01-01T06:06:00Z",
+    "end": "2027-01-01T06:29:58Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0261",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2027-01-01T06:29:58Z",
+    "end": "2027-01-01T07:13:55Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0262",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2027-01-01T07:13:55Z",
+    "end": "2027-01-01T07:37:53Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0263",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2027-01-01T07:37:53Z",
+    "end": "2027-01-01T08:21:50Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0264",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2027-01-01T08:21:50Z",
+    "end": "2027-01-01T08:45:48Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0265",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2027-01-01T08:45:48Z",
+    "end": "2027-01-01T09:29:45Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0266",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2027-01-01T09:29:45Z",
+    "end": "2027-01-01T09:53:43Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0267",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2027-01-01T09:53:43Z",
+    "end": "2027-01-01T10:37:40Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0268",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2027-01-01T10:37:40Z",
+    "end": "2027-01-01T11:01:38Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0269",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2027-01-01T11:01:38Z",
+    "end": "2027-01-01T11:45:35Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0270",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2027-01-01T11:45:35Z",
+    "end": "2027-01-01T12:09:33Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0271",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2027-01-01T12:09:33Z",
+    "end": "2027-01-01T12:53:30Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0272",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2027-01-01T12:53:30Z",
+    "end": "2027-01-01T13:17:28Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0273",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2027-01-01T13:17:28Z",
+    "end": "2027-01-01T14:01:25Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0274",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2027-01-01T14:01:25Z",
+    "end": "2027-01-01T14:25:23Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0275",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2027-01-01T14:25:23Z",
+    "end": "2027-01-01T15:09:20Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0276",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2027-01-01T15:09:20Z",
+    "end": "2027-01-01T15:33:18Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0277",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2027-01-01T15:33:18Z",
+    "end": "2027-01-01T16:17:15Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0278",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2027-01-01T16:17:15Z",
+    "end": "2027-01-01T16:41:13Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0279",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2027-01-01T16:41:13Z",
+    "end": "2027-01-01T17:25:10Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0280",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2027-01-01T17:25:10Z",
+    "end": "2027-01-01T17:49:08Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0281",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2027-01-01T17:49:08Z",
+    "end": "2027-01-01T18:33:05Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0282",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2027-01-01T18:33:05Z",
+    "end": "2027-01-01T18:57:03Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0283",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2027-01-01T18:57:03Z",
+    "end": "2027-01-01T19:41:00Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0284",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2027-01-01T19:41:00Z",
+    "end": "2027-01-01T20:04:58Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0285",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2027-01-01T20:04:58Z",
+    "end": "2027-01-01T20:48:55Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0286",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2027-01-01T20:48:55Z",
+    "end": "2027-01-01T21:12:53Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0287",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2027-01-01T21:12:53Z",
+    "end": "2027-01-01T21:56:50Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0288",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2027-01-01T21:56:50Z",
+    "end": "2027-01-01T22:20:48Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0289",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2027-01-01T22:20:48Z",
+    "end": "2027-01-01T23:04:45Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0290",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2027-01-01T23:04:45Z",
+    "end": "2027-01-01T23:28:43Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0291",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2027-01-01T23:28:43Z",
+    "end": "2027-01-02T00:12:40Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0292",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2027-01-02T00:12:40Z",
+    "end": "2027-01-02T00:36:38Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0293",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2027-01-02T00:36:38Z",
+    "end": "2027-01-02T01:20:35Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0294",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2027-01-02T01:20:35Z",
+    "end": "2027-01-02T01:44:33Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0295",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2027-01-02T01:44:33Z",
+    "end": "2027-01-02T02:28:30Z",
+    "mediaId": "goosebumps-vod-001"
+  },
+  {
+    "id": "goosebumps-program-0296",
+    "channelId": "goosebumps",
+    "title": "Welcome to Dead House Part 2",
+    "start": "2027-01-02T02:28:30Z",
+    "end": "2027-01-02T02:52:28Z",
+    "mediaId": "goosebumps-vod-002"
+  },
+  {
+    "id": "goosebumps-program-0297",
+    "channelId": "goosebumps",
+    "title": "The Haunted Mask",
+    "start": "2027-01-02T02:52:28Z",
+    "end": "2027-01-02T03:36:25Z",
+    "mediaId": "goosebumps-vod-001"
+  }
+]

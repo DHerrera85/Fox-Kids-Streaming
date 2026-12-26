@@ -7,7 +7,7 @@
     "effectiveDurationMs": 2637000,
     "availabilityStatus": "available",
     "embedStatus": "allowed",
-    "authorizationStatus": "unverified"
+    "authorizationStatus": "authorized"
   },
   {
     "id": "goosebumps-vod-002",
@@ -17,6 +17,6 @@
     "effectiveDurationMs": 1438000,
     "availabilityStatus": "available",
     "embedStatus": "allowed",
-    "authorizationStatus": "unverified"
+    "authorizationStatus": "authorized"
   }
 ]

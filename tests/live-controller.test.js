@@ -458,11 +458,17 @@ test("27. supports configurable update intervals", async () => {
 
 test("28. initializes the actual project catalogs", async () => {
     const root = path.join(__dirname, "..");
+    const loadJson = file => JSON.parse(
+        fs.readFileSync(path.join(root, file), "utf8")
+    );
+
+    const schedule = loadJson("data/live-schedule.json");
+    const first = schedule.find(p => p.channelId === "goosebumps");
+    assert.ok(first);
 
     const controller = createLiveController({
-        loadJson: async file => JSON.parse(
-            fs.readFileSync(path.join(root, file), "utf8")
-        )
+        loadJson,
+        now: () => new Date(Date.parse(first.start) + 1000)
     });
 
     const state = await controller.initialize();
@@ -470,8 +476,12 @@ test("28. initializes the actual project catalogs", async () => {
     assert.equal(state.status, "ready");
     assert.equal(state.channels.length, 3);
     assert.equal(state.selectedChannelId, "goosebumps");
-    assert.equal(state.current, null);
-    assert.equal(state.currentMedia, null);
+    assert.equal(state.current.id, first.id);
+    assert.equal(state.currentMedia.id, first.mediaId);
+    assert.equal(state.elapsedMs, 1000);
+
+    controller.selectChannel("power-rangers");
+    assert.equal(controller.getState().currentMedia, null);
 
     controller.dispose();
 });

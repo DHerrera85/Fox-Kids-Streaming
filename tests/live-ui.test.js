@@ -734,27 +734,27 @@ test("19 - tolera la liberacion durante una carga pendiente", async () => {
 });
 
 test("20 - integra los catalogos reales sin generar datos ficticios", async () => {
+    const loadJson = file => JSON.parse(
+        fs.readFileSync(path.join(__dirname, "..", file), "utf8")
+    );
+
+    const schedule = loadJson("data/live-schedule.json");
+    const first = schedule.find(p => p.channelId === "goosebumps");
+    assert.ok(first);
+
     const f = await ready({
-        loadJson: file => JSON.parse(
-            fs.readFileSync(
-                path.join(__dirname, "..", file),
-                "utf8"
-            )
-        )
+        loadJson,
+        time: new Date(Date.parse(first.start) + 1000).toISOString()
     });
 
     assert.equal(f.ui.getState().status, "ready");
     assert.equal(f.ui.getState().channels.length, 3);
-
-    assert.equal(
-        f.dom.el("current-title").textContent,
-        EMPTY
-    );
-
-    assert.equal(
-        f.dom.el("player-message").textContent,
-        "Señal pendiente de validación"
-    );
-
+    assert.equal(f.dom.el("current-title").textContent, first.title);
+    assert.equal(f.ui.getState().currentMedia.id, first.mediaId);
     assert.equal(f.timerCount(), 1);
+
+    f.dom.buttons.get("power-rangers").emit("click");
+    assert.equal(f.ui.getState().currentMedia, null);
+
+    f.ui.dispose();
 });
